@@ -30,3 +30,5 @@ The 1536 × 1024 target and actual browser capture were inspected together. The 
 ## Remaining gates
 
 Before a stable release, collect independent held-out hardware results, physically test signed distributions on each supported OS, verify Ollama pulls under changing manifests and interruption, and validate energy sensors against reference meters. See the [external calibration pilot](../research/engine-evaluation.md).
+
+An additional manual Playwright check of the Linux single executable used an isolated synthetic Ollama service. It verified the two confirmation boundaries, pull completion, chat response, warm-up, timing, preview of the contribution JSON, and absence of the private test text from local history. No simulated sample was added to Open Data. The public French dark theme was also checked on a 360-pixel-wide viewport.
