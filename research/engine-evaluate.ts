@@ -5,6 +5,7 @@
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
+import { parseArgs } from 'node:util'
 import { join } from 'node:path'
 import type { Hardware } from '../src/contracts.ts'
 import {
@@ -16,8 +17,20 @@ import {
   type Range,
 } from '../src/engine/index.ts'
 
+const { positionals, values } = parseArgs({
+  allowPositionals: true,
+  options: { check: { type: 'boolean' }, json: { type: 'boolean' } },
+})
+assert(positionals.length <= 1, 'Expected at most one input directory')
+const pilot: {
+  depth: number
+  count: number
+  matched: number
+  engineMAPE: number
+  pairedMAPE: number
+}[] = []
 async function pinned(repo: string, file: string, digest: string) {
-  const dir = process.argv[2]
+  const dir = positionals[0]
   let bytes: Uint8Array
   if (dir) bytes = await readFile(join(dir, file))
   else {
@@ -124,26 +137,37 @@ for (const depth of [0, 4096]) {
       inside: applied.speed ? inside(applied.speed, actual) : null,
     }
   })
-  console.log('Llama 3 pilot, initial depth', depth)
-  console.table(folds)
+  if (!values.json) {
+    console.log('Llama 3 pilot, initial depth', depth)
+    console.table(folds)
+  }
   const matched = folds.filter(
     (f) => f.alpha !== null && f.theory !== null && f.unguarded !== null && f.applied !== null,
   )
   for (const key of ['alpha', 'theory', 'unguarded', 'applied'] as const) {
     const eligible = folds.flatMap((f) => f[key] ?? [])
     assert(matched.length > 0)
-    console.log(
-      key,
-      one(mean(eligible)),
-      '% MAPE',
-      eligible.length,
-      'of',
-      data.length,
-      '| matched',
-      one(mean(matched.map((f) => f[key]!))),
-      '% on',
-      matched.length,
-    )
+    if (key === 'applied')
+      pilot.push({
+        depth,
+        count: eligible.length,
+        matched: matched.length,
+        engineMAPE: one(mean(eligible)),
+        pairedMAPE: one(mean(matched.map((f) => f.applied!))),
+      })
+    if (!values.json)
+      console.log(
+        key,
+        one(mean(eligible)),
+        '% MAPE',
+        eligible.length,
+        'of',
+        data.length,
+        '| matched',
+        one(mean(matched.map((f) => f[key]!))),
+        '% on',
+        matched.length,
+      )
   }
 }
 
@@ -241,6 +265,7 @@ const report = groups.map(([backend, thread, fa]) => {
       remote: remote === null ? null : Math.abs(error(remote, t.actual)),
       signed: error(mid(t.speed), t.actual),
       inside: inside(t.speed, t.actual),
+      relativeWidth: (t.speed[1] - t.speed[0]) / t.actual,
     }
   })
   const average = (f: (r: (typeof folds)[number]) => number) => one(mean(folds.map(f)))
@@ -251,19 +276,61 @@ const report = groups.map(([backend, thread, fa]) => {
     used: targets.reduce((n, t) => n + t.count, 0),
     devices: slugs.size,
     scored: targets.length,
+    cohort: createHash('sha256')
+      .update(
+        JSON.stringify(
+          targets.map((t) => [t.slug, t.count]).sort(([a], [b]) => (String(a) < String(b) ? -1 : 1)),
+        ),
+      )
+      .digest('hex'),
     idealMAPE: average((r) => r.ideal),
     remoteMAPE: targets.length === 1 ? null : average((r) => r.remote!),
     engineMAPE: average((r) => Math.abs(r.signed)),
     bias: average((r) => r.signed),
+    meanWidthPct: average((r) => 100 * r.relativeWidth),
     medianAPE: one(median(folds.map((r) => Math.abs(r.signed)))),
     inside: folds.filter((f) => f.inside).length,
   }
 })
-console.log('Llama 2, pp512/tg128, by backend and flash attention. Errors in percent.')
-console.table(report)
-console.log(
-  'Distinct GPU labels scored',
-  all.size,
-  'rows used',
-  report.reduce((n, r) => n + r.used, 0),
-)
+const summary = {
+  pilot,
+  distinct: all.size,
+  used: report.reduce((n, r) => n + r.used, 0),
+  groups: report,
+}
+if (values.json) console.log(JSON.stringify(summary, null, 2))
+else {
+  console.log('Llama 2, pp512/tg128, by backend and flash attention. Errors in percent.')
+  console.table(report)
+  console.log('Distinct GPU labels scored', summary.distinct, 'rows used', summary.used)
+}
+if (values.check) {
+  const baseline: typeof summary = JSON.parse(
+    await readFile(new URL('./beta-reference.json', import.meta.url), 'utf8'),
+  )
+  // Compare only identical cohorts. Any change requires reviewing exclusions and rerunning the study.
+  assert.equal(summary.distinct, baseline.distinct)
+  assert.equal(summary.used, baseline.used)
+  assert.equal(pilot.length, baseline.pilot.length)
+  for (const [i, p] of pilot.entries()) {
+    const b = baseline.pilot[i]
+    assert.deepEqual([p.depth, p.count, p.matched], [b.depth, b.count, b.matched])
+    assert(
+      p.engineMAPE <= b.engineMAPE && p.pairedMAPE <= b.pairedMAPE,
+      'Pilot regression at depth ' + p.depth,
+    )
+  }
+  assert.equal(report.length, baseline.groups.length)
+  for (const [i, g] of report.entries()) {
+    const b = baseline.groups[i]
+    assert.deepEqual(
+      [g.backend, g.fa, g.rows, g.used, g.devices, g.scored],
+      [b.backend, b.fa, b.rows, b.used, b.devices, b.scored],
+    )
+    assert.equal(g.cohort, b.cohort, 'Device label set changed')
+    const cohort = g.backend + ' FA ' + g.fa
+    assert(g.engineMAPE <= b.engineMAPE, cohort + ' midpoint error increased')
+    assert(g.inside >= b.inside, cohort + ' fewer medians inside the range')
+    assert(g.meanWidthPct <= b.meanWidthPct, cohort + ' widening ranges requires review')
+  }
+}

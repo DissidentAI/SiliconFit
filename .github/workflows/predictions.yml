@@ -1,0 +1,32 @@
+name: Check measured prediction errors
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/engine/**', 'research/engine-evaluate.ts', 'research/beta-reference.json', '.github/workflows/predictions.yml']
+  pull_request:
+    paths: ['src/engine/**', 'research/engine-evaluate.ts', 'research/beta-reference.json', '.github/workflows/predictions.yml']
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm exec -- tsc --noEmit --target ES2023 --module nodenext --types node --resolveJsonModule --allowImportingTsExtensions --skipLibCheck --strict --ignoreConfig research/engine-evaluate.ts
+      - name: Compare the pinned external measurements with the beta reference
+        run: node --import tsx research/engine-evaluate.ts --check --json | tee comparison.json
+        shell: bash
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always() && hashFiles('comparison.json') != ''
+        with:
+          name: measured-errors
+          path: comparison.json
+          retention-days: 14

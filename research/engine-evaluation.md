@@ -41,3 +41,9 @@ Unguarded transfer uses only the other model on the same card at the same depth 
 | 4096 | 3 / 4 | 2 | 10.8% | 21.9% | 10.8% |
 
 At depth 4096 the analytical MAPE over all three available targets is 15.8%. At depth zero the guard loses a small observed improvement. These cases influenced the guard and the earlier GPU upper endpoint. They cannot validate a general gain. Independent same-runtime, multi-model measurements are still needed to evaluate interpolation and the missing-bandwidth fallback.
+
+## Regression checks
+
+`node --import tsx research/engine-evaluate.ts --check --json` compares the current engine with [the beta reference](beta-reference.json). You can pass the offline directory before or after the flags. Input bytes are verified against pinned SHA-256 values. The JSON contains aggregates and a digest of each sorted list of eligible GPU labels with their report counts. No raw benchmark reports or downloaded weights enter the repository. The aggregates are derived from the two attributed CC BY 4.0 sources above and shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+For each group the Actions check flags changed sample membership, higher midpoint MAPE, fewer observed device medians inside the scenario range, or a wider mean relative interval. Relative width is 100 × (high − low) / observed median. Percentages are compared at the reported precision of 0.1 percentage point. It also flags changes in counts or worse aggregate and paired errors in the small Llama 3 pilot. A failed check calls for investigating the trade-off. Review any baseline revision and document why it is justified. Automated checks cannot turn this fixed dataset into a fresh independent test. Further model selection requires additional unseen cases.
