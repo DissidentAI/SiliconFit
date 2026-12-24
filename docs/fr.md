@@ -1,0 +1,33 @@
+# SiliconFit en français
+
+[Ouvrir le simulateur](https://dissidentai.github.io/SiliconFit/) · [Télécharger](https://github.com/DissidentAI/SiliconFit/releases) · [Méthode](engine.md)
+
+## Choisir un modèle
+
+1. Ouvrez **Réglages** pour changer de langue et de thème. Sur le site, la configuration est simulée. Choisissez **Modifier** pour saisir votre matériel ou importez le rapport JSON privé de Desktop. Le lanceur local détecte automatiquement les composants visibles.
+2. Sélectionnez votre usage dans le menu des recommandations. Ouvrez une ligne pour consulter les estimations, les raisons du classement et la licence. Les cases permettent de comparer les modèles ou les variantes d’un même modèle.
+3. Si la mémoire est insuffisante, essayez un contexte plus court ou une quantification plus légère. Les valeurs de débit demandent une hypothèse de bande passante ou une calibration admissible. Une information inconnue apparaît sous forme de tiret ou de mention explicite.
+
+Le simulateur permet aussi de saisir la puissance **du système en charge** et votre prix d’achat. Réglez le tarif en €/kWh et le volume mensuel. Ces hypothèses servent à estimer le coût de génération. Un capteur NVIDIA mesure uniquement la carte graphique. Ne confondez pas ces périmètres.
+
+## Lancer Desktop
+
+Choisissez le fichier adapté à votre système dans les versions publiées. Comparez son empreinte SHA-256 à celle du manifeste. Les versions Windows ne sont pas signées et les versions macOS ne sont pas notariées. Ne désactivez aucune protection. En cas de blocage, utilisez les sources avec Node.js 22.13 ou supérieur.
+
+```sh
+git clone https://github.com/DissidentAI/SiliconFit.git
+cd SiliconFit
+npm ci
+npm run build
+npm run desktop
+```
+
+L’application s’ouvre dans votre navigateur par défaut à une adresse locale temporaire. Gardez le processus ouvert, puis arrêtez-le avec Ctrl+C. Installez et démarrez [Ollama](https://ollama.com/download) avant de télécharger un modèle. Consultez la licence et la taille, puis confirmez le téléchargement. Un échec de vérification doit être examiné avant utilisation.
+
+Dans **Mes modèles**, choisissez un modèle local pour discuter. **Benchmark** effectue une chauffe puis un ou plusieurs essais. Arrêtez le test avec **Annuler**. Le débit médian est accompagné de la médiane des écarts absolus, ou MAD. Une répétition unique ne renseigne pas sur la stabilité.
+
+## Données et limites
+
+La détection, les calculs, les conversations et les mesures restent locaux. Le téléchargement des modèles contacte le registre via Ollama. Les 100 derniers résultats techniques sont conservés dans le dossier personnel, sous `.siliconfit/measurements-v1.json`. Aucun export n'est envoyé automatiquement. Ne publiez jamais un rapport matériel brut. Seul le fichier de contribution filtré, vérifié par vos soins et conforme au protocole peut être proposé sous CC0.
+
+Cette alpha privilégie les modèles de langage. Les estimations comportent une incertitude importante. La calibration automatique reste expérimentale et limitée aux mesures Ollama dont le placement CPU est vérifié. Le [pilote externe](../research/engine-evaluation.md) montre que l’erreur peut augmenter. Les résultats d’un modèle minuscule ne permettent aucune extrapolation aux grands modèles.

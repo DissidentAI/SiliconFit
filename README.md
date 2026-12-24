@@ -1,0 +1,71 @@
+# SiliconFit
+
+**Your hardware. Your models. Your intelligence.**
+
+Find local language models that fit your machine, compare actual weight variants and measure the ones you install. Runs without a SiliconFit account, API key or subscription. English and French, light and dark themes.
+
+[Open the simulator](https://dissidentai.github.io/SiliconFit/) · [Desktop releases](https://github.com/DissidentAI/SiliconFit/releases) · [Guide en français](docs/fr.md) · [CLI](docs/cli.md) · [Method](docs/engine.md)
+
+![SiliconFit Overview showing an explicitly simulated RTX 4070 configuration and calculated ranges](docs/images/overview.png)
+
+## First run
+
+1. **Choose your machine.** On the [web](https://dissidentai.github.io/SiliconFit/#lab), edit a simulated profile or import a private hardware report. Desktop scans the computer when it starts.
+2. **Choose your goal.** Pick programming, translation or another task. Open a result to inspect its sources, fit, memory budget, assumptions and quantization options. Check multiple rows to compare. Overview highlights one leading variant per family for variety. Discover lists all variants.
+3. **Measure locally.** Start [Ollama](https://ollama.com/download). In Desktop, check the model terms and download size, then confirm installation. Open My Models to chat or Benchmark to time a local run. A local GGUF can also be tested from the CLI with [llama-bench](docs/benchmark.md).
+
+### Desktop and CLI
+
+This is an **experimental alpha**. Select the package for your platform and architecture from [Releases](https://github.com/DissidentAI/SiliconFit/releases). Check the file against SHA256SUMS with a trusted copy of the release manifest. On Linux, make the AppImage executable or install the Debian package. Windows uses an EXE. On macOS, open the DMG and copy the app to Applications. Run the launcher with no arguments for Desktop. It opens the system browser on a private loopback port. Keep the launcher running. End it with Ctrl+C in the terminal or quit the process using your system monitor.
+
+Windows builds lack an Authenticode signature. The Mac app uses an ad hoc signature and has no Apple notarization. Some systems will block these files. Keep OS protections enabled and use the source build below if necessary. Linux AppImages may require FUSE. The source tree and desktop executable contain no model weights.
+
+### Build from source
+
+Install Git and Node.js 22.13+ with npm. The standalone executable build uses Node 26.15.1.
+
+```sh
+git clone https://github.com/DissidentAI/SiliconFit.git
+cd SiliconFit
+npm ci
+npm run build
+npm run desktop
+```
+
+For the web-only simulator, run `npm run dev`. The production static files are in `dist/`. Serve them over HTTP. The same application is embedded into `build/siliconfit.cjs`.
+
+```sh
+node build/siliconfit.cjs scan
+node build/siliconfit.cjs recommend --use-case coding --json
+node build/siliconfit.cjs compare qwen3:8b qwen3:8b-q8_0
+node build/siliconfit.cjs simulate --ram 32 --vram 12 --gpu-bandwidth 500
+node build/siliconfit.cjs report --format json > my-private-report.json
+```
+
+## Reading the numbers
+
+- The initial snapshot contains 62 Ollama variants from 29 cards across eight families. Weight bytes come from pinned manifests. [Model metadata and context assumptions](docs/engine.md) are documented. Consult each model's own license for commercial terms.
+- The planner distinguishes dedicated VRAM, shared graphics and unified memory. Capacity is in GiB. Download size is in decimal GB. Missing readings remain unknown. System counters, runtime availability and physical accelerator support vary by OS.
+- A rate range describes a theoretical scenario or a labeled experimental local calibration. Only a completed benchmark is a measurement. If bandwidth is unknown, enter an assumption in Hardware Lab or run eligible CPU benchmarks. Very short smoke tests do not predict production throughput.
+- Quality ranking uses transparent task and capacity heuristics. Publisher scores retain their own protocols. Energy estimates require assumed whole-system watts. Board telemetry measures a narrower scope.
+- The static web app never probes your hardware or local Ollama. The desktop app stores technical results locally. No automatic community uploads. [Open Data](data/README.md) starts empty and requires [moderation](docs/dataset.md).
+
+## Engineering
+
+| Area | Implementation and evidence |
+| --- | --- |
+| Product | [Architecture](docs/architecture.md) · [Mobile screenshot](docs/images/mobile.png) · [Roadmap](ROADMAP.md) |
+| Shared engine | [Portable TypeScript API](src/engine/index.ts) · [Prediction method](docs/engine.md) · [External pilot](research/engine-evaluation.md) |
+| Native integration | [Hardware probes](docs/hardware.md) · [Benchmark protocol](docs/benchmark.md) · [Validation notes](docs/validation.md) |
+| Community | [Data card](data/README.md) · [JSON Schema](schemas/benchmark-v1.schema.json) · [Contributor guide](CONTRIBUTING.md) |
+| Operations | [Distribution](docs/release.md) · [Security](SECURITY.md) · [Research and alternatives](research/landscape.md) |
+
+```sh
+npm test
+npm run build
+npx tsx scripts/data.ts check
+npx playwright install --only-shell chromium
+npm run e2e
+```
+
+SiliconFit code is [Apache-2.0](LICENSE). Reviewed community measurements are CC0. [Third-party notices](public/THIRD_PARTY.txt) cover bundled libraries, fonts and icons. Node.js has separate runtime terms. Model names and logos belong to their owners. This is an independent project with no affiliation to the software services company using the Siliconfit name.
