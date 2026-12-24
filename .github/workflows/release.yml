@@ -1,0 +1,82 @@
+name: Package and publish alpha
+on:
+  push:
+    branches: [main]
+    paths: ['release-version']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      tag: ${{ steps.version.outputs.tag }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - id: version
+        run: |
+          tag=$(cat release-version)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          [[ "$tag" == v$(node -p 'require("./package.json").version') ]]
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - run: npm ci && npm audit --audit-level=high
+      - run: npm test && npm exec -- tsx scripts/data.ts check && npm run build
+      - run: npm exec -- playwright install --with-deps --only-shell chromium
+      - run: npm run e2e
+  package:
+    needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.15.1'
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y squashfs-tools
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/package.mjs
+      - if: matrix.os == 'ubuntu-24.04'
+        run: |
+          cp build/NODE-LICENSE.txt public/THIRD_PARTY.txt LICENSE build/release/
+          (cd dist && zip -qr ../release/SiliconFit-web.zip .)
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: siliconfit-${{ matrix.os }}
+          path: build/release/
+          if-no-files-found: error
+  publish:
+    needs: [validate, package]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          pattern: siliconfit-*
+          merge-multiple: true
+          path: release
+      - name: Checksum and publish prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.validate.outputs.tag }}
+        run: |
+          cd release
+          sha256sum * > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
+            --title "SiliconFit $TAG" --notes "Experimental alpha. Launch the executable to open the local interface. No models included. Verify SHA256SUMS. Windows builds are unsigned and macOS builds are ad hoc signed, without notarization. If blocked, build from source. See README and CHANGELOG for scope, setup and validation limits." ./*

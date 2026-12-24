@@ -97,15 +97,13 @@ export async function desktop(open = true) {
   console.log('SiliconFit · ' + url + '\nPress Ctrl+C to exit.')
   if (open) {
     const program = await executable(
-      process.platform === 'win32'
-        ? 'rundll32'
-        : process.platform === 'darwin'
-          ? 'open'
-          : 'xdg-open')
+      process.platform === 'win32' ? 'rundll32' : process.platform === 'darwin' ? 'open' : 'xdg-open',
+    )
     const args = process.platform === 'win32' ? ['url.dll,FileProtocolHandler', url] : [url]
-    if(program)spawn(program, args, { shell: false, detached: true, stdio: 'ignore' })
-      .on('error', () => console.warn('Open the URL above in your browser.'))
-      .unref()
+    if (program)
+      spawn(program, args, { shell: false, detached: true, stdio: 'ignore' })
+        .on('error', () => console.warn('Open the URL above in your browser.'))
+        .unref()
   }
   process.once('SIGINT', () => {
     server.close()
