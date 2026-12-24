@@ -43,20 +43,32 @@ def verify(work, cli):
     if scenario["hardware"]["backend"] != "CPU" or not scenario["results"][0]["speed"]:
         raise ValueError("Invalid CPU scenario")
     result = {"os": os_name, "arch": arch, "scan": True, "simulation": True, "run": None}
-    if (os_name, arch) not in TOOLS:
-        if (os_name, arch) != ("Darwin", "x64"):
-            raise ValueError("Unexpected runner")
-        print("No matching upstream b13705 Intel Mac archive. Scan and simulation only.")
-        return result
-    suffix, sha = TOOLS[(os_name, arch)]
-    archive = work / suffix
-    url = f"https://github.com/ggml-org/llama.cpp/releases/download/{BUILD}/llama-{BUILD}-bin-{suffix}"
-    get(url, archive, sha, 30_000_000)
-    if suffix.endswith(".zip"):
-        shutil.unpack_archive(archive, work)
-    else:
+    if (os_name, arch) == ("Darwin", "x64"):
+        # This release ships no Intel Mac binary. Compile the exact release source.
+        archive = work / "source.tgz"
+        get("https://codeload.github.com/ggml-org/llama.cpp/tar.gz/refs/tags/b13705", archive,
+            "387f8661f31ff23776d4244fa0c343ede6b82619155e273a129e6973584d28fc", 45_000_000)
         subprocess.run(["tar", "-xzf", str(archive), "-C", str(work)], check=True)
-    tool, = work.rglob("llama-bench.exe" if os_name == "Windows" else "llama-bench")
+        output = work / "compiled"
+        subprocess.run(["cmake", "-S", str(work / "llama.cpp-b13705"), "-B", str(output),
+                        "-DCMAKE_BUILD_TYPE=Release", "-DGGML_METAL=OFF", "-DGGML_BLAS=OFF",
+                        "-DGGML_OPENMP=OFF", "-DLLAMA_OPENSSL=OFF", "-DBUILD_SHARED_LIBS=OFF",
+                        "-DLLAMA_BUILD_TESTS=OFF", "-DLLAMA_BUILD_EXAMPLES=OFF",
+                        "-DLLAMA_BUILD_NUMBER=13705", "-DLLAMA_BUILD_COMMIT=b3c478156041f545dc4f36a036e1a283ccac62b2"],
+                       check=True)
+        subprocess.run(["cmake", "--build", str(output), "--target", "llama-bench", "-j", "4"], check=True)
+        tool = output / "bin" / "llama-bench"
+        result["sourceBuild"] = True
+    else:
+        suffix, sha = TOOLS[(os_name, arch)]
+        archive = work / suffix
+        url = f"https://github.com/ggml-org/llama.cpp/releases/download/{BUILD}/llama-{BUILD}-bin-{suffix}"
+        get(url, archive, sha, 30_000_000)
+        if suffix.endswith(".zip"):
+            shutil.unpack_archive(archive, work)
+        else:
+            subprocess.run(["tar", "-xzf", str(archive), "-C", str(work)], check=True)
+        tool, = work.rglob("llama-bench.exe" if os_name == "Windows" else "llama-bench")
     env["PATH"] = str(tool.parent) + os.pathsep + env["PATH"]
     env["LD_LIBRARY_PATH"] = str(tool.parent)
     env["DYLD_LIBRARY_PATH"] = str(tool.parent)
@@ -66,7 +78,7 @@ def verify(work, cli):
                "--batch", "64", "--gpu-layers", "0", "--context", "512", "--tokens", "16",
                "--repeats", "5", "--yes")
     rates = [s["tps"] for s in run["samples"]]
-    if (run["digest"] != DIGEST or not run["version"].startswith(BUILD + "-")
+    if (run["digest"] != DIGEST or not run["version"].startswith(BUILD + "-b3c478156")
             or run["protocol"] != "sf-llama-bench-v1" or run["backend"] != "CPU"
             or len(rates) != 5 or min(rates) <= 0 or run["median"] != statistics.median(rates)
             or run["mad"] != statistics.median(abs(v - run["median"]) for v in rates)
@@ -78,7 +90,7 @@ def verify(work, cli):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--yes", action="store_true", required=True, help="download up to 32 MB and run five short CPU tests")
+    parser.add_argument("--yes", action="store_true", required=True, help="download up to 47 MB and run five short CPU tests")
     parser.add_argument("--packaged", action="store_true", help="exercise the single executable")
     args = parser.parse_args()
     cli = ["node", "build/siliconfit.cjs"]
