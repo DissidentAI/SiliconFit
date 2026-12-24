@@ -183,13 +183,25 @@ export function Settings() {
 }
 export function Downloads() {
   const { t } = useFit()
-  const platform = /win/i.test(navigator.platform)
-    ? 'Windows'
-    : /mac/i.test(navigator.platform)
-      ? 'macOS'
-      : /linux/i.test(navigator.platform)
-        ? 'Linux'
-        : ''
+  const mobile = /Android|iPad|iPhone|Mobile/i.test(navigator.userAgent)
+  const platform = mobile
+    ? ''
+    : /win/i.test(navigator.platform)
+      ? 'Windows'
+      : /mac/i.test(navigator.platform)
+        ? 'macOS'
+        : /linux/i.test(navigator.platform)
+          ? 'Linux'
+          : ''
+  const tag = 'v0.1.0-alpha.1'
+  const base = github + '/releases/download/' + tag + '/'
+  const packages = [
+    { os: 'Windows', cpu: 'x64', file: 'windows-x64', formats: ['exe'] },
+    { os: 'macOS', cpu: 'Apple Silicon', file: 'macos-arm64', formats: ['dmg'] },
+    { os: 'macOS', cpu: 'Intel', file: 'macos-x64', formats: ['dmg'] },
+    { os: 'Linux', cpu: 'x64', file: 'linux-amd64', formats: ['AppImage', 'deb'] },
+    { os: 'Linux', cpu: 'ARM64', file: 'linux-arm64', formats: ['AppImage', 'deb'] },
+  ].sort((a, b) => Number(b.os === platform) - Number(a.os === platform))
   return (
     <div className="prose">
       <h2>SiliconFit Desktop</h2>
@@ -205,17 +217,39 @@ export function Downloads() {
           'Le lanceur ouvre cette interface en local et détecte votre matériel. Choisissez la version adaptée à votre processeur.',
         )}
       </p>
-      <a className="button primary" href={github + '/releases'} target="_blank" rel="noreferrer">
-        <Download />
-        {t('View releases', 'Voir les versions')}
-        {platform && ' · ' + platform}
-      </a>
+      <div className="actions">
+        <Link href={github + '/releases/tag/' + tag}>{tag}</Link>
+        <Link href={base + 'SHA256SUMS'}>SHA256SUMS</Link>
+      </div>
       <p>
         {t(
-          'Alpha builds may be unsigned. Verify SHA256SUMS. If your platform blocks the app, use the source build.',
-          'Les versions alpha peuvent être non signées. Vérifiez SHA256SUMS. Si le système bloque l’application, utilisez le code source.',
+          'Windows builds are unsigned. Mac builds are not notarized. Verify the checksum. If the app is blocked, keep protections enabled and build from source.',
+          'L’EXE Windows est non signé. Les versions Mac ne sont pas notariées. Vérifiez l’empreinte. En cas de blocage, gardez les protections actives et utilisez les sources.',
         )}
       </p>
+      <div className="downloads">
+        {packages.map((pkg) => (
+          <div className="between" key={pkg.file}>
+            <span>
+              <strong>{pkg.os}</strong> · {pkg.cpu}
+            </span>
+            <div className="actions">
+              {pkg.formats.map((format) => (
+                <a
+                  key={format}
+                  className={'button ' + (platform === pkg.os ? 'primary' : '')}
+                  href={base + 'SiliconFit-' + pkg.file + '.' + format}
+                  aria-label={pkg.os + ' ' + pkg.cpu + ' ' + format}
+                  rel="noreferrer"
+                >
+                  <Download />
+                  {format === 'AppImage' ? format : format.toUpperCase()}
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
       <h3>{t('From source · Node 22.13+', 'Depuis les sources · Node 22.13+')}</h3>
       <pre>{'git clone ' + github + '.git\ncd SiliconFit\nnpm ci\nnpm run build\nnpm run desktop'}</pre>
       <Link href="https://ollama.com/download">

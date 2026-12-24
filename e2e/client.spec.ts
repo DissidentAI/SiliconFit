@@ -49,6 +49,19 @@ for (const width of [1536, 1280, 768, 390, 320]) {
       if (width <= 1060) await page.getByLabel('Menu', { exact: true }).click()
       await page.locator('nav a:not(.brand)[href="#' + key + '"]').click()
       await expect(page.locator('nav a.active')).toHaveAttribute('href', '#' + key)
+      if (key === 'download') {
+        const links = page.locator('.downloads a')
+        await expect(links).toHaveCount(7)
+        const paths = await links.evaluateAll((items) => items.map((item) => item.getAttribute('href')))
+        expect(new Set(paths).size).toBe(7)
+        expect(
+          paths.every((link) =>
+            link?.startsWith(
+              'https://github.com/DissidentAI/SiliconFit/releases/download/v0.1.0-alpha.1/SiliconFit-',
+            ),
+          ),
+        ).toBe(true)
+      }
       expect(await page.evaluate(() => document.body.scrollWidth), key).toBeLessThanOrEqual(width)
     }
     expect(issues).toEqual([])

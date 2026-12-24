@@ -1286,9 +1286,30 @@ progress {
     min-height: 62px;
   }
   .specs {
-    grid-template-columns: 1.39fr 1.16fr .95fr;
+    grid-template-columns: 1.39fr 1.16fr 0.95fr;
   }
   .specs > div {
     padding-inline: 0.46em;
+  }
+}
+.downloads .between {
+  border-top: 1px solid var(--line);
+  padding: 0.83rem 0;
+}
+.downloads .button {
+  margin: 0;
+  font-size: 0.93em;
+  padding: 0.55em 0.82em;
+}
+.downloads .actions {
+  gap: 0.5em;
+}
+@media (max-width: 550px) {
+  .downloads .between {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .downloads .button {
+    font-size: 0.9em;
   }
 }
