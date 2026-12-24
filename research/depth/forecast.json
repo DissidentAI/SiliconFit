@@ -1,0 +1,32 @@
+[
+  {
+    "context": 768,
+    "occupied": 528,
+    "baseline": 96.8934691158441,
+    "basis": "calibrated",
+    "range": [
+      50.15964368880596,
+      132.23906063412483
+    ],
+    "midpoint": 91.19935216146538
+  },
+  {
+    "context": 1024,
+    "occupied": 784,
+    "baseline": 96.8934691158441,
+    "basis": "calibrated",
+    "range": [
+      47.3755360935798,
+      124.89914061034673
+    ],
+    "midpoint": 86.13733835196327
+  },
+  {
+    "context": 1536,
+    "occupied": 1296,
+    "baseline": 96.8934691158441,
+    "basis": "unknown",
+    "range": null,
+    "midpoint": null
+  }
+]
