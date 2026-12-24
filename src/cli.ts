@@ -1,11 +1,12 @@
 import { parseArgs } from 'node:util'
 import { readFile, stat } from 'node:fs/promises'
+import { reviewHistory } from './evidence.ts'
 import { ZodError } from 'zod'
 import { scan } from './native/scan.ts'
 import { llamaBench } from './native/bench.ts'
 import { models, recommend, goals, type Prediction } from './engine/index.ts'
 import { contextSchema, example, profile, optionsSchema, backend } from './profile.ts'
-import { catalogModel, execute, history, calibrations, save } from './local.ts'
+import { catalogModel, execute, history, localHistory, save } from './local.ts'
 import { contribution } from './data/index.ts'
 import { desktop } from './server.ts'
 import type { Hardware, Progress, Run } from './contracts.ts'
@@ -13,12 +14,13 @@ const help = `SiliconFit 0.1.0-alpha.1 · Your hardware. Your models. Your intel
   desktop [--no-open]
   scan | report [--format json]
   models [--catalog]
-  recommend [--use-case coding] [--context 4096] [--hardware report.json]
+  recommend [--use-case coding] [--context 4096] [--occupied 256] [--hardware report.json]
   simulate [--ram 32] [--vram 12] [--backend CUDA] [--bandwidth 60]
   compare TAG TAG [--hardware report.json]
   install TAG --yes
   benchmark --model TAG [--mode quick|standard|deep|custom] --yes
   benchmark --gguf FILE --threads 1 --yes
+  history [--threads N] [--json]
   export-benchmark [--index 0]
   --json for structured output. Omit --yes to preview workloads safely.
   Goals: ${goals.join(', ')}`
@@ -55,6 +57,7 @@ async function main() {
       model: string,
       mode: string,
       context: string,
+      occupied: string,
       threads: string,
       batch: string,
       'gpu-layers': string,
@@ -121,6 +124,44 @@ async function main() {
     }
     return
   }
+  async function review() {
+    const { records, runtime } = await localHistory()
+    const tuning = optionsSchema.parse({
+      mode: 'quick',
+      context: 512,
+      threads: v.threads === undefined ? undefined : +v.threads,
+      batch: v.batch === undefined ? undefined : +v.batch,
+      gpuLayers: v['gpu-layers'] === undefined ? undefined : +v['gpu-layers'],
+    })
+    return { records, ...reviewHistory(records, runtime, tuning) }
+  }
+  if (cmd === 'history') {
+    const { records, audit } = await review()
+    const rows = records.map(({ run: r }, i) => ({
+      index: i,
+      date: r.date,
+      id: r.id,
+      protocol: r.protocol,
+      context: r.options.context,
+      repeats: r.samples.length,
+      median: r.median,
+      ...audit[i],
+    }))
+    if (json) output(rows)
+    else
+      console.table(
+        rows.map(({ index, id, context, repeats, median, status, replay }) => ({
+          index,
+          id,
+          context,
+          repeats,
+          'tok/s': +median.toPrecision(3),
+          calibration: status,
+          'replay error %': replay ? +replay.errorPct.toFixed(1) : '—',
+        })),
+      )
+    return
+  }
   if (cmd === 'export-benchmark') {
     const pair = (await history())[Number(v.index ?? 0)]
     if (!pair) throw new Usage('No measurement at this index')
@@ -144,7 +185,7 @@ async function main() {
     output(await execute({ action: 'pull', id: m.id, confirmed: true }, abort.signal, progress))
     return
   }
-  const context = contextSchema.parse(Number(v.context ?? 4096))
+  const context = Number(v.context ?? 4096)
   if (cmd === 'benchmark') {
     const options = optionsSchema.parse({
       mode: v.mode ?? 'quick',
@@ -182,6 +223,7 @@ async function main() {
     return
   }
   if (!['recommend', 'simulate', 'compare'].includes(cmd)) throw new Usage(help)
+  contextSchema.parse(context)
   let h: Hardware
   if (v.hardware) {
     const file = await stat(v.hardware)
@@ -217,18 +259,27 @@ async function main() {
   if (v.watts) h.watts = +v.watts
   const goal = v['use-case'] ?? 'general'
   if (!goals.some((g) => g === goal)) throw new Usage('Unknown goal. ' + goals.join(', '))
+  const occupied = v.occupied === undefined ? Math.floor(context / 2) : Number(v.occupied)
+  if (
+    !Number.isSafeInteger(occupied) ||
+    occupied < 0 ||
+    occupied > context ||
+    v.occupied?.trim() === ''
+  )
+    throw new Usage('--occupied must be between 0 and --context')
   const predictions = recommend(
     profile.parse(h),
     goal,
     context,
-    simulated ? [] : calibrations(await history()),
+    simulated ? [] : (await review()).calibration,
+    occupied,
   )
   if (cmd === 'compare' && args.length < 2) throw new Usage('Provide at least two catalogue tags')
   const rows =
     cmd === 'compare'
       ? args.map((tag) => predictions.find((p) => p.model.id === catalogModel(tag).id)!)
       : predictions
-  if (json) output({ hardware: h, simulated, goal, context, results: rows })
+  if (json) output({ hardware: h, simulated, goal, context, occupiedTokens: occupied, results: rows })
   else {
     console.log(
       simulated ? 'Scenario' : 'Local hardware',
@@ -238,7 +289,9 @@ async function main() {
       goal,
       '·',
       context,
-      'tokens',
+      'reserved ·',
+      occupied,
+      'occupied tokens',
     )
     print(rows)
   }

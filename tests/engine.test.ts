@@ -273,3 +273,62 @@ test('network failure during refresh preserves the last valid catalogue', async 
   assert.match(child.stderr, /test-offline/)
   assert.equal(await readFile(path, 'utf8'), before)
 })
+
+test('decode occupancy changes throughput independently of reserved KV memory and prefill', () => {
+  const empty = predict(llama, cuda, ctx, [], 0)
+  const full = predict(llama, cuda, ctx, [], ctx)
+  const half = predict(llama, cuda, ctx)
+  assert.equal(half.occupiedTokens, ctx / 2)
+  assert.deepEqual(half, predict(llama, cuda, ctx, [], ctx / 2))
+  assert.equal(empty.kvGB, full.kvGB)
+  assert.equal(empty.vramGB, full.vramGB)
+  assert.equal(empty.ramGB, full.ramGB)
+  assert.deepEqual(empty.promptSpeed, full.promptSpeed)
+  assert(empty.speed![0] > half.speed![0] && half.speed![0] > full.speed![0])
+  assert.deepEqual(full.speed, predict(llama, cuda, ctx * 2, [], ctx).speed)
+  assert(recommend(cuda, 'coding', ctx, [], 512).every((p) => p.occupiedTokens === 512))
+  for (const invalid of [-1, 1.5, NaN, Infinity, ctx + 1]) {
+    assert.throws(() => predict(llama, cuda, ctx, [], invalid), /occupancy/)
+    assert.equal(makeCalibration(llama, cpu, ctx, 8, invalid), null)
+  }
+})
+
+test('preserve available theory on a single proxy, even if repeated, or on extrapolation', () => {
+  const low = models.find((m) => m.id === 'llama3.2:1b-instruct-q4_K_M')!
+  const rate = (m: typeof llama, bw: number) => {
+    const sample = makeCalibration(m, cpu, ctx, 1)!
+    return makeCalibration(m, cpu, ctx, bw / sample.workGB)!
+  }
+  const highRecord = rate(llama, 25)
+  const lowRecord = rate(low, 25)
+  const baseline = predict(smaller, cpu, ctx)
+  assert.deepEqual(predict(smaller, cpu, ctx, [highRecord, highRecord]), baseline)
+  assert.equal(predict(llama, cpu, ctx, [lowRecord, rate(smaller, 25)]).basis, 'theoretical')
+  const interpolated = predict(smaller, cpu, ctx, [highRecord, lowRecord])
+  assert.equal(interpolated.basis, 'calibrated')
+  assert.deepEqual(predict(smaller, cpu, ctx, [highRecord, highRecord, lowRecord]), interpolated)
+  assert.deepEqual(predict(smaller, cpu, ctx, [rate(llama, 180), rate(low, 185)]), baseline)
+  assert.deepEqual(predict(smaller, cpu, ctx, [rate(llama, 5), rate(low, 42)]), baseline)
+})
+
+test('exact model history wins and incompatible calibration geometries cannot cross', () => {
+  const blind = { ...cpu, bandwidthGBs: null }
+  const record = makeCalibration(smaller, blind, ctx, 11, 90)!
+  const foreign = makeCalibration(llama, blind, ctx, 4, 90)!
+  const disagreement = makeCalibration(llama, blind, ctx, 15, 90)!
+  assert.equal(predict(smaller, blind, ctx, [foreign, disagreement]).basis, 'unknown')
+  assert.deepEqual(
+    predict(smaller, blind, ctx, [foreign, record, foreign]),
+    predict(smaller, blind, ctx, [record]),
+  )
+  assert.equal(predict(smaller, { ...blind, threads: 1 }, ctx, [record]).basis, 'unknown')
+  assert.equal(
+    predict({ ...smaller, windowed: !smaller.windowed }, blind, ctx, [record]).basis,
+    'unknown',
+  )
+  assert.equal(predict(smaller, blind, ctx, [{ ...record, kvFraction: NaN }]).basis, 'unknown')
+  const deep = 32768
+  const shallowSample = makeCalibration(smaller, blind, deep, 11, 90)!
+  assert.equal(predict(smaller, blind, deep, [shallowSample], deep).basis, 'unknown')
+  assert.equal(predict(smaller, blind, deep, [shallowSample], 90).basis, 'calibrated')
+})

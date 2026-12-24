@@ -62,15 +62,20 @@ export const profile = z
     'Free memory exceeds total',
   )
 export const contextSchema = z.int().min(512).max(131072)
-export const optionsSchema = z.strictObject({
-  mode: z.enum(['quick', 'standard', 'deep', 'custom']),
-  context: contextSchema,
-  threads: z.int().min(1).max(256).optional(),
-  batch: z.int().min(1).max(2048).optional(),
-  gpuLayers: z.int().min(0).max(999).optional(),
-  tokens: z.int().min(1).max(512).optional(),
-  repeats: z.int().min(1).max(10).optional(),
-})
+export const optionsSchema = z
+  .strictObject({
+    mode: z.enum(['quick', 'standard', 'deep', 'custom']),
+    context: z.int().min(128).max(131072),
+    threads: z.int().min(1).max(256).optional(),
+    batch: z.int().min(1).max(2048).optional(),
+    gpuLayers: z.int().min(0).max(999).optional(),
+    tokens: z.int().min(1).max(512).optional(),
+    repeats: z.int().min(1).max(10).optional(),
+  })
+  .refine(
+    (o) => o.context >= 512 || (o.mode === 'custom' && (o.tokens ?? 128) <= 32),
+    'Short Ollama contexts require custom mode and an explicit cap of 32 tokens or less',
+  )
 // Explicit editable scenarios, not readings or vendor specifications.
 export const example: Hardware = {
   os: 'Windows',

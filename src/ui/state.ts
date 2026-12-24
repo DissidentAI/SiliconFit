@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, createContext, useContext, useRef } from 'react'
 import type { Hardware, Progress, Installed, Run, Options } from '../contracts.ts'
-import { type Calibration, type Prediction, recommend } from '../engine/index.ts'
+import { reviewHistory } from '../evidence.ts'
+import { type Prediction, recommend } from '../engine/index.ts'
 import { example } from '../profile.ts'
 
 export const github = 'https://github.com/DissidentAI/SiliconFit'
@@ -154,7 +155,12 @@ export function useApp() {
   const [installed, setInstalled] = useState<Installed[] | null>(null)
   const [active, setActive] = useState('')
   const [records, setRecords] = useState<Pair[]>([])
-  const [calibration, setCalibration] = useState<Calibration[]>([])
+  const [runtime, setRuntime] = useState('unknown')
+  const [occupied, setOccupied] = useState<number | null>(null)
+  const { calibration, audit } = useMemo(
+    () => reviewHistory(records, runtime, options),
+    [records, runtime, options],
+  )
   const [error, fail] = useState('')
   const [price, setPrice] = useState<number | null>(null)
   const [tariff, setTariff] = useState(0.25)
@@ -169,8 +175,15 @@ export function useApp() {
     setSource(kind)
   }
   const rows = useMemo(
-    () => recommend(hardware, goal, options.context, source === 'detected' ? calibration : []),
-    [hardware, goal, options.context, source, calibration],
+    () =>
+      recommend(
+        hardware,
+        goal,
+        options.context,
+        source === 'detected' ? calibration : [],
+        occupied ?? undefined,
+      ),
+    [hardware, goal, options.context, source, calibration, occupied],
   )
   const toggle = (id: string) =>
     select((old) => (old.includes(id) ? old.filter((x) => x !== id) : [...old, id]))
@@ -186,10 +199,10 @@ export function useApp() {
       call<Installed[]>('inventory')
         .then(setInstalled)
         .catch(() => setInstalled(null)),
-      call<{ records: Pair[]; calibration: Calibration[] }>('history')
+      call<{ records: Pair[]; runtime: string }>('history')
         .then((x) => {
           setRecords(x.records)
-          setCalibration(x.calibration)
+          setRuntime(x.runtime)
         })
         .catch(report),
     ])
@@ -278,6 +291,9 @@ export function useApp() {
     setActive,
     records,
     calibration,
+    occupied,
+    setOccupied,
+    audit,
     error,
     fail,
     report,

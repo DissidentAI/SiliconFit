@@ -2,17 +2,18 @@ import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { randomUUID } from 'node:crypto'
+import type { RecordPair } from './evidence.ts'
 import { z } from 'zod'
-import type { Hardware, Run, Progress } from './contracts.ts'
-import { models, makeCalibration, type Calibration } from './engine/index.ts'
+import type { Progress } from './contracts.ts'
+import { models } from './engine/index.ts'
 import { scan, diskSpace } from './native/scan.ts'
-import { pull, chat, inventory } from './native/ollama.ts'
+import { pull, chat, inventory, version } from './native/ollama.ts'
 import { benchmark } from './native/bench.ts'
 import { optionsSchema } from './profile.ts'
 
 const dir = join(homedir(), '.siliconfit')
 const file = join(dir, 'measurements-v1.json')
-export type RecordPair = { hardware: Hardware; run: Run }
+
 export async function history(): Promise<RecordPair[]> {
   try {
     const data = JSON.parse(await readFile(file, 'utf8'))
@@ -32,20 +33,12 @@ export async function save(pair: RecordPair) {
   })
   await rename(tmp, file)
 }
-export function calibrations(records: RecordPair[]): Calibration[] {
-  return records.flatMap(({ run, hardware: h }) => {
-    const m = models.find((m) => m.id === run.id && m.digest === run.digest.replace(/^sha256:/, ''))
-    if (
-      !m ||
-      run.backend === 'unknown' ||
-      run.backend !== h.backend ||
-      run.engine !== 'ollama' ||
-      run.options.gpuLayers !== undefined
-    )
-      return []
-    const c = makeCalibration(m, h, run.options.context, run.median)
-    return c ? [c] : []
-  })
+export async function localHistory() {
+  const records = await history()
+  const runtime = records.length
+    ? await version(AbortSignal.timeout(1200)).catch(() => 'unknown')
+    : 'unknown'
+  return { records, runtime }
 }
 export function catalogModel(id: string) {
   const model = models.find((m) => m.id === id)
@@ -84,10 +77,8 @@ export const request = z.discriminatedUnion('action', [
 export async function execute(raw: unknown, signal: AbortSignal, stream: (e: Progress) => void) {
   const p = request.parse(raw)
   switch (p.action) {
-    case 'history': {
-      const records = await history()
-      return { records, calibration: calibrations(records) }
-    }
+    case 'history':
+      return localHistory()
     case 'scan':
       return scan()
     case 'inventory':

@@ -30,7 +30,7 @@ export const seeds: Seed[] = [
     repo: 'HuggingFaceTB/SmolLM2-135M-Instruct',
     family: 'SmolLM',
     name: 'SmolLM2 135M',
-    tags: ['smollm2:135m'],
+    tags: ['smollm2:135m', 'smollm2:135m-instruct-q2_K'],
     roles: 'general',
   },
   ...['0.6', '1.7', '8', '14', '32'].map((n) => ({

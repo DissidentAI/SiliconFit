@@ -1,27 +1,83 @@
 /**
- * Isolated external evaluation. No dataset is ingested into the app.
- * Source and CC BY 4.0 attribution in research/engine-evaluation.md.
+ * Standalone, read-only evaluation of measurements. Attribution, protocol assumptions,
+ * licences and limits are in engine-evaluation.md. No records are imported into the app.
  */
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
 import type { Hardware } from '../src/contracts.ts'
-import { makeCalibration, models, predict, type Range } from '../src/engine/index.ts'
+import {
+  estimate,
+  makeCalibration,
+  models,
+  predict,
+  type ModelGeometry,
+  type Range,
+} from '../src/engine/index.ts'
 
-const source =
-  'https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus/raw/2d8973a712df9f9f06fdddeb2041dde94e581c8a/data/measurements.csv'
-const response = await fetch(source, { redirect: 'error', signal: AbortSignal.timeout(20000) })
-if (!response.ok) throw Error('Dataset unavailable')
-const text = await response.text()
-assert.equal(
-  createHash('sha256').update(text).digest('hex'),
+async function pinned(repo: string, file: string, digest: string) {
+  const dir = process.argv[2]
+  let bytes: Uint8Array
+  if (dir) bytes = await readFile(join(dir, file))
+  else {
+    const response = await fetch('https://huggingface.co/datasets/' + repo + '/data/' + file, {
+      redirect: 'error',
+      signal: AbortSignal.timeout(20000),
+    })
+    if (!response.ok) throw Error('Dataset unavailable: ' + file)
+    bytes = new Uint8Array(await response.arrayBuffer())
+  }
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), digest, file)
+  return new TextDecoder().decode(bytes)
+}
+const mean = (xs: number[]) => xs.reduce((sum, x) => sum + x, 0) / xs.length
+const mid = (s: Range) => mean(s)
+function median(xs: number[]) {
+  assert(xs.length)
+  const sorted = [...xs].sort((a, b) => a - b)
+  return mid([sorted[Math.floor((xs.length - 1) / 2)], sorted[Math.floor(xs.length / 2)]])
+}
+const error = (predicted: number, actual: number) => (100 * (predicted - actual)) / actual
+const one = (n: number) => Number(n.toFixed(1))
+const inside = (s: Range, y: number) => s[0] <= y && y <= s[1]
+type Accelerator = 'Metal' | 'CUDA' | 'ROCm'
+function rig(backend: Accelerator, name: string, memory: number, bandwidth: number): Hardware {
+  const apple = backend === 'Metal'
+  return {
+    os: apple ? 'macOS' : 'Linux',
+    arch: apple ? 'arm64' : 'x64',
+    cpu: 'Unspecified',
+    cores: null,
+    ramGB: apple ? memory : 32,
+    freeRamGB: null,
+    diskGB: null,
+    backend,
+    bandwidthGBs: null,
+    watts: null,
+    gpus: [
+      {
+        name,
+        vramGB: apple ? null : memory,
+        freeGB: null,
+        memory: apple ? 'unified' : 'dedicated',
+        bandwidthGBs: bandwidth,
+      },
+    ],
+  }
+}
+
+// Revisit the alpha pilot with distinct allocation and occupancy inputs.
+const consumer = await pinned(
+  'khadim-hussain/llama-bench-consumer-gpus/raw/2d8973a712df9f9f06fdddeb2041dde94e581c8a',
+  'measurements.csv',
   'ac2a8ce6f6409edf9a0e9ec29e371cf272f26fb0c91e4d69370c9b32e1f6d487',
 )
-// The pinned selection has no CSV escapes. Fail closed if that changes.
-const [header, ...rows] = text.trim().split(/\r?\n/)
+const [header, ...rows] = consumer.trim().split(/\r?\n/)
 const keys = header.split(',')
 for (const depth of [0, 4096]) {
-  console.log('Initial depth', depth)
-  const context = 2 * depth + 128
+  const context = depth + 512
+  const occupancy = depth + 64
   const data = rows
     .filter(
       (r) =>
@@ -40,67 +96,174 @@ for (const depth of [0, 4096]) {
       assert(model)
       const bw = ({ 'RTX 4050 Laptop': 192, 'RTX 5090': 1792 } as Record<string, number>)[r.hardware]
       assert(bw)
-      const hardware: Hardware = {
-        os: r.hardware === 'RTX 5090' ? 'Linux' : 'Windows',
-        arch: 'x64',
-        cpu: r.cpu,
-        cores: null,
-        // Fixed nonbinding RAM scenario, never reported as the host's physical inventory.
-        ramGB: 32,
-        freeRamGB: null,
-        diskGB: null,
-        backend: 'CUDA',
-        bandwidthGBs: null,
-        watts: null,
-        gpus: [
-          {
-            name: r.hardware,
-            vramGB: Number(r.vram_gb),
-            freeGB: null,
-            memory: 'dedicated',
-            bandwidthGBs: bw,
-          },
-        ],
-      }
-      // 128 generated tokens => average occupied KV depth ~initial depth + 64.
-      const prediction = predict(model, hardware, context)
-
-      return { model, hardware, bw, actual: Number(r.tg_tps), speed: prediction.speed }
+      const hardware = rig('CUDA', r.hardware, Number(r.vram_gb), bw)
+      hardware.os = r.hardware === 'RTX 5090' ? 'Linux' : 'Windows'
+      hardware.cpu = r.cpu
+      return { model, hardware, bw, actual: Number(r.tg_tps) }
     })
   assert.equal(data.length, 4)
-  const mid = (s: Range) => (s[0] + s[1]) / 2
-  const folds = data.flatMap(({ hardware, model, bw, actual, speed }) => {
-    if (!speed) {
-      console.log('No full offload prediction', hardware.gpus[0].name, model.id)
-      return []
-    }
+  const folds = data.map(({ model, hardware, bw, actual }) => {
     const local = data.find((v) => v.bw === bw && v.model.id !== model.id)!
-    const remote = data.find((v) => v.bw !== bw && v.model.id === model.id)!
-    const record = makeCalibration(local.model, local.hardware, context, local.actual)
-    const calibrated = record ? predict(model, hardware, context, [record]) : null
-    const ape = (pred: number) => (Math.abs(pred - actual) / actual) * 100
+    const record = makeCalibration(local.model, local.hardware, context, local.actual, occupancy)
+    const applied = predict(model, hardware, context, record ? [record] : [], occupancy)
+    const theory = predict(model, hardware, context, [], occupancy)
+    const alpha = predict(model, hardware, 2 * depth + 128)
+    const unguarded =
+      record && theory.offload === 1
+        ? record.effectiveGBs / makeCalibration(model, hardware, context, 1, occupancy)!.workGB
+        : null
+    const ape = (pred: number) => Math.abs(error(pred, actual))
     return {
       gpu: hardware.gpus[0].name,
       model: model.id,
-      ideal: ape(bw / model.sizeGB),
-      crossDevice: ape((remote.actual * bw) / remote.bw),
-      theoretical: ape(mid(speed)),
-      corrected:
-        calibrated?.speed && calibrated.basis === 'calibrated' ? ape(mid(calibrated.speed)) : null,
-      insideTheory: speed[0] <= actual && actual <= speed[1],
-      insideCorrected:
-        calibrated?.speed && calibrated.basis === 'calibrated'
-          ? calibrated.speed[0] <= actual && actual <= calibrated.speed[1]
-          : null,
+      alpha: alpha.speed ? ape(mid(alpha.speed)) : null,
+      theory: theory.speed ? ape(mid(theory.speed)) : null,
+      unguarded: unguarded === null ? null : ape(unguarded),
+      applied: applied.speed ? ape(mid(applied.speed)) : null,
+      basis: applied.basis,
+      inside: applied.speed ? inside(applied.speed, actual) : null,
     }
   })
+  console.log('Llama 3 pilot, initial depth', depth)
   console.table(folds)
-  for (const key of ['ideal', 'crossDevice', 'theoretical', 'corrected'] as const) {
-    const usable = folds.flatMap((row) => row[key] ?? [])
+  const matched = folds.filter(
+    (f) => f.alpha !== null && f.theory !== null && f.unguarded !== null && f.applied !== null,
+  )
+  for (const key of ['alpha', 'theory', 'unguarded', 'applied'] as const) {
+    const eligible = folds.flatMap((f) => f[key] ?? [])
+    assert(matched.length > 0)
     console.log(
       key,
-      (usable.reduce((s, v) => s + v, 0) / usable.length).toFixed(1) + '% MAPE',
-      usable.length + ' of ' + data.length,
+      one(mean(eligible)),
+      '% MAPE',
+      eligible.length,
+      'of',
+      data.length,
+      '| matched',
+      one(mean(matched.map((f) => f[key]!))),
+      '% on',
+      matched.length,
     )
   }
 }
+
+// Llama 2 is outside the shipping catalogue. Use the geometry and Q4_0 file from the
+// benchmark instructions. No models are downloaded. The digest identifies the reference
+// file and does not certify the identity of every community submission.
+const reference: ModelGeometry = {
+  architecture: 'llama',
+  context: 4096,
+  layers: 32,
+  kvHeads: 32,
+  headDim: 128,
+  windowed: false,
+  paramsB: 6.738417664,
+  activeB: 6.738417664,
+  quant: 'Q4_0',
+  sizeGB: 3.82580704,
+  weightBytes: 3825807040,
+  digest: '78b8f9777dd620ad29cd2cffb6653b17fa8a5b1fddc1b8821180d60eedd24d48',
+}
+const repo = 'localai4/localai-hardware-dataset/raw/2c2c78305f0ca2b94c7a934c8ac1dbf4bc5827c3'
+interface Device {
+  slug: string
+  name: string
+  vramGb: number
+  memoryBandwidthGbps: number
+}
+interface Observation {
+  sourceId: string
+  gpuSlug: string
+  modelSlug: string
+  quant: string
+  backend: string
+  runtime: string
+  generatedTokens: number
+  promptTokens: number
+  flashAttention: string | null
+  tokensPerSec: number
+}
+const inventory: Device[] = JSON.parse(
+  await pinned(repo, 'gpus.json', '6817153cee7d7c25811f1f6b332fd13db23a32e7cb6aeec882188502bb8e0d7e'),
+).rows
+const runs: Observation[] = JSON.parse(
+  await pinned(
+    repo,
+    'measured-benchmarks.json',
+    'b348e6eb1d8f470627b48b48652b51f8ab34511f0f01f9b2e083afe3aada3959',
+  ),
+).rows
+assert.equal(runs.length, 908)
+const devices = new Map(inventory.map((x) => [x.slug, x]))
+const groups = [
+  ['CUDA', '15013', 'off'],
+  ['CUDA', '15013', 'on'],
+  ['ROCm', '15021', 'off'],
+  ['ROCm', '15021', 'on'],
+  ['Metal', '4167', null],
+  ['Metal', '4167', 'on'],
+] as const
+const all = new Set<string>()
+const report = groups.map(([backend, thread, fa]) => {
+  const selected = runs.filter(
+    (r) =>
+      r.runtime === 'llama.cpp' &&
+      r.modelSlug === 'meta-llama-llama-2-7b-hf' &&
+      r.quant === 'Q4_0' &&
+      r.sourceId === 'llamacpp-discussion-' + thread &&
+      r.backend === backend &&
+      r.generatedTokens === 128 &&
+      r.promptTokens === 512 &&
+      r.flashAttention === fa &&
+      !['rtx-4050-laptop', 'rtx-5090'].includes(r.gpuSlug),
+  )
+  const slugs = new Set(selected.map((r) => r.gpuSlug))
+  const targets = [...slugs].flatMap((slug) => {
+    const g = devices.get(slug)
+    if (!g || !(g.vramGb > 0 && g.memoryBandwidthGbps > 0)) return []
+    if (backend === 'ROCm' && !/^(rx-|amd-instinct-|amd-radeon-pro-)/.test(slug)) return []
+    const bw = g.memoryBandwidthGbps
+    const h = rig(backend, g.name, g.vramGb, bw)
+    const p = estimate(reference, h, 512, [], 64)
+    if (!p.speed || p.offload !== 1) return []
+    const speeds = selected.filter((r) => r.gpuSlug === slug).map((r) => r.tokensPerSec)
+    assert(speeds.every((s) => Number.isFinite(s) && s > 0))
+    all.add(slug)
+    return [{ slug, bw, speed: p.speed, actual: median(speeds), count: speeds.length }]
+  })
+  assert(targets.length)
+  // One fold per GPU label. No result for the held-out label contributes to its baseline.
+  const folds = targets.map((t) => {
+    const train = targets.filter((r) => r.slug !== t.slug)
+    const remote = train.length ? median(train.map((r) => r.actual / r.bw)) * t.bw : null
+    return {
+      ideal: Math.abs(error(t.bw / reference.sizeGB, t.actual)),
+      remote: remote === null ? null : Math.abs(error(remote, t.actual)),
+      signed: error(mid(t.speed), t.actual),
+      inside: inside(t.speed, t.actual),
+    }
+  })
+  const average = (f: (r: (typeof folds)[number]) => number) => one(mean(folds.map(f)))
+  return {
+    backend,
+    fa: fa ?? 'unspecified',
+    rows: selected.length,
+    used: targets.reduce((n, t) => n + t.count, 0),
+    devices: slugs.size,
+    scored: targets.length,
+    idealMAPE: average((r) => r.ideal),
+    remoteMAPE: targets.length === 1 ? null : average((r) => r.remote!),
+    engineMAPE: average((r) => Math.abs(r.signed)),
+    bias: average((r) => r.signed),
+    medianAPE: one(median(folds.map((r) => Math.abs(r.signed)))),
+    inside: folds.filter((f) => f.inside).length,
+  }
+})
+console.log('Llama 2, pp512/tg128, by backend and flash attention. Errors in percent.')
+console.table(report)
+console.log(
+  'Distinct GPU labels scored',
+  all.size,
+  'rows used',
+  report.reduce((n, r) => n + r.used, 0),
+)

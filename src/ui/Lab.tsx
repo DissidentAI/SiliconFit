@@ -11,6 +11,9 @@ export function Lab() {
     hardware,
     options,
     setOptions,
+    occupied,
+    setOccupied,
+    calibration,
     apply,
     go,
     rows,
@@ -24,6 +27,7 @@ export function Lab() {
   } = useFit()
   const [draft, setDraft] = useState(hardware)
   const [ctx, setCtx] = useState<number | null>(options.context)
+  const [depth, setDepth] = useState(occupied)
   const [cost, setCost] = useState(price)
   const [id, setId] = useState(selection[0] || rows[0].model.id)
   const current = rows.find((p) => p.model.id === id)!
@@ -32,8 +36,19 @@ export function Lab() {
     patch({ gpus: draft.gpus.map((g, k) => (i === k ? { ...g, ...diff } : g)) })
   const parsed = profile.safeParse(draft)
   const next =
-    parsed.success && ctx && Number.isInteger(ctx) && ctx >= 512 && ctx <= 131072
-      ? predict(current.model, parsed.data, ctx)
+    parsed.success &&
+    ctx &&
+    Number.isInteger(ctx) &&
+    ctx >= 512 &&
+    ctx <= 131072 &&
+    (depth === null || (Number.isInteger(depth) && depth >= 0 && depth <= ctx))
+      ? predict(
+          current.model,
+          parsed.data,
+          ctx,
+          draft === hardware && source === 'detected' ? calibration : [],
+          depth ?? undefined,
+        )
       : null
   return (
     <>
@@ -58,6 +73,7 @@ export function Lab() {
             return
           }
           setOptions({ ...options, context: ctx })
+          setOccupied(depth)
           setPrice(cost)
           if (draft !== hardware) apply(parsed.data, 'simulated')
           go('overview')
@@ -239,6 +255,20 @@ export function Lab() {
               step={1}
               onChange={setCtx}
             />
+            <Numeric
+              label={t('Mean KV occupancy · tokens', 'Occupation KV moyenne · tokens')}
+              value={depth}
+              min={0}
+              max={ctx ?? 131072}
+              step={1}
+              onChange={setDepth}
+            />
+            <p>
+              {t(
+                'Leave blank for half the context. The full context still counts toward memory.',
+                'Par défaut, la moitié du contexte. Le calcul mémoire réserve toujours la totalité.',
+              )}
+            </p>
             {next ? (
               <>
                 <dl>
@@ -309,7 +339,7 @@ export function Compare() {
   const columns = choices.flatMap((p) =>
     showBefore && previous
       ? [
-          { p: predict(p.model, previous, options.context), old: true },
+          { p: predict(p.model, previous, options.context, [], p.occupiedTokens), old: true },
           { p, old: false },
         ]
       : [{ p, old: false }],

@@ -1,6 +1,8 @@
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
+import type { BigIntStats } from 'node:fs'
 import { open, realpath, stat } from 'node:fs/promises'
+import { relative } from 'node:path'
 import { promisify } from 'node:util'
 import { z } from 'zod'
 import type { Backend, Options, Progress, Run, Sample } from '../contracts.ts'
@@ -51,35 +53,49 @@ export async function benchmark(
   const samples: Sample[] = []
   const date = new Date().toISOString()
   report({ status: 'Warm-up', completed: 0, total: options.repeats })
-  await chat(
-    id,
-    [{ role: 'user', content: prompt(0) }],
-    { ...options, tokens: 8 },
-    timeout,
-    () => {},
-  )
+  await chat(id, [{ role: 'user', content: prompt(0) }], { ...options, tokens: 8 }, timeout, () => {}, {
+    gpu: false,
+    revision: model.digest,
+    warmup: true,
+  })
   let backend: Backend = 'CPU'
+  let observedCpu: boolean | null = null
+  let verifiedContext = true
   for (let i = 1; i <= options.repeats; i++) {
     timeout.throwIfAborted()
     report({ status: 'Run ' + i, completed: i - 1, total: options.repeats })
-    const sample = await chat(
-      id,
-      [{ role: 'user', content: prompt(i) }],
-      options,
-      timeout,
-      () => {},
-      { gpu: !!hasSMI, revision: model.digest },
-    )
+    const sample = await chat(id, [{ role: 'user', content: prompt(i) }], options, timeout, () => {}, {
+      gpu: !!hasSMI,
+      revision: model.digest,
+    })
     samples.push(sample)
     const device = await placement(model.digest, timeout).catch(() => null)
     timeout.throwIfAborted()
+    if (device?.context == null) verifiedContext = false
     if (device?.context && device.context !== options.context)
       throw new Error(
-        'Ollama changed the requested context. Choose the effective context and retry.',
+        'Ollama changed the requested context to ' +
+          device.context +
+          ' tokens. Choose the effective context and retry.',
       )
+    if (device?.cpu != null) {
+      if (observedCpu !== null && observedCpu !== device.cpu)
+        throw new Error('Ollama device placement changed during the benchmark')
+      observedCpu = device.cpu
+    }
     if (!device?.cpu) backend = 'unknown'
     report({ status: 'Run ' + i, completed: i, total: options.repeats })
   }
+  // A tag can be moved while the final request is still generating.
+  const [after, current] = await Promise.all([
+    localModel(id, timeout),
+    version(timeout).catch(() => 'unknown'),
+  ])
+  timeout.throwIfAborted()
+  if (model.digest !== after.digest || model.quant !== after.quant)
+    throw new Error('Model revision changed during the benchmark')
+  if (v !== 'unknown' && current !== 'unknown' && current !== v)
+    throw new Error('Ollama version changed during the benchmark')
   return {
     protocol: 'sf-ollama-v1',
     date,
@@ -87,28 +103,82 @@ export async function benchmark(
     quant: model.quant,
     digest: model.digest,
     engine: 'ollama',
-    version: v,
+    version: current === v ? v : 'unknown',
     backend,
+    verifiedContext,
     options,
     ...summarize(samples),
   }
 }
 
-const llamaRow = z.object({
+// The two synthetic tests must describe one model, build and configuration.
+// Keep these fields transient. In particular, the filename never enters a Run.
+const llamaSettings = z.object({
   build_commit: z.string().regex(/^(?:[0-9a-f]{6,64}|unknown)$/i),
   build_number: z.number().int().nonnegative(),
-  backends: z.string(),
-  n_gpu_layers: z.number().int(),
-  n_prompt: z.number().int().nonnegative(),
-  n_gen: z.number().int().nonnegative(),
-  n_threads: z.number().int().positive().optional(),
-  n_batch: z.number().int().positive().optional(),
-  model_type: z.string().optional(),
-  samples_ns: z.array(z.number().positive()).max(10),
+  backends: z.string().min(1),
+  n_gpu_layers: z.int().min(-1).max(999),
+  n_depth: z.int().nonnegative(),
+  n_threads: z.int().min(1).max(256),
+  n_batch: z.int().min(1).max(2048),
+  n_ubatch: z.int().positive(),
+  model_filename: z.string().min(1),
+  model_type: z.string().min(1),
+  model_size: z.int().positive(),
+  model_n_params: z.int().positive(),
+  type_k: z.literal('f16'),
+  type_v: z.literal('f16'),
+  embeddings: z.literal(false),
+  flash_attn: z.union([z.int(), z.boolean()]).optional(),
+  devices: z.string().optional(),
+  split_mode: z.string().optional(),
+  tensor_split: z.string().optional(),
 })
 
-export function parseLlamaBench(raw: string, input: Options, hash: string, date: string): Run {
+const llamaRow = llamaSettings.extend({
+  n_prompt: z.number().int().nonnegative(),
+  n_gen: z.number().int().nonnegative(),
+  samples_ns: z.array(z.int().positive()).max(10),
+})
+
+function initialDepth(options: ReturnType<typeof plan>) {
+  return Math.max(0, options.context - Math.max(256, options.tokens))
+}
+
+function llamaPlan(input: Options) {
   const options = plan(input)
+  if (options.context < 512) throw new Error('llama-bench requires at least 512 context tokens')
+  return options
+}
+
+// b13705's llama_ftype_name uses spelled-out K variants and explicitly
+// identifies inferences made from the tensor types of older GGUFs.
+function quantization(type: string) {
+  if (/\(guessed\)/i.test(type)) return null
+  const label = type.trim().toUpperCase()
+  const k = label.match(/(?:^|\s)(Q[2-5]_K) - (SMALL|MEDIUM|LARGE)$/)
+  if (k) {
+    if (k[1] === 'Q2_K' && k[2] === 'MEDIUM') return 'Q2_K'
+    if (k[2] === 'LARGE' && k[1] !== 'Q3_K') return null
+    return k[1] + '_' + k[2][0]
+  }
+  if (/(?:^|\s)MXFP4 MOE$/.test(label)) return 'MXFP4'
+  return (
+    label.match(
+      /(?:^|\s)(F32|F16|BF16|F8_E4M3|NVFP4|MXFP4|(?:I|P?T)?Q\d[_A-Z0-9]*)(?: - [\d.]+ BPW(?: TERNARY)?)?$/,
+    )?.[1] ?? null
+  )
+}
+
+export function parseLlamaBench(
+  raw: string,
+  input: Options,
+  hash: string,
+  date: string,
+  path?: string,
+): Run {
+  const options = llamaPlan(input)
+  if (!/^[0-9a-f]{64}$/.test(hash)) throw new Error('Invalid GGUF digest')
   let result: unknown
   try {
     result = JSON.parse(raw)
@@ -122,6 +192,14 @@ export function parseLlamaBench(raw: string, input: Options, hash: string, date:
   if (
     !pp ||
     !tg ||
+    !Object.keys(llamaSettings.shape).every(
+      (key) => pp[key as keyof typeof pp] === tg[key as keyof typeof tg],
+    ) ||
+    tg.n_depth !== initialDepth(options) ||
+    (path !== undefined && relative(path, tg.model_filename) !== '') ||
+    (options.threads !== undefined && tg.n_threads !== options.threads) ||
+    (options.batch !== undefined && tg.n_batch !== options.batch) ||
+    (options.gpuLayers !== undefined && tg.n_gpu_layers !== options.gpuLayers) ||
     pp.samples_ns.length !== options.repeats ||
     tg.samples_ns.length !== options.repeats
   )
@@ -135,17 +213,15 @@ export function parseLlamaBench(raw: string, input: Options, hash: string, date:
     ttftMs: null,
     loadMs: null,
   }))
-  if (tg.n_threads) options.threads = tg.n_threads
-  if (tg.n_batch) options.batch = tg.n_batch
+  options.threads = tg.n_threads
+  options.batch = tg.n_batch
   if (tg.n_gpu_layers >= 0) options.gpuLayers = tg.n_gpu_layers
-  const quant =
-    tg.model_type?.match(/(?:^|\s)(F32|F16|BF16|I?Q\d[_A-Z0-9]*)$/i)?.[1].toUpperCase() ?? null
   return {
     protocol: 'sf-llama-bench-v1',
     date,
     id: 'gguf:' + hash.slice(0, 12),
     digest: hash,
-    quant,
+    quant: quantization(tg.model_type),
     engine: 'llama-bench',
     version: 'b' + tg.build_number + '-' + tg.build_commit,
     backend: tg.n_gpu_layers === 0 || tg.backends === 'CPU' ? 'CPU' : 'unknown',
@@ -154,9 +230,22 @@ export function parseLlamaBench(raw: string, input: Options, hash: string, date:
   }
 }
 
-async function hashGGUF(file: string, signal: AbortSignal) {
+function checkFile(before: BigIntStats, after: BigIntStats) {
+  if (
+    !after.isFile() ||
+    before.dev !== after.dev ||
+    before.ino !== after.ino ||
+    before.size !== after.size ||
+    before.mtimeNs !== after.mtimeNs ||
+    before.ctimeNs !== after.ctimeNs
+  )
+    throw new Error('GGUF file changed during the benchmark')
+}
+
+async function hashGGUF(file: string, before: BigIntStats, signal: AbortSignal) {
   const handle = await open(file, 'r')
   try {
+    checkFile(before, await handle.stat({ bigint: true }))
     const magic = Buffer.alloc(4)
     await handle.read(magic, 0, 4, 0)
     if (!magic.equals(Buffer.from('GGUF'))) throw new Error('Expected a GGUF file')
@@ -171,7 +260,7 @@ async function hashGGUF(file: string, signal: AbortSignal) {
 
 /** Local CLI only. No web API exposes paths or process arguments. */
 export async function llamaBench(file: string, input: Options, signal: AbortSignal): Promise<Run> {
-  const opts = plan(input)
+  const opts = llamaPlan(input)
   signal.throwIfAborted()
   if (!/\.gguf$/i.test(file) || /[\x00-\x1f,]/.test(file) || /^[\\/]{2}/.test(file))
     throw new Error('Expected a local .gguf file')
@@ -180,15 +269,18 @@ export async function llamaBench(file: string, input: Options, signal: AbortSign
     !/\.gguf$/i.test(path) ||
     /[\x00-\x1f,]/.test(path) ||
     /^[\\/]{2}/.test(path) ||
-    /-\d{5}-of-\d{5}\.gguf$/i.test(path) ||
-    !(await stat(path)).isFile()
+    /-\d{5}-of-\d{5}\.gguf$/i.test(path)
   )
     throw new Error('Expected one regular, unsharded local .gguf file')
+  const before = await stat(path, { bigint: true })
+  if (!before.isFile()) throw new Error('Expected one regular, unsharded local .gguf file')
   const exe = await executable('llama-bench')
   if (!exe) throw new Error('Install llama-bench from llama.cpp and add it to PATH')
   const timeout = AbortSignal.any([signal, AbortSignal.timeout(60 * 60 * 1000)])
-  const hash = await hashGGUF(path, timeout)
-  const depth = Math.max(0, opts.context - Math.max(256, opts.tokens))
+  const hash = await hashGGUF(path, before, timeout)
+  checkFile(before, await stat(path, { bigint: true }))
+  timeout.throwIfAborted()
+  const depth = initialDepth(opts)
   const args = [
     '-m',
     path,
@@ -217,6 +309,7 @@ export async function llamaBench(file: string, input: Options, signal: AbortSign
     timeout.throwIfAborted()
     throw new Error('llama-bench failed. Check the local GGUF, memory and llama.cpp version.')
   })
+  checkFile(before, await stat(path, { bigint: true }))
   timeout.throwIfAborted()
-  return parseLlamaBench(stdout, opts, hash, date)
+  return parseLlamaBench(stdout, opts, hash, date, path)
 }

@@ -1,5 +1,5 @@
 import type { Hardware } from '../contracts.ts'
-import type { Model } from './types.ts'
+import type { ModelGeometry as Model } from './types.ts'
 
 const GiB = 2 ** 30
 
@@ -23,11 +23,13 @@ function selectedCards(h: Hardware) {
   const intel = /Intel|Iris|Arc |UHD /i
   if (h.backend === 'CUDA')
     return h.gpus.filter(
-      (g) => nvidia.test(g.name) || (!intel.test(g.name) && !amd.test(g.name) && !/apple/i.test(g.name)),
+      (g) =>
+        nvidia.test(g.name) || (!intel.test(g.name) && !amd.test(g.name) && !/apple/i.test(g.name)),
     )
   if (h.backend === 'ROCm')
     return h.gpus.filter(
-      (g) => amd.test(g.name) || (!intel.test(g.name) && !nvidia.test(g.name) && !/apple/i.test(g.name)),
+      (g) =>
+        amd.test(g.name) || (!intel.test(g.name) && !nvidia.test(g.name) && !/apple/i.test(g.name)),
     )
   return h.gpus
 }

@@ -143,3 +143,29 @@ test('Optional offline export loads the full catalogue without requests', async 
   await expect(page.locator('.result')).toHaveCount(recommend(example, 'general', 4096).length)
   expect(errors).toEqual([])
 })
+
+test('KV occupancy in the simulator stays in bounds and matches the CLI', async ({ page }) => {
+  const issues: string[] = []
+  page.on('pageerror', (e) => issues.push(e.message))
+  await page.goto('/#lab')
+  const occupancy = page.getByLabel('Mean KV occupancy')
+  await occupancy.fill('4097')
+  await expect(page.getByText('Apply configuration')).toBeDisabled()
+  await occupancy.fill('128')
+  await page.getByText('Apply configuration').click()
+  await page.locator('.identity').first().click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('128 tokens')
+  const result = JSON.parse(
+    execFileSync(
+      process.execPath,
+      ['build/siliconfit.cjs', 'simulate', '--occupied', '128', '--json'],
+      { encoding: 'utf8' },
+    ),
+  ).results[0]
+  expect(result.occupiedTokens).toBe(128)
+  await expect(dialog).toContainText(result.model.id)
+  const rate = result.speed.map((x: number) => String(+x.toPrecision(x >= 100 ? 3 : 2))).join(' – ')
+  await expect(dialog).toContainText(rate)
+  expect(issues).toEqual([])
+})

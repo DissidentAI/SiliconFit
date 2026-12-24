@@ -1,11 +1,11 @@
 import type { Hardware } from '../contracts.ts'
-import type { Model, Range, Calibration } from './types.ts'
+import type { ModelGeometry as Model, Range, Calibration } from './types.ts'
 import { planMemory, kvBytes, uncertainBackend } from './memory.ts'
 type Plan = ReturnType<typeof planMemory>
 
-// Read active weights plus cache at mid-context. Residency always needs all experts.
-function work(m: Model, context: number) {
-  return ((m.weightBytes * m.activeB) / m.paramsB + kvBytes(m, context) / 2) / 1e9
+// Decode reads occupied KV only. Memory planning reserves the entire configured context.
+function work(m: Model, occupiedTokens: number) {
+  return ((m.weightBytes * m.activeB) / m.paramsB + kvBytes(m, occupiedTokens)) / 1e9
 }
 function profile(m: Model, h: Hardware, plan: Plan) {
   // Only compared locally. Omit volatile free memory, power, clocks and temperatures.
@@ -14,11 +14,14 @@ function profile(m: Model, h: Hardware, plan: Plan) {
     h.arch,
     h.cpu,
     h.cores,
+    h.threads,
     h.ramGB,
     h.backend,
     h.gpus.map((g) => [g.name, g.memory, g.vramGB, g.driver]),
     m.architecture,
     m.quant,
+    m.windowed,
+    m.paramsB > m.activeB,
     plan.offload,
   ])
 }
@@ -28,6 +31,7 @@ export function makeCalibration(
   h: Hardware,
   context: number,
   tps: number,
+  occupiedTokens: number = Math.floor(context / 2),
 ): Calibration | null {
   if (
     !Number.isFinite(tps) ||
@@ -35,7 +39,10 @@ export function makeCalibration(
     tps > 100000 ||
     !Number.isSafeInteger(context) ||
     context < 1 ||
-    context > m.context
+    context > m.context ||
+    !Number.isSafeInteger(occupiedTokens) ||
+    occupiedTokens < 0 ||
+    occupiedTokens > context
   )
     return null
   const plan = planMemory(m, h, context)
@@ -48,8 +55,17 @@ export function makeCalibration(
     (plan.accelerated && plan.offload < 1)
   )
     return null
-  const workGB = work(m, context)
-  return { profile: profile(m, h, plan), context, digest: m.digest, workGB, effectiveGBs: tps * workGB }
+  const workGB = work(m, occupiedTokens)
+  const kvFraction = kvBytes(m, occupiedTokens) / 1e9 / workGB
+  return {
+    profile: profile(m, h, plan),
+    context,
+    occupiedTokens,
+    kvFraction,
+    digest: m.digest,
+    workGB,
+    effectiveGBs: tps * workGB,
+  }
 }
 
 function calibratedSpeed(
@@ -58,32 +74,79 @@ function calibratedSpeed(
   plan: Plan,
   n: number,
   records: Calibration[],
+  occupiedTokens: number,
+  theory: Range | null,
 ): Range | null {
   if (!records.length) return null
   const key = profile(m, h, plan)
-  const bytes = work(m, n)
-  const rates = records
-    .filter(
-      (c) =>
-        c.profile === key &&
-        Number.isFinite(c.effectiveGBs) &&
-        c.effectiveGBs > 0 &&
-        n / c.context >= 0.5 &&
-        n / c.context <= 2 &&
-        bytes / c.workGB >= 0.25 &&
-        bytes / c.workGB <= 4,
-    )
-    .map((c) => c.effectiveGBs / bytes)
-    .sort((x, y) => x - y)
-  if (!rates.length) return null
-  const center = median(rates)
-  const mad = median(rates.map((r) => Math.abs(r - center)).sort((x, y) => x - y))
-  if (mad > center * 0.5) return null
-  const halfWidth = Math.max(2 * mad, center * (rates.length < 3 ? 0.45 : 0.3))
+  const bytes = work(m, occupiedTokens)
+  const kvFraction = kvBytes(m, occupiedTokens) / 1e9 / bytes
+  const matching = records.filter(
+    (c) =>
+      c.profile === key &&
+      typeof c.digest === 'string' &&
+      c.digest.length > 0 &&
+      Number.isFinite(c.effectiveGBs) &&
+      c.effectiveGBs > 0 &&
+      Number.isSafeInteger(c.context) &&
+      Number.isSafeInteger(c.occupiedTokens) &&
+      c.occupiedTokens >= 0 &&
+      c.occupiedTokens <= c.context &&
+      Number.isFinite(c.kvFraction) &&
+      c.kvFraction >= 0 &&
+      c.kvFraction <= 1 &&
+      Math.abs(c.kvFraction - kvFraction) <= 0.2 &&
+      n / c.context >= 0.5 &&
+      n / c.context <= 2 &&
+      Number.isFinite(c.workGB) &&
+      bytes / c.workGB >= 0.25 &&
+      bytes / c.workGB <= 4,
+  )
+  if (!matching.length) return null
+  const exact = matching.filter((c) => c.digest === m.digest)
+  let rates: number[]
+  if (exact.length) {
+    rates = exact.map((c) => c.effectiveGBs / bytes)
+  } else {
+    // Repeated runs of one proxy must not overwhelm independent weights.
+    const groups = new Map<string, Calibration[]>()
+    for (const sample of matching) {
+      const group = groups.get(sample.digest) ?? []
+      group.push(sample)
+      groups.set(sample.digest, group)
+    }
+    const workloads: number[] = []
+    rates = []
+    for (const group of groups.values()) {
+      const { center, mad } = dispersion(group.map((c) => c.effectiveGBs / bytes))
+      if (mad > center * 0.25) return null
+      rates.push(center)
+      workloads.push(median(group.map((c) => c.workGB)))
+    }
+    // A single source model made the external pilot worse at depth 4096.
+    // Preserve an available baseline unless two distinct weights bracket the target.
+    if (theory && (groups.size < 2 || Math.min(...workloads) > bytes || Math.max(...workloads) < bytes))
+      return null
+  }
+  const { center, mad } = dispersion(rates)
+  if (
+    !Number.isFinite(center) ||
+    center <= 0 ||
+    mad > center * 0.25 ||
+    (!exact.length && theory && (center < theory[0] || center > theory[1]))
+  )
+    return null
+  const halfWidth = Math.max(2 * mad, center * (exact.length >= 3 ? 0.3 : 0.45))
   return [Math.max(0.01 * center, center - halfWidth), center + halfWidth]
 }
 
-function median(sorted: number[]) {
+function dispersion(rates: number[]) {
+  const center = median(rates)
+  return { center, mad: median(rates.map((r) => Math.abs(r - center))) }
+}
+
+function median(values: number[]) {
+  const sorted = values.sort((a, b) => a - b)
   return (sorted[Math.floor(sorted.length / 2)] + sorted[Math.floor((sorted.length - 1) / 2)]) / 2
 }
 
@@ -91,15 +154,23 @@ function positive(n: number | null | undefined) {
   return n != null && n > 0 && Number.isFinite(n) ? n : null
 }
 
-export function throughput(m: Model, h: Hardware, plan: Plan, n: number, records: Calibration[]) {
+export function throughput(
+  m: Model,
+  h: Hardware,
+  plan: Plan,
+  n: number,
+  records: Calibration[],
+  occupiedTokens: number,
+) {
   const gpu = plan.devices[0] ?? plan.selected[0]
   const cpuBW = positive(h.bandwidthGBs)
   const gpuBW = positive(gpu?.bandwidthGBs) ?? (plan.unified ? cpuBW : null)
   const cpuPeak = positive(h.tflops),
     gpuPeak = positive(gpu?.tflops)
   const f = plan.offload
-  const gb = work(m, n)
   const theoretical = (upper: boolean, batch: number) => {
+    // Prefill keeps the same fixed 256-token scenario when decode depth changes.
+    const gb = work(m, batch === 1 ? occupiedTokens : Math.floor(n / 2))
     function seconds(fraction: number, bw: number | null, peak: number | null, gpu: boolean) {
       if (!fraction) return 0
       if (!bw || (!peak && batch > 1)) return Infinity
@@ -115,8 +186,9 @@ export function throughput(m: Model, h: Hardware, plan: Plan, n: number, records
     if (plan.devices.length > 1 || plan.shared || !theoretical(false, batch)) return null
     return [theoretical(false, batch), theoretical(true, batch)]
   }
-  const corrected = calibratedSpeed(m, h, plan, n, records)
-  const speed = corrected ?? estimate(1)
+  const theory = estimate(1)
+  const corrected = calibratedSpeed(m, h, plan, n, records, occupiedTokens, theory)
+  const speed = corrected ?? theory
   const promptSpeed = n >= 256 ? estimate(256) : null
   const ttftMs: Range | null =
     promptSpeed && speed

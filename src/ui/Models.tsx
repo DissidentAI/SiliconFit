@@ -398,6 +398,10 @@ export function Details({ p }: { p: Prediction }) {
               range(p.ttftMs, ' ms'),
             ],
             ['RAM / VRAM', num(p.ramGB) + ' / ' + num(p.vramGB) + ' GiB'],
+            [
+              t('Mean occupancy · generation', 'Occupation moyenne · génération'),
+              p.occupiedTokens + ' tokens',
+            ],
             ['KV (F16) · ' + options.context, num(p.kvGB) + ' GiB'],
             [t('Runtime overhead', 'Surcoût moteur'), num(p.overheadGB) + ' GiB'],
             ['GPU offload', p.offload == null ? '—' : Math.round(p.offload * 100) + '%'],

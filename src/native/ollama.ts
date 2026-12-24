@@ -7,7 +7,7 @@ import type { Installed, Message, Options, Progress, Sample } from '../contracts
 type Report = (event: Progress) => void
 type JSONRecord = Record<string, unknown>
 
-const num = z.number().nonnegative().finite()
+const num = z.int().nonnegative()
 const positiveInt = z.number().int().positive()
 const digest = z.string().regex(/^[0-9a-f]{64}$/)
 const validId = z
@@ -83,8 +83,7 @@ function parse(line: string) {
   } catch {
     throw new Error('Invalid Ollama JSON response')
   }
-  if (!record(x) || x.error || isRemote(x))
-    throw new Error('Ollama request failed or routed remotely')
+  if (!record(x) || x.error || isRemote(x)) throw new Error('Ollama request failed or routed remotely')
   return x
 }
 
@@ -138,9 +137,7 @@ async function* streamJSON(path: 'pull' | 'chat', payload: JSONRecord, signal: A
   if (line.trim()) yield parse(line)
 }
 
-export async function inventory(
-  signal: AbortSignal = AbortSignal.timeout(4000),
-): Promise<Installed[]> {
+export async function inventory(signal: AbortSignal = AbortSignal.timeout(4000)): Promise<Installed[]> {
   const raw = await metadata('tags', signal)
   if (!Array.isArray(raw.models)) throw new Error('Malformed Ollama model list')
   return raw.models.flatMap((item) => {
@@ -169,7 +166,8 @@ export async function inventory(
 
 export async function localModel(id: string, signal: AbortSignal) {
   checkId(id)
-  const item = (await inventory(signal)).find((m) => m.id === id)
+  const [item, duplicate] = (await inventory(signal)).filter((m) => m.id === id)
+  if (duplicate) throw new Error('Ambiguous local Ollama tag')
   if (!item) throw new Error('Install this model locally first')
   // Refuse remote aliases even when their name does not contain "cloud".
   const info = await metadata('show', signal, { model: id })
@@ -187,23 +185,20 @@ export async function version(signal: AbortSignal) {
 export async function placement(hash: string, signal: AbortSignal) {
   const models = (await metadata('ps', signal)).models
   if (!Array.isArray(models)) return null
-  const row: unknown = models.find((x) => record(x) && x.digest === hash)
+  const [row, duplicate] = models.filter((x) => record(x) && x.digest === hash)
   // A positive size_vram indicates offloading but does not distinguish APIs.
-  if (!record(row)) return null
+  if (!record(row) || duplicate) return null
+  const size = positiveInt.safeParse(row.size)
+  const vram = num.safeParse(row.size_vram)
   return {
-    cpu: typeof row.size === 'number' && row.size > 0 && row.size_vram === 0,
+    cpu: size.success && vram.success ? vram.data === 0 : null,
     context:
       typeof row.context_length === 'number' && row.context_length > 0 ? row.context_length : null,
   }
 }
 
 /** The caller must check the bundled catalog and obtain explicit consent. */
-export async function pull(
-  id: string,
-  signal: AbortSignal,
-  report: Report,
-  expectedDigest?: string,
-) {
+export async function pull(id: string, signal: AbortSignal, report: Report, expectedDigest?: string) {
   checkId(id)
   if (id.includes('/') || !id.includes(':')) throw new Error('Expected a library model tag')
   if (expectedDigest !== undefined && !digest.safeParse(expectedDigest).success)
@@ -236,17 +231,15 @@ export async function pull(
   if (!done) throw new Error('Pull interrupted. Retry to resume available layers.')
   const installed = await localModel(id, timeout)
   if (expectedDigest && installed.digest !== expectedDigest)
-    throw new Error(
-      'Installed manifest differs from catalogue. Verify the new revision before use.',
-    )
+    throw new Error('Installed manifest differs from catalogue. Verify the new revision before use.')
   report({ status: 'success' })
 }
 
 const finalStats = z.object({
   eval_count: positiveInt,
-  eval_duration: num.positive(),
-  prompt_eval_count: num.int().optional(),
-  prompt_eval_cached_count: num.int().optional(),
+  eval_duration: positiveInt,
+  prompt_eval_count: num.optional(),
+  prompt_eval_cached_count: num.optional(),
   prompt_eval_duration: num.optional(),
   load_duration: num.optional(),
 })
@@ -254,14 +247,24 @@ export function sampleFromOllama(raw: unknown, ttftMs: number | null, durationMs
   const parsed = finalStats.safeParse(raw)
   if (!parsed.success) throw new Error('No valid Ollama generation counters')
   const v = parsed.data
+  if (
+    !Number.isFinite(durationMs) ||
+    durationMs <= 0 ||
+    (ttftMs !== null && (!Number.isFinite(ttftMs) || ttftMs < 0 || ttftMs > durationMs)) ||
+    Math.max(v.eval_duration, v.load_duration ?? 0, v.prompt_eval_duration ?? 0) / 1e6 >
+      durationMs * 1.01 + 2
+  )
+    throw new Error('Inconsistent Ollama timing counters')
   const uncached = (v.prompt_eval_count ?? 0) - (v.prompt_eval_cached_count ?? 0)
   if (uncached < 0) throw new Error('Inconsistent Ollama prompt counters')
   return {
     tps: (v.eval_count * 1e9) / v.eval_duration,
     tokens: v.eval_count,
     promptTokens: uncached,
-    promptTps:
-      v.prompt_eval_duration && uncached ? (uncached * 1e9) / v.prompt_eval_duration : null,
+    // Older servers can omit cache accounting. Never treat their prompt
+    // counters as proof of actual KV occupancy.
+    promptTotalTokens: v.prompt_eval_cached_count === undefined ? null : (v.prompt_eval_count ?? null),
+    promptTps: v.prompt_eval_duration && uncached ? (uncached * 1e9) / v.prompt_eval_duration : null,
     ttftMs,
     durationMs,
     loadMs: v.load_duration === undefined ? null : v.load_duration / 1e6,
@@ -274,7 +277,7 @@ export async function chat(
   options: Options,
   signal: AbortSignal,
   report: Report,
-  monitor?: { gpu: boolean; revision: string },
+  monitor?: { gpu: boolean; revision: string; warmup?: boolean },
 ): Promise<Sample> {
   const opts = checkedOptions(options)
   const valid = messageSchema.safeParse(messages)
@@ -298,7 +301,7 @@ export async function chat(
       num_predict: opts.tokens ?? 256,
     },
   }
-  const finish = monitor ? observe(timeout, monitor.gpu) : undefined
+  const finish = monitor && !monitor.warmup ? observe(timeout, monitor.gpu) : undefined
   let metrics: Partial<Sample> | undefined
   const start = performance.now()
   let first: number | null = null,
@@ -307,12 +310,14 @@ export async function chat(
   try {
     for await (const event of streamJSON('chat', payload, timeout)) {
       if (final) throw new Error('Unexpected events after completion')
+      if (event.model !== undefined && event.model !== id)
+        throw new Error('Unexpected model in Ollama response')
       const message = event.message
       if (record(message)) {
-        if (first === null && (message.content || message.thinking))
-          first = performance.now() - start
-        if (typeof message.content === 'string' && message.content)
-          report({ text: message.content })
+        const visible = typeof message.content === 'string' && message.content.length > 0
+        const thinking = typeof message.thinking === 'string' && message.thinking.length > 0
+        if (first === null && (visible || thinking)) first = performance.now() - start
+        if (typeof message.content === 'string' && message.content) report({ text: message.content })
       }
       if (event.done === true) final = event
     }
@@ -321,5 +326,12 @@ export async function chat(
     metrics = finish?.()
   }
   if (!final) throw new Error('Ollama stream interrupted')
-  return { ...sampleFromOllama(final, first, elapsed), ...metrics }
+  const sample = sampleFromOllama(final, first, elapsed)
+  if (
+    monitor &&
+    (sample.tokens > payload.options.num_predict ||
+      (sample.promptTotalTokens ?? sample.promptTokens) > opts.context)
+  )
+    throw new Error('Ollama exceeded the requested benchmark workload')
+  return { ...sample, ...metrics }
 }

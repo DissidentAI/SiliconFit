@@ -1,24 +1,43 @@
-# External throughput pilot · 2026-12-24
+# Throughput validation · 2026-12-24
 
-**Calibration sometimes increased error.** The current sample cannot establish a general accuracy claim. No hardware was benchmarked by this analysis, and no rows are included in SiliconFit Open Data.
+**Keep the ranges visible.** On one short-context task the analytical midpoint missed measured device medians by 17–49% on average across the multi-device groups below. Large positive errors on several data-center GPUs warrant particular caution. Single-model calibration also worsened one of the earlier pilot comparisons. This release guards against that transfer when an analytical estimate is available.
 
-## Reproduction and attribution
+## Reproduce
 
-Run `npx tsx research/engine-evaluate.ts`. It verifies the downloaded CSV digest, selects paired measurements and calculates absolute percentage errors against the observed generation rate. This analysis adapts [khadim-hussain's llama-bench results on consumer GPUs and laptops](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus/tree/2d8973a712df9f9f06fdddeb2041dde94e581c8a), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The script reports derived errors only. The app does not contact this dataset.
+Run `npx tsx research/engine-evaluate.ts`. The [evaluation](engine-evaluate.ts) checks the SHA-256 of three files on pinned Hugging Face revisions. An offline run can pass a directory containing `measurements.csv`, `gpus.json` and `measured-benchmarks.json`. The analysis uses published observations. It runs no inference, adds no records to SiliconFit Open Data and never contacts a dataset from the product.
 
-The source has 219 heterogeneous rows. Select Llama 3.1 8B and 3.2 3B Q4_K_M, CUDA, 99 requested GPU layers, no CPU expert split, one sequence, 512 prompt and 128 generation tokens, three repetitions, depth zero or 4096. The two cards are a 60 W RTX 4050 Laptop and a virtualized RTX 5090 host with different llama.cpp builds. No cross-build ranking is implied. Reference bandwidths are [192 GB/s for 4050 Laptop](https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4050-Laptop-GPU-Benchmarks-and-Specs.675695.0.html) and [1792 GB/s for 5090](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/). They are nominal assumptions. Host RAM is fixed to a nonbinding 32 GiB scenario. The catalogue's Ollama weights are proxies for same-name external GGUFs, without verified identical digests.
+All error figures use the midpoint of the predicted generation interval. Absolute percentage error is 100 × |prediction − observation| / observation. MAPE averages those percentages. Bias includes the sign, so positive bias means overprediction. “Inside” counts observations between the two endpoints. These wide scenario ranges have no nominal confidence level.
 
-## Methods and findings
+## Independent device check
 
-The idealized baseline divides nominal bandwidth by file GB. The cross-device baseline holds out one GPU and scales the same model's rate from the other by bandwidth ratio. The analytical predictor needs no measured local input. Calibration holds out one model and uses only the other model on that device at the same depth. It does **not** hold out the device. All interval scores below use midpoints. MAPE is the mean absolute percentage error, equally weighted across eligible rows.
+Data adapted from [LocalAI's hardware dataset](https://huggingface.co/datasets/localai4/localai-hardware-dataset/tree/2c2c78305f0ca2b94c7a934c8ac1dbf4bc5827c3/data), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), using its device specifications and measured results only. The original reports and contributor credits are in the llama.cpp [CUDA](https://github.com/ggml-org/llama.cpp/discussions/15013), [ROCm](https://github.com/ggml-org/llama.cpp/discussions/15021) and [Apple Silicon](https://github.com/ggml-org/llama.cpp/discussions/4167) discussions. The source JSON retains per-report attribution and links. SiliconFit publishes aggregate diagnostics only.
 
-The first analytical range used 32–72% GPU bandwidth. At depth zero it contained one of four observations, with 31.6% MAPE. That underprediction prompted a change to a nominal peak upper scenario of 100%. The following shallow figures are in-sample. The deeper check uses the same GPUs and models at another depth. It provides a sensitivity check only.
+The engine used the existing analytical coefficients unchanged. Exclude the two GPU labels from the earlier pilot. Select Llama 2 7B Q4_0 with pp512 and tg128 from the corresponding backend discussions. Separate flash attention (FA) settings. Of 908 source rows, 224 meet these filters. Of those, 150 have usable hardware metadata and supported placement across 48 distinct GPU labels. Missing inventory and shared AMD memory paths are excluded. CUDA and ROCm rows assume one discrete accelerator, 32 GiB nonbinding host RAM and a Linux scenario. Apple uses one unified pool. The reference geometry uses [32 layers, 32 KV heads and head dimension 128](https://huggingface.co/NousResearch/Llama-2-7b-hf/blob/8efe6c9b93655b934e27bd9981e3ec13e55aee9d/config.json) and the [3,825,807,040-byte reference file](https://huggingface.co/TheBloke/Llama-2-7B-GGUF/blob/b4e04e128f421c93a5f1e34ac4d7ca9b0af47b80/llama-2-7b.Q4_0.gguf). This model is outside the shipping catalogue.
 
-| Initial depth | Ideal | Cross-device | Analytical | Local calibration |
-| --- | ---: | ---: | ---: | ---: |
-| 0 | 31.9% (4) | 37.1% (4) | 21.8% (4) | 20.1% (4) |
-| 4096 | 64.7% (3) | 35.6% (3) | 15.8% (3) | 21.9% (2) |
+Each GPU label contributes one median per group. The ideal baseline divides nominal bandwidth by file GB. The transfer baseline holds out all observations for the target GPU label, then multiplies its bandwidth by the median throughput per unit bandwidth of the remaining labels in that group. The engine uses no local measurements. The three methods score the same targets where a cross-device baseline is possible.
 
-To match the engine's midpoint assumption, the script sets the planning context to twice the initial depth plus 128. At depth 4096 this over-reserves memory for the 8B model on the 4050 Laptop. The planner expects partial offload and cannot give a rate with unknown CPU bandwidth. This also deprives the 3B model on that card of a matching calibration. On the two remaining matched 5090 cases, analytical MAPE was 10.8% and calibrated MAPE was 21.9%. It would be misleading to compare rows of unequal coverage without that qualification.
+| Backend and FA | Reports used / selected | GPU labels scored / selected | Ideal MAPE | Transfer MAPE | Engine MAPE | Engine bias | Median absolute error | Inside |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| CUDA off | 35 / 58 | 26 / 46 | 66.8% | 26.3% | 25.4% | +9.1% | 13.2% | 25 / 26 |
+| CUDA on | 35 / 59 | 26 / 46 | 61.7% | 24.3% | 24.6% | +5.8% | 14.0% | 25 / 26 |
+| ROCm off | 34 / 47 | 12 / 18 | 115.0% | 38.5% | 43.2% | +40.7% | 10.4% | 10 / 12 |
+| ROCm on | 33 / 47 | 11 / 17 | 123.8% | 42.8% | 49.4% | +46.5% | 14.6% | 10 / 11 |
+| Metal unspecified | 10 / 10 | 10 / 10 | 45.9% | 19.9% | 17.4% | −4.5% | 14.5% | 9 / 10 |
+| Metal on | 3 / 3 | 1 / 1 | 91.1% | — | 25.0% | +25.0% | 25.0% | 1 / 1 |
 
-Future analysis should separate occupied cache depth from reserved context, require pinned weight identity, stratify by runtime build, test held-out hardware families and report signed bias, error distribution and abstention rates. Regression or interpolation should ship only if they improve over simple baselines on independent machines.
+The last row has one GPU label. Some labels appear across settings. The same physical host may have submitted multiple observations. Community selection, mixed build revisions and bandwidth variants create bias. The aggregation assumes the standard separate generation test starting at zero depth, 64 tokens of mean occupancy and a 512-token reservation. Actual depths, weight hashes and placement are incompletely reported. No vendor ranking or general-purpose accuracy follows from these observations. The transfer baseline beats the engine in both ROCm groups. High-bandwidth accelerators such as the MI300X and H200 show particularly large overestimates. A future compute and kernel overhead model needs independent validation before changing the coefficients.
+
+## Calibration pilot revisited
+
+Data adapted from [khadim-hussain's consumer llama-bench results](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus/tree/2d8973a712df9f9f06fdddeb2041dde94e581c8a), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Select Llama 3.1 8B and 3.2 3B Q4_K_M, CUDA, 99 requested GPU layers, no CPU expert split, one sequence, pp512/tg128 and three repetitions. The two cards are a 60 W [RTX 4050 Laptop at nominal 192 GB/s](https://www.notebookcheck.net/NVIDIA-GeForce-RTX-4050-Laptop-GPU-Benchmarks-and-Specs.675695.0.html) and a virtualized [RTX 5090 at nominal 1792 GB/s](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/). They use different llama.cpp builds. Host RAM is a nonbinding 32 GiB scenario. Catalogue weights proxy same-name external GGUFs whose digests are unconfirmed.
+
+At initial depth D, reserve D + 512 tokens and use D + 64 occupied tokens. The alpha workaround reserved 2D + 128 to force that occupancy. Even after correcting the reservation, planning allowances still indicate partial offload for 8B at depth 4096 on the smaller card. With CPU bandwidth unknown the engine abstains. Its 3B estimate remains available but lacks a comparable transfer source.
+
+Unguarded transfer uses only the other model on the same card at the same depth to derive effective bandwidth. The new guard retains theory on every one-proxy case. The table compares matched targets only.
+
+| Initial depth | Analytical coverage | Paired targets | Analytical MAPE | Unguarded MAPE | Guarded MAPE |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | 4 / 4 | 4 | 21.8% | 20.1% | 21.8% |
+| 4096 | 3 / 4 | 2 | 10.8% | 21.9% | 10.8% |
+
+At depth 4096 the analytical MAPE over all three available targets is 15.8%. At depth zero the guard loses a small observed improvement. These cases influenced the guard and the earlier GPU upper endpoint. They cannot validate a general gain. Independent same-runtime, multi-model measurements are still needed to evaluate interpolation and the missing-bandwidth fallback.

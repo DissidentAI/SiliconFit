@@ -25,3 +25,13 @@ siliconfit recommend --use-case coding --json | jq '.results[] | select(.fit == 
 ```
 
 Exit status 0 means success, 2 means usage, validation or confirmation required, 1 indicates a runtime, model or file error, and 130 is interruption. With `--json`, data goes to stdout and errors to stderr as JSON. Private reports and local history can contain model names. Only the moderated export path is intended for public sharing.
+
+## Checking predictions locally
+
+`siliconfit simulate --context 8192 --occupied 512` reserves capacity for 8192 tokens and models decode with 512 tokens already in the cache on average. Omit `--occupied` for half the context. The option accepts an integer between zero and the context size. It applies to recommendation, comparison and simulation. Real benchmarks use their own protocol and observed counters.
+
+`siliconfit history --threads 1 --json` reviews the last 100 local runs for this tuning. Match thread, batch and layer overrides in `history`, `recommend` and `compare` to those used in the benchmark. Omitting an option means runtime default. Personal hardware records remain local. The history check requests only the current Ollama version from loopback and abstains if the server is unavailable.
+
+`status` explains whether calibration can use each run. `replay` is null without an earlier comparable calibration. Otherwise it contains the earlier range evaluated at this run's observed mean occupancy, the inclusion flag and the signed midpoint error as a percentage of observed speed. Positive errors indicate overprediction. This is a retrospective diagnostic, conditional on the measured workload. It does not establish cross-model accuracy.
+
+For very short Ollama models the CLI can use a custom 128–511 token context with an explicit cap of at most 32 output tokens. The standard prediction interface and llama-bench require at least 512. These short diagnostics stay outside the community protocol.

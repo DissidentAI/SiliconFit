@@ -3,7 +3,7 @@ import { ArrowRight, Download, RefreshCw, Send } from 'lucide-react'
 import { contribution, type Entry } from '../data/index.ts'
 import type { Message, Options, Run, Sample } from '../contracts.ts'
 import { optionsSchema } from '../profile.ts'
-import { num, desktop, useFit, download } from './state.ts'
+import { num, range, desktop, useFit, download } from './state.ts'
 import { Numeric, Link } from './shared.tsx'
 function Controls({ bench }: { bench: boolean }) {
   const { options: o, setOptions, t } = useFit()
@@ -88,7 +88,36 @@ function Controls({ bench }: { bench: boolean }) {
   )
 }
 function History() {
-  const { t, records, calibration, report } = useFit()
+  const { t, records, calibration, audit, report } = useFit()
+  const reasons = {
+    eligible: t('Eligible for CPU calibration', 'Retenu pour la calibration CPU'),
+    variable: t(
+      'Throughput varies too much. Retry under a steady load.',
+      'Débit trop variable. Réessayez à charge constante.',
+    ),
+    short: t(
+      'Use at least three repetitions of 32 generated tokens each.',
+      'Utilisez au moins trois répétitions de 32 tokens générés chacune.',
+    ),
+    placement: t(
+      'CPU execution or hardware could not be verified.',
+      'Exécution CPU ou matériel non vérifiés.',
+    ),
+    depth: t(
+      'Missing effective context or cache counters.',
+      'Contexte effectif ou compteurs de cache manquants.',
+    ),
+    settings: t(
+      'Thread, batch or layer settings differ.',
+      'Les réglages de threads, de lot ou de couches diffèrent.',
+    ),
+    runtime: t('Ollama version changed or unavailable.', 'Version d’Ollama différente ou inconnue.'),
+    revision: t(
+      'Requires an exact Ollama catalogue revision.',
+      'Nécessite une révision Ollama exacte du catalogue.',
+    ),
+    unsupported: t('Insufficient hardware evidence.', 'Informations matérielles insuffisantes.'),
+  }
   const [preview, setPreview] = useState<Entry | null>(null)
   return (
     <>
@@ -104,19 +133,34 @@ function History() {
       {records.map(({ run: r, hardware: h }, i) => (
         <details key={r.date + i} open={i === 0}>
           <summary>
-            {r.id} · {num(r.median, 4)} tok/s · MAD {num(r.mad, 3)} · {r.samples.length}× ·{' '}
-            {r.date.slice(0, 10)}
+            {r.id} · {num(r.median, 4)} tok/s {r.samples.length >= 3 && '· MAD ' + num(r.mad, 3)} ·{' '}
+            {r.samples.length}× · {r.date.slice(0, 10)}
           </summary>
           <p>
             {r.protocol} · {r.engine} {r.version} · {r.backend} · {r.options.context} tokens ·{' '}
-            {r.options.mode}
+            {r.options.mode} · {r.options.threads ?? t('default', 'défaut')} threads
           </p>
+          <p className="evidence">
+            {reasons[audit[i].status]}
+            {audit[i].occupied !== null && ' · KV ≈ ' + audit[i].occupied + ' tokens'}
+            {audit[i].relativeMAD !== null && ' · MAD ' + num(audit[i].relativeMAD! * 100, 2) + ' %'}
+          </p>
+          {audit[i].replay && (
+            <p>
+              {t('Replay with earlier runs only', 'Recalcul avec les seuls tests antérieurs')} ·{' '}
+              {range(audit[i].replay!.range, ' tok/s')} ·{' '}
+              {t('midpoint error', 'erreur du milieu de la fourchette')}{' '}
+              {audit[i].replay!.errorPct.toFixed(1)} %
+            </p>
+          )}
           <div className="scroll">
             <table>
               <thead>
                 <tr>
                   {[
                     'tok/s',
+                    t('Generated', 'Générés'),
+                    t('Prompt · uncached / total', 'Prompt · hors cache / total'),
                     'Prompt tok/s',
                     'TTFT ms',
                     'Load ms',
@@ -136,6 +180,10 @@ function History() {
                   <tr key={j}>
                     {[
                       s.tps,
+                      s.tokens,
+                      r.engine === 'ollama'
+                        ? s.promptTokens + ' / ' + (s.promptTotalTokens ?? '—')
+                        : '—',
                       s.promptTps,
                       s.ttftMs,
                       s.loadMs,
@@ -146,7 +194,7 @@ function History() {
                       s.gpuWatts,
                       s.peakGpuTemperatureC,
                     ].map((v, k) => (
-                      <td key={k}>{num(v, 3)}</td>
+                      <td key={k}>{typeof v === 'string' ? v : num(v, 3)}</td>
                     ))}
                   </tr>
                 ))}

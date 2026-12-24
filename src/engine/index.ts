@@ -1,10 +1,10 @@
 import catalog from './catalog.json' with { type: 'json' }
 import type { Hardware } from '../contracts.ts'
-import type { Calibration, Fit, Model, Prediction } from './types.ts'
+import type { Calibration, Fit, Model, ModelGeometry, Prediction } from './types.ts'
 import { planMemory, uncertainBackend } from './memory.ts'
 import { energy, throughput } from './performance.ts'
 
-export type { Calibration, Fit, Model, Prediction, Range } from './types.ts'
+export type { Calibration, Fit, Model, ModelGeometry, Prediction, Range } from './types.ts'
 export { energy, makeCalibration } from './performance.ts'
 export { kvBytes } from './memory.ts'
 // The schema is validated during refresh and in CI. Keep Zod out of the browser engine.
@@ -31,9 +31,22 @@ export function predict(
   h: Hardware,
   context: number,
   calibration: Calibration[] = [],
+  occupiedTokens?: number,
 ): Prediction {
+  return { model, ...estimate(model, h, context, calibration, occupiedTokens) }
+}
+
+export function estimate(
+  model: ModelGeometry,
+  h: Hardware,
+  context: number,
+  calibration: Calibration[] = [],
+  occupiedTokens: number = Math.floor(context / 2),
+): Omit<Prediction, 'model'> {
   if (!Number.isSafeInteger(context) || context < 1 || context > 2 ** 26)
     throw RangeError('Invalid context length')
+  if (!Number.isSafeInteger(occupiedTokens) || occupiedTokens < 0 || occupiedTokens > context)
+    throw RangeError('Invalid KV occupancy')
   const plan = planMemory(model, h, context)
   const { unknown, offload, insufficient, storage, shared } = plan
   const backend = uncertainBackend(h)
@@ -43,7 +56,7 @@ export function predict(
   const risk = unknown ? 'unknown' : plan.used > 0.9 ? 'high' : plan.used > 0.75 ? 'medium' : 'low'
   const supported = !invalid && !unknown && !backend && !shared && !multiple
   const { speed, promptSpeed, ttftMs, corrected } = supported
-    ? throughput(model, h, plan, context, calibration)
+    ? throughput(model, h, plan, context, calibration, occupiedTokens)
     : { speed: null, promptSpeed: null, ttftMs: null, corrected: null }
   const energyJ = speed && h.watts && h.watts > 0 ? energy(speed, h.watts, 0, 0).joulesPerToken : null
   const poor = speed && speed[1] < 8
@@ -71,7 +84,7 @@ export function predict(
   if (model.windowed) reasons.push('window')
   if (supported && speed && !promptSpeed) reasons.push('compute-unknown')
   return {
-    model,
+    occupiedTokens,
     fit,
     speed,
     promptSpeed,
@@ -148,9 +161,12 @@ export function recommend(
   goal: string,
   context: number,
   calibration: Calibration[] = [],
+  occupiedTokens?: number,
 ): Prediction[] {
   if (!goals.includes(goal)) throw RangeError('Unknown use case')
-  const candidates = models.map((m) => utility(predict(m, h, context, calibration), goal))
+  const candidates = models.map((m) =>
+    utility(predict(m, h, context, calibration, occupiedTokens), goal),
+  )
   const priority = { excellent: 0, good: 1, limited: 2, experimental: 3, incompatible: 4 }
   const tier = ({ p }: Candidate) => {
     const available = priority[p.fit]

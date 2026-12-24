@@ -29,6 +29,8 @@ export function toolEnvironment() {
     'DYLD_LIBRARY_PATH',
     'XDG_RUNTIME_DIR',
     'CUDA_VISIBLE_DEVICES',
+    'CUDA_DEVICE_ORDER',
+    'GPU_DEVICE_ORDINAL',
     'ROCR_VISIBLE_DEVICES',
     'HIP_VISIBLE_DEVICES',
     'ZE_AFFINITY_MASK',
@@ -54,7 +56,8 @@ export async function executable(name: string) {
   if (!windows && name === 'rocminfo') dirs.push('/opt/rocm/bin')
   dirs.push(...(process.env.PATH || '').split(delimiter))
   for (const dir of new Set(dirs)) {
-    if (!isAbsolute(dir) || resolve(dir) === process.cwd() || dir.startsWith('\\\\')) continue
+    if (!isAbsolute(dir) || resolve(dir) === process.cwd() || /^[\\/]{2}/.test(dir)) continue
+    if (windows && !/^[a-z]:[\\/]/i.test(dir)) continue
     const file = join(dir, windows ? name + '.exe' : name)
     try {
       await access(file, constants.X_OK)

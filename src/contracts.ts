@@ -67,6 +67,7 @@ export interface Sample {
   loadMs: number | null
   tokens: number
   promptTokens: number
+  promptTotalTokens?: number | null
   durationMs: number
   gpuWatts?: number | null
   peakVramGB?: number | null
@@ -78,6 +79,7 @@ export interface Sample {
 }
 export interface Run {
   protocol: string
+  verifiedContext?: boolean
   date: string
   id: string
   quant: string | null
