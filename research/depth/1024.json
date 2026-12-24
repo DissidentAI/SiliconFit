@@ -1,0 +1,50 @@
+{
+  "protocol": "sf-llama-bench-v1",
+  "date": "2026-12-24T23:33:08.511Z",
+  "id": "gguf:55aa88ddac43",
+  "digest": "55aa88ddac43adce6af0e9be8d6cdff2337a3835cd9b50bbcd7a894eb66dfc75",
+  "quant": "Q2_K",
+  "engine": "llama-bench",
+  "version": "b13705-b3c478156",
+  "backend": "CPU",
+  "options": {
+    "mode": "custom",
+    "context": 1024,
+    "threads": 1,
+    "batch": 64,
+    "gpuLayers": 0,
+    "tokens": 32,
+    "repeats": 3
+  },
+  "samples": [
+    {
+      "tps": 66.12013567050133,
+      "promptTps": 297.0238496843236,
+      "tokens": 32,
+      "promptTokens": 256,
+      "durationMs": 483.967549,
+      "ttftMs": null,
+      "loadMs": null
+    },
+    {
+      "tps": 62.58162966873967,
+      "promptTps": 298.10056445365166,
+      "tokens": 32,
+      "promptTokens": 256,
+      "durationMs": 511.332162,
+      "ttftMs": null,
+      "loadMs": null
+    },
+    {
+      "tps": 70.0151744762832,
+      "promptTps": 306.3569214376779,
+      "tokens": 32,
+      "promptTokens": 256,
+      "durationMs": 457.04378,
+      "ttftMs": null,
+      "loadMs": null
+    }
+  ],
+  "median": 66.12013567050133,
+  "mad": 3.538506001761654
+}
