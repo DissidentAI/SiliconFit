@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "type": "number",
+      "const": 1
+    },
+    "protocol": {
+      "type": "string",
+      "const": "sf-ollama-v1"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+    },
+    "model": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9.-]{0,79}:[a-z0-9][a-zA-Z0-9._-]{0,79}$"
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "quant": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_]{1,24}$"
+    },
+    "engine": {
+      "type": "string",
+      "const": "ollama"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d{1,2}\\.\\d{1,3}\\.\\d{1,3}$"
+    },
+    "backend": {
+      "type": "string",
+      "enum": [
+        "CPU",
+        "unknown"
+      ]
+    },
+    "os": {
+      "type": "string",
+      "enum": [
+        "Linux",
+        "Windows",
+        "macOS"
+      ]
+    },
+    "arch": {
+      "type": "string",
+      "enum": [
+        "arm64",
+        "x64"
+      ]
+    },
+    "cpu": {
+      "type": "string",
+      "maxLength": 48
+    },
+    "cores": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ramGB": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65536
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "gpu": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 48
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "gpuCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64
+    },
+    "memory": {
+      "type": "string",
+      "enum": [
+        "none",
+        "dedicated",
+        "unified",
+        "shared",
+        "unknown",
+        "mixed"
+      ]
+    },
+    "unified": {
+      "type": "boolean"
+    },
+    "vramGB": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "driver": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{1,3}\\.\\d{1,3}(?:\\.\\d{1,3})?$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "context": {
+      "type": "integer",
+      "minimum": 512,
+      "maximum": 131072
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "quick",
+        "standard",
+        "deep",
+        "custom"
+      ]
+    },
+    "threads": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "batch": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2048
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "gpuLayers": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "tokens": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 512
+    },
+    "repeats": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "samples": {
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 50000
+      }
+    },
+    "generated": {
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 512
+      }
+    },
+    "promptTokens": {
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 131072
+      }
+    },
+    "wallMs": {
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0,
+        "maximum": 3600000
+      }
+    },
+    "gpuWatts": {
+      "minItems": 1,
+      "maxItems": 10,
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 100000
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "tps": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 50000
+    },
+    "spread": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 50000
+    },
+    "promptTps": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1000000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ttftMs": {
+      "anyOf": [
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3600000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "energyJ": {
+      "anyOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 360000000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema",
+    "protocol",
+    "date",
+    "model",
+    "revision",
+    "quant",
+    "engine",
+    "version",
+    "backend",
+    "os",
+    "arch",
+    "cpu",
+    "cores",
+    "ramGB",
+    "gpu",
+    "gpuCount",
+    "memory",
+    "unified",
+    "vramGB",
+    "driver",
+    "context",
+    "mode",
+    "threads",
+    "batch",
+    "gpuLayers",
+    "tokens",
+    "repeats",
+    "samples",
+    "generated",
+    "promptTokens",
+    "wallMs",
+    "gpuWatts",
+    "tps",
+    "spread",
+    "promptTps",
+    "ttftMs",
+    "energyJ"
+  ],
+  "additionalProperties": false
+}
