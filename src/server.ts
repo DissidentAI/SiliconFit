@@ -29,7 +29,7 @@ export async function serve(files: Files = SF_ASSETS) {
     res.setHeader('Cross-Origin-Resource-Policy', 'same-origin')
     res.setHeader(
       'Content-Security-Policy',
-      "default-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'none'",
+      "default-src 'self'; script-src 'self'; base-uri 'none'; object-src 'none'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'none'",
     )
     function fail(code: number) {
       res.writeHead(code)

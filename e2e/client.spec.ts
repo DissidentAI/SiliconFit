@@ -169,3 +169,17 @@ test('KV occupancy in the simulator stays in bounds and matches the CLI', async 
   await expect(dialog).toContainText(rate)
   expect(issues).toEqual([])
 })
+
+test('published CPU study shows the actual samples and explains rejected calibration', async ({
+  page,
+}) => {
+  await page.goto('/#benchmark')
+  await expect(page.locator('.bars [role=listitem]')).toHaveCount(5)
+  await expect(page.locator('.finding')).toContainText('+7.1')
+  await page.getByLabel('Test series').selectOption('0')
+  await expect(page.locator('.bars [role=listitem]')).toHaveCount(3)
+  await expect(page.locator('.finding')).toContainText('excluded')
+  const download = page.waitForEvent('download')
+  await page.getByText('Raw data').click()
+  expect((await download).suggestedFilename()).toEqual('siliconfit-cpu-runs.json')
+})

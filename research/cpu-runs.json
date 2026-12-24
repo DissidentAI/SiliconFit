@@ -1,0 +1,489 @@
+[
+  {
+    "protocol": "sf-ollama-v1",
+    "date": "2026-12-24T23:16:59.904Z",
+    "id": "smollm2:135m-instruct-q2_K",
+    "quant": "Q2_K",
+    "digest": "888e2e49aff1c1ff0c073a0c46afa26f54f4fad02f31bb5ad911b0124830852b",
+    "engine": "ollama",
+    "version": "0.40.25",
+    "backend": "CPU",
+    "verifiedContext": true,
+    "options": {
+      "mode": "standard",
+      "context": 512,
+      "tokens": 128,
+      "repeats": 3
+    },
+    "samples": [
+      {
+        "tps": 65.90315120036412,
+        "tokens": 128,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 996.0533734260478,
+        "ttftMs": 67.947496,
+        "durationMs": 2013.2436779999998,
+        "loadMs": 2.131176
+      },
+      {
+        "tps": 40.89460788620564,
+        "tokens": 128,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 1437.015346239358,
+        "ttftMs": 55.80849399999988,
+        "durationMs": 3181.2358179999997,
+        "loadMs": 3.187465
+      },
+      {
+        "tps": 174.79461632581717,
+        "tokens": 128,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 1970.9929341762738,
+        "ttftMs": 43.2625309999994,
+        "durationMs": 772.8342549999998,
+        "loadMs": 0.991071
+      }
+    ],
+    "median": 65.90315120036412,
+    "mad": 25.00854331415848
+  },
+  {
+    "protocol": "sf-ollama-v1",
+    "date": "2026-12-24T23:18:16.843Z",
+    "id": "smollm2:135m-instruct-q2_K",
+    "quant": "Q2_K",
+    "digest": "888e2e49aff1c1ff0c073a0c46afa26f54f4fad02f31bb5ad911b0124830852b",
+    "engine": "ollama",
+    "version": "0.40.25",
+    "backend": "CPU",
+    "verifiedContext": true,
+    "options": {
+      "mode": "custom",
+      "context": 512,
+      "threads": 1,
+      "tokens": 48,
+      "repeats": 5
+    },
+    "samples": [
+      {
+        "tps": 123.78854852768995,
+        "tokens": 48,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 478.11065104237144,
+        "ttftMs": 118.94435099999998,
+        "durationMs": 507.1048609999999,
+        "loadMs": 1.055598
+      },
+      {
+        "tps": 109.02376036577472,
+        "tokens": 48,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 454.19487531065215,
+        "ttftMs": 125.01641599999994,
+        "durationMs": 566.674894,
+        "loadMs": 1.128187
+      },
+      {
+        "tps": 112.50571318074746,
+        "tokens": 48,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 470.02066317255077,
+        "ttftMs": 121.93485099999998,
+        "durationMs": 548.6924629999999,
+        "loadMs": 1.61538
+      },
+      {
+        "tps": 118.92904395914788,
+        "tokens": 48,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 450.2514611934212,
+        "ttftMs": 128.3403659999999,
+        "durationMs": 531.7338009999999,
+        "loadMs": 1.49524
+      },
+      {
+        "tps": 121.22375379455605,
+        "tokens": 48,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 447.9567256898956,
+        "ttftMs": 129.24925200000007,
+        "durationMs": 525.16534,
+        "loadMs": 1.266775
+      }
+    ],
+    "median": 118.92904395914788,
+    "mad": 4.859504568542079
+  },
+  {
+    "protocol": "sf-ollama-v1",
+    "date": "2026-12-24T23:18:20.538Z",
+    "id": "smollm2:135m-instruct-q2_K",
+    "quant": "Q2_K",
+    "digest": "888e2e49aff1c1ff0c073a0c46afa26f54f4fad02f31bb5ad911b0124830852b",
+    "engine": "ollama",
+    "version": "0.40.25",
+    "backend": "CPU",
+    "verifiedContext": true,
+    "options": {
+      "mode": "custom",
+      "context": 512,
+      "threads": 1,
+      "tokens": 48,
+      "repeats": 5
+    },
+    "samples": [
+      {
+        "tps": 115.68411488396642,
+        "tokens": 48,
+        "promptTokens": 1,
+        "promptTotalTokens": 77,
+        "promptTps": 91.06638739641198,
+        "ttftMs": 20.599760000000003,
+        "durationMs": 435.35379399999994,
+        "loadMs": 1.431885
+      },
+      {
+        "tps": 119.35726114871417,
+        "tokens": 48,
+        "promptTokens": 1,
+        "promptTotalTokens": 77,
+        "promptTps": 122.01073694485115,
+        "ttftMs": 15.665024000000017,
+        "durationMs": 418.22004800000013,
+        "loadMs": 0.981006
+      },
+      {
+        "tps": 107.67884783632815,
+        "tokens": 48,
+        "promptTokens": 1,
+        "promptTotalTokens": 77,
+        "promptTps": 122.29423994129877,
+        "ttftMs": 18.71173799999997,
+        "durationMs": 464.758098,
+        "loadMs": 1.06952
+      },
+      {
+        "tps": 122.60943530691951,
+        "tokens": 48,
+        "promptTokens": 1,
+        "promptTotalTokens": 77,
+        "promptTps": 122.684333210649,
+        "ttftMs": 16.80768400000011,
+        "durationMs": 408.21850399999994,
+        "loadMs": 1.047656
+      },
+      {
+        "tps": 119.8741321612307,
+        "tokens": 48,
+        "promptTokens": 1,
+        "promptTotalTokens": 77,
+        "promptTps": 111.79429849077697,
+        "ttftMs": 18.70051099999978,
+        "durationMs": 419.324891,
+        "loadMs": 1.153636
+      }
+    ],
+    "median": 119.35726114871417,
+    "mad": 3.252174158205335
+  },
+  {
+    "protocol": "sf-ollama-v1",
+    "date": "2026-12-24T23:18:23.031Z",
+    "id": "smollm2:135m-instruct-q2_K",
+    "quant": "Q2_K",
+    "digest": "888e2e49aff1c1ff0c073a0c46afa26f54f4fad02f31bb5ad911b0124830852b",
+    "engine": "ollama",
+    "version": "0.40.25",
+    "backend": "CPU",
+    "verifiedContext": true,
+    "options": {
+      "mode": "custom",
+      "context": 512,
+      "threads": 1,
+      "tokens": 48,
+      "repeats": 5
+    },
+    "samples": [
+      {
+        "tps": 117.66868909726053,
+        "tokens": 48,
+        "promptTokens": 1,
+        "promptTotalTokens": 77,
+        "promptTps": 125.94458438287154,
+        "ttftMs": 16.19683500000002,
+        "durationMs": 423.85640800000004,
+        "loadMs": 1.188178
+      },
+      {
+        "tps": 98.67995008439192,
+        "tokens": 48,
+        "promptTokens": 1,
+        "promptTotalTokens": 77,
+        "promptTps": 97.61811792268645,
+        "ttftMs": 15.569080999999983,
+        "durationMs": 502.363249,
+        "loadMs": 0.88404
+      },
+      {
+        "tps": 119.08837846286676,
+        "tokens": 48,
+        "promptTokens": 1,
+        "promptTotalTokens": 77,
+        "promptTps": 82.49463784853984,
+        "ttftMs": 21.095514999999978,
+        "durationMs": 424.38104799999996,
+        "loadMs": 1.021817
+      },
+      {
+        "tps": 125.58639690010911,
+        "tokens": 48,
+        "promptTokens": 1,
+        "promptTotalTokens": 77,
+        "promptTps": 117.24703951225231,
+        "ttftMs": 16.293940999999904,
+        "durationMs": 398.99523899999986,
+        "loadMs": 2.204416
+      },
+      {
+        "tps": 123.86041962878,
+        "tokens": 48,
+        "promptTokens": 1,
+        "promptTotalTokens": 77,
+        "promptTps": 98.18360333824252,
+        "ttftMs": 16.904689999999846,
+        "durationMs": 404.54577900000004,
+        "loadMs": 1.038442
+      }
+    ],
+    "median": 119.08837846286676,
+    "mad": 4.772041165913237
+  },
+  {
+    "protocol": "sf-ollama-v1",
+    "date": "2026-12-24T23:20:55.621Z",
+    "id": "smollm2:135m-instruct-q2_K",
+    "quant": "Q2_K",
+    "digest": "888e2e49aff1c1ff0c073a0c46afa26f54f4fad02f31bb5ad911b0124830852b",
+    "engine": "ollama",
+    "version": "0.40.25",
+    "backend": "CPU",
+    "verifiedContext": true,
+    "options": {
+      "mode": "custom",
+      "context": 1024,
+      "threads": 1,
+      "tokens": 48,
+      "repeats": 5
+    },
+    "samples": [
+      {
+        "tps": 120.36108324974924,
+        "tokens": 48,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 436.4834259831172,
+        "ttftMs": 131.39293800000007,
+        "durationMs": 529.5879719999999,
+        "loadMs": 1.157442
+      },
+      {
+        "tps": 114.83555787353255,
+        "tokens": 48,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 462.0266406304484,
+        "ttftMs": 123.51829100000009,
+        "durationMs": 541.303216,
+        "loadMs": 1.108037
+      },
+      {
+        "tps": 111.15279340863935,
+        "tokens": 48,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 460.3331769937638,
+        "ttftMs": 123.76734600000009,
+        "durationMs": 555.2963460000001,
+        "loadMs": 1.148708
+      },
+      {
+        "tps": 101.11926385175916,
+        "tokens": 48,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 434.0242234651511,
+        "ttftMs": 133.49108400000023,
+        "durationMs": 608.0892840000001,
+        "loadMs": 1.452765
+      },
+      {
+        "tps": 102.61870097551903,
+        "tokens": 48,
+        "promptTokens": 53,
+        "promptTotalTokens": 77,
+        "promptTps": 419.0684030331064,
+        "ttftMs": 135.5218289999998,
+        "durationMs": 603.325398,
+        "loadMs": 1.007355
+      }
+    ],
+    "median": 111.15279340863935,
+    "mad": 8.534092433120321
+  },
+  {
+    "protocol": "sf-ollama-v1",
+    "date": "2026-12-24T23:20:59.599Z",
+    "id": "sf-stories:q4",
+    "quant": "Q4_0",
+    "digest": "63f57872f21cf4bed6314f33cc56cbbc8a29f5a71205084415d155f82e3cbb49",
+    "engine": "ollama",
+    "version": "0.40.25",
+    "backend": "CPU",
+    "verifiedContext": true,
+    "options": {
+      "mode": "custom",
+      "context": 128,
+      "threads": 1,
+      "batch": 64,
+      "gpuLayers": 0,
+      "tokens": 32,
+      "repeats": 5
+    },
+    "samples": [
+      {
+        "tps": 953.8571598903064,
+        "tokens": 32,
+        "promptTokens": 66,
+        "promptTotalTokens": 76,
+        "promptTps": 6099.2514555031885,
+        "ttftMs": 18.991128000000003,
+        "durationMs": 52.157331,
+        "loadMs": 1.665055
+      },
+      {
+        "tps": 1032.9578101294426,
+        "tokens": 32,
+        "promptTokens": 66,
+        "promptTotalTokens": 76,
+        "promptTps": 6344.323752763626,
+        "ttftMs": 15.632327000000032,
+        "durationMs": 47.94232199999999,
+        "loadMs": 0.878231
+      },
+      {
+        "tps": 549.111126364198,
+        "tokens": 32,
+        "promptTokens": 66,
+        "promptTotalTokens": 76,
+        "promptTps": 5911.859548548907,
+        "ttftMs": 17.948599999999942,
+        "durationMs": 77.09126099999992,
+        "loadMs": 0.966174
+      },
+      {
+        "tps": 438.09210886588903,
+        "tokens": 32,
+        "promptTokens": 66,
+        "promptTotalTokens": 76,
+        "promptTps": 5134.189031505251,
+        "ttftMs": 25.124415,
+        "durationMs": 96.97870699999999,
+        "loadMs": 1.765756
+      },
+      {
+        "tps": 614.2741966445273,
+        "tokens": 32,
+        "promptTokens": 66,
+        "promptTotalTokens": 76,
+        "promptTps": 5881.304580288718,
+        "ttftMs": 17.94369400000005,
+        "durationMs": 69.289174,
+        "loadMs": 1.317702
+      }
+    ],
+    "median": 614.2741966445273,
+    "mad": 176.18208777863822
+  },
+  {
+    "protocol": "sf-ollama-v1",
+    "date": "2026-12-24T23:21:00.551Z",
+    "id": "sf-stories:q8",
+    "quant": "Q8_0",
+    "digest": "ff9f02627937c931203ac6f5703c2bae31d8d266fdfd378d09eda70d98cec80a",
+    "engine": "ollama",
+    "version": "0.40.25",
+    "backend": "CPU",
+    "verifiedContext": true,
+    "options": {
+      "mode": "custom",
+      "context": 128,
+      "threads": 1,
+      "batch": 64,
+      "gpuLayers": 0,
+      "tokens": 32,
+      "repeats": 5
+    },
+    "samples": [
+      {
+        "tps": 499.1187434685633,
+        "tokens": 32,
+        "promptTokens": 66,
+        "promptTotalTokens": 76,
+        "promptTps": 3641.3793103448274,
+        "ttftMs": 31.60696699999994,
+        "durationMs": 94.75003499999991,
+        "loadMs": 4.236433
+      },
+      {
+        "tps": 580.7517104952723,
+        "tokens": 32,
+        "promptTokens": 66,
+        "promptTotalTokens": 76,
+        "promptTps": 3841.4527675921076,
+        "ttftMs": 24.339243999999894,
+        "durationMs": 79.18927599999995,
+        "loadMs": 1.7346
+      },
+      {
+        "tps": 293.7936099889827,
+        "tokens": 32,
+        "promptTokens": 66,
+        "promptTotalTokens": 76,
+        "promptTps": 2145.0858034321373,
+        "ttftMs": 47.40062599999999,
+        "durationMs": 155.50403900000003,
+        "loadMs": 2.121352
+      },
+      {
+        "tps": 346.0020543871979,
+        "tokens": 32,
+        "promptTokens": 66,
+        "promptTotalTokens": 76,
+        "promptTps": 2873.81346338065,
+        "ttftMs": 38.51393800000005,
+        "durationMs": 130.36069500000008,
+        "loadMs": 2.319359
+      },
+      {
+        "tps": 303.8907512749167,
+        "tokens": 32,
+        "promptTokens": 66,
+        "promptTotalTokens": 76,
+        "promptTps": 3293.4131736526947,
+        "ttftMs": 30.986022999999932,
+        "durationMs": 134.87285199999997,
+        "loadMs": 2.617758
+      }
+    ],
+    "median": 346.0020543871979,
+    "mad": 52.20844439821519
+  }
+]

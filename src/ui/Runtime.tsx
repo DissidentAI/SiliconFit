@@ -1,3 +1,4 @@
+import { Study } from './Study.tsx'
 import { useState } from 'react'
 import { ArrowRight, Download, RefreshCw, Send } from 'lucide-react'
 import { contribution, type Entry } from '../data/index.ts'
@@ -138,7 +139,12 @@ function History() {
           </summary>
           <p>
             {r.protocol} · {r.engine} {r.version} · {r.backend} · {r.options.context} tokens ·{' '}
-            {r.options.mode} · {r.options.threads ?? t('default', 'défaut')} threads
+            {r.options.mode} ·{' '}
+            {r.options.threads === 1
+              ? '1 thread'
+              : r.options.threads
+                ? r.options.threads + ' threads'
+                : t('Default threads', 'Threads par défaut')}
           </p>
           <p className="evidence">
             {reasons[audit[i].status]}
@@ -153,7 +159,7 @@ function History() {
               {audit[i].replay!.errorPct.toFixed(1)} %
             </p>
           )}
-          <div className="scroll">
+          <div className="scroll samples">
             <table>
               <thead>
                 <tr>
@@ -320,6 +326,7 @@ export function Runtime({ bench }: { bench: boolean }) {
   if (!desktop)
     return (
       <div className="prose">
+        {bench && <Study />}
         <h2>
           {bench
             ? t('Measure on your own machine', 'Mesurez sur votre machine')

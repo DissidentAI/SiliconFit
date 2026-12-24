@@ -1,0 +1,314 @@
+{
+  "commit": "b83142ebaf895fc76dbd9475c907f5be45edfd10",
+  "workflow": 51685356175,
+  "rows": [
+    {
+      "job": 159770471800,
+      "os": "Windows",
+      "arch": "x64",
+      "scan": true,
+      "simulation": true,
+      "run": {
+        "protocol": "sf-llama-bench-v1",
+        "date": "2026-12-24T23:21:37.947Z",
+        "id": "gguf:270cba1bd510",
+        "digest": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d",
+        "quant": null,
+        "engine": "llama-bench",
+        "version": "b13705-b3c478156",
+        "backend": "CPU",
+        "options": {
+          "mode": "custom",
+          "context": 512,
+          "threads": 1,
+          "batch": 64,
+          "gpuLayers": 0,
+          "tokens": 16,
+          "repeats": 5
+        },
+        "samples": [
+          {
+            "tps": 3035.8227079538556,
+            "promptTps": 16888.103122979694,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 5.2704,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 3090.951240244185,
+            "promptTps": 17096.756958914357,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 5.1764,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 3117.0855250340933,
+            "promptTps": 16850.641443362758,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 5.133,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 3110.9642044681223,
+            "promptTps": 17129.933220025963,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 5.1431,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 3123.413891383282,
+            "promptTps": 17118.70753758091,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 5.1226,
+            "ttftMs": null,
+            "loadMs": null
+          }
+        ],
+        "median": 3110.9642044681223,
+        "mad": 12.449686915159873
+      }
+    },
+    {
+      "job": 159770472008,
+      "os": "Linux",
+      "arch": "arm64",
+      "scan": true,
+      "simulation": true,
+      "run": {
+        "protocol": "sf-llama-bench-v1",
+        "date": "2026-12-24T23:20:49.702Z",
+        "id": "gguf:270cba1bd510",
+        "digest": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d",
+        "quant": null,
+        "engine": "llama-bench",
+        "version": "b13705-b3c478156",
+        "backend": "CPU",
+        "options": {
+          "mode": "custom",
+          "context": 512,
+          "threads": 1,
+          "batch": 64,
+          "gpuLayers": 0,
+          "tokens": 16,
+          "repeats": 5
+        },
+        "samples": [
+          {
+            "tps": 3992.696360183135,
+            "promptTps": 5176.14470996292,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 4.007317,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 4048.7909677546695,
+            "promptTps": 5188.033379482512,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 3.951797,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 4077.1332453012315,
+            "promptTps": 5194.026512421393,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 3.924326,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 4077.4200124870986,
+            "promptTps": 5195.48509909505,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 3.92405,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 4067.664583429199,
+            "promptTps": 5007.6369397493445,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 3.933461,
+            "ttftMs": null,
+            "loadMs": null
+          }
+        ],
+        "median": 4067.664583429199,
+        "mad": 9.755429057899619
+      }
+    },
+    {
+      "job": 159770472124,
+      "os": "Darwin",
+      "arch": "arm64",
+      "scan": true,
+      "simulation": true,
+      "run": {
+        "protocol": "sf-llama-bench-v1",
+        "date": "2026-12-24T23:21:02.004Z",
+        "id": "gguf:270cba1bd510",
+        "digest": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d",
+        "quant": null,
+        "engine": "llama-bench",
+        "version": "b13705-b3c478156",
+        "backend": "CPU",
+        "options": {
+          "mode": "custom",
+          "context": 512,
+          "threads": 1,
+          "batch": 64,
+          "gpuLayers": 0,
+          "tokens": 16,
+          "repeats": 5
+        },
+        "samples": [
+          {
+            "tps": 3584.129028645031,
+            "promptTps": 16506.544587013992,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 4.464125,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 4306.574254760783,
+            "promptTps": 19922.760391840227,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 3.71525,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 3421.3014074592497,
+            "promptTps": 20029.731632892574,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 4.676583,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 3931.56617624474,
+            "promptTps": 21340.00208398458,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 4.069625,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 4276.454615991748,
+            "promptTps": 21337.629309367618,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 3.741417,
+            "ttftMs": null,
+            "loadMs": null
+          }
+        ],
+        "median": 3931.56617624474,
+        "mad": 347.4371475997086
+      }
+    },
+    {
+      "job": 159770472137,
+      "os": "Darwin",
+      "arch": "x64",
+      "scan": true,
+      "simulation": true,
+      "run": null
+    },
+    {
+      "job": 159770472301,
+      "os": "Linux",
+      "arch": "x64",
+      "scan": true,
+      "simulation": true,
+      "run": {
+        "protocol": "sf-llama-bench-v1",
+        "date": "2026-12-24T23:20:55.386Z",
+        "id": "gguf:270cba1bd510",
+        "digest": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d",
+        "quant": null,
+        "engine": "llama-bench",
+        "version": "b13705-b3c478156",
+        "backend": "CPU",
+        "options": {
+          "mode": "custom",
+          "context": 512,
+          "threads": 1,
+          "batch": 64,
+          "gpuLayers": 0,
+          "tokens": 16,
+          "repeats": 5
+        },
+        "samples": [
+          {
+            "tps": 3208.5707341450484,
+            "promptTps": 10803.74868134128,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 4.986644,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 2948.3750583686124,
+            "promptTps": 10813.542965691036,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 5.426718,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 3318.5760405032206,
+            "promptTps": 10844.641237027892,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 4.821345,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 3365.3483124986724,
+            "promptTps": 10815.17935770931,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 4.754337,
+            "ttftMs": null,
+            "loadMs": null
+          },
+          {
+            "tps": 3187.270678364747,
+            "promptTps": 10948.252996677975,
+            "tokens": 16,
+            "promptTokens": 256,
+            "durationMs": 5.019969,
+            "ttftMs": null,
+            "loadMs": null
+          }
+        ],
+        "median": 3208.5707341450484,
+        "mad": 110.00530635817222
+      }
+    }
+  ]
+}

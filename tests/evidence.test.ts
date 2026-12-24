@@ -106,3 +106,27 @@ test('CLI rejects occupancy outside the reservation', () => {
     assert.match(JSON.parse(out.stderr).error, /occupied/)
   }
 })
+
+test('public CPU evidence reproduces summaries, quality decisions and the prior 1024 forecast', async () => {
+  const raw = (await import('../research/cpu-runs.json', { with: { type: 'json' } })).default
+  const records: RecordPair[] = raw.map((run) => ({
+    hardware: fixture(0).hardware,
+    run: run as RecordPair['run'],
+  }))
+  for (const { run: r } of records) {
+    const stats = summarize(r.samples)
+    assert.equal(stats.median, r.median)
+    assert.equal(stats.mad, r.mad)
+    assert.equal(r.verifiedContext, true)
+    assert.equal(r.samples.length, r.options.repeats)
+  }
+  const { audit } = reviewHistory(records, raw[0].version, { threads: 1 })
+  assert.equal(assess(records[0], raw[0].version).status, 'variable')
+  assert.deepEqual(
+    audit.slice(1, 4).map((x) => x.status),
+    ['eligible', 'eligible', 'eligible'],
+  )
+  assert.equal(audit[4].occupied, 101)
+  assert.deepEqual(audit[4].replay?.range, [83.36186492400674, 154.81489200172678])
+  assert.ok(audit[5].noisy && audit[6].noisy)
+})
