@@ -31,3 +31,7 @@ Dans **Mes modèles**, choisissez un modèle local pour discuter. **Benchmark** 
 La détection, les calculs, les conversations et les mesures restent locaux. Le téléchargement des modèles contacte le registre via Ollama. Les 100 derniers résultats techniques sont conservés dans le dossier personnel, sous `.siliconfit/measurements-v1.json`. Aucun export n'est envoyé automatiquement. Ne publiez jamais un rapport matériel brut. Seul le fichier de contribution filtré, vérifié par vos soins et conforme au protocole peut être proposé sous CC0.
 
 Cette alpha privilégie les modèles de langage. Les estimations comportent une incertitude importante. La calibration automatique reste expérimentale et limitée aux mesures Ollama dont le placement CPU est vérifié. Le [pilote externe](../research/engine-evaluation.md) montre que l’erreur peut augmenter. Les résultats d’un modèle minuscule ne permettent aucune extrapolation aux grands modèles.
+
+## Simulateur dans un seul fichier
+
+Après la compilation, lancez `node scripts/offline.mjs`. Copiez ensuite `build/SiliconFit-offline.html` sur un ordinateur déconnecté et ouvrez-le dans votre navigateur. Les polices, illustrations et données du catalogue sont intégrées. La détection automatique et l’inférence restent réservées au lanceur local.

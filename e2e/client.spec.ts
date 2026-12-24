@@ -67,13 +67,11 @@ test('Hardware Lab, import, search, comparison, language and theme', async ({ pa
     .locator('input[type=file]')
     .setInputFiles({ name: 'bad.json', mimeType: 'application/json', buffer: Buffer.from('{}') })
   await expect(page.getByRole('alert')).toContainText('Invalid')
-  await page
-    .locator('input[type=file]')
-    .setInputFiles({
-      name: 'scan.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(JSON.stringify(example)),
-    })
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'scan.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(example)),
+  })
   await expect(page.locator('.profile')).toContainText('Imported')
   await page.getByText('Explore all models').click()
   await page.getByRole('searchbox').fill('qwen3:8b')
@@ -98,13 +96,11 @@ test('Packaged app scans the actual host and shares the CLI engine', async ({ pa
     const cli = JSON.parse(
       execFileSync(process.execPath, [exe, 'simulate', '--json'], { encoding: 'utf8' }),
     )
-    await page
-      .locator('input[type=file]')
-      .setInputFiles({
-        name: 'device.json',
-        mimeType: 'application/json',
-        buffer: Buffer.from(JSON.stringify(cli.hardware)),
-      })
+    await page.locator('input[type=file]').setInputFiles({
+      name: 'device.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(cli.hardware)),
+    })
     const id = cli.results[0].model.id
     await expect(page.locator('.result').first()).toHaveAttribute('data-model', id)
     const text = await page.locator('.result .rate').first().innerText()
@@ -114,4 +110,23 @@ test('Packaged app scans the actual host and shares the CLI engine', async ({ pa
   } finally {
     child.kill()
   }
+})
+
+test('Optional offline export loads the full catalogue without requests', async ({ page }) => {
+  const { pathToFileURL } = await import('node:url')
+  execFileSync(process.execPath, ['scripts/offline.mjs'])
+  const errors: string[] = []
+  page.on('request', (r) => {
+    if (/^https?:/.test(r.url())) errors.push(r.url())
+  })
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.context().setOffline(true)
+  await page.goto(pathToFileURL('build/SiliconFit-offline.html').href)
+  await expect(page.locator('.result')).toHaveCount(5)
+  await expect
+    .poll(() => page.evaluate(() => Array.from(document.images).every((i) => i.naturalWidth > 0)))
+    .toBe(true)
+  await page.getByText('Explore all models').click()
+  await expect(page.locator('.result')).toHaveCount(recommend(example, 'general', 4096).length)
+  expect(errors).toEqual([])
 })

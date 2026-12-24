@@ -1,0 +1,100 @@
+# Retry only the Apple Silicon leg on the alternate standard runner.
+# All five builds must come from exactly the same reviewed main commit.
+name: Complete alpha on alternate Apple Silicon runner
+on:
+  push:
+    branches: [main]
+    paths: ['.github/arm-retry.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  identify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    outputs:
+      commit: ${{ steps.pin.outputs.commit }}
+      version: ${{ steps.pin.outputs.version }}
+      original: ${{ steps.pin.outputs.original }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - id: pin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          original=$(jq -r .run .github/arm-retry.json)
+          commit=$(jq -r .commit .github/arm-retry.json)
+          [[ $original =~ ^[0-9]+$ && $commit =~ ^[0-9a-f]{40}$ ]]
+          base="repos/$GITHUB_REPOSITORY"
+          gh api "$base/actions/runs/$original" > "$RUNNER_TEMP/run.json"
+          jq -e --arg ref "$commit" --arg repo "$GITHUB_REPOSITORY" '
+            .head_sha == $ref and .head_branch == "main" and .event == "push" and
+            .head_repository.full_name == $repo and .path == ".github/workflows/release.yml"
+          ' "$RUNNER_TEMP/run.json"
+          gh api "$base/actions/runs/$original/jobs" > "$RUNNER_TEMP/jobs.json"
+          for job in 'validate' 'package (ubuntu-24.04)' 'package (ubuntu-24.04-arm)' 'package (windows-2025)' 'package (macos-15-intel)'; do
+            jq -e --arg job "$job" 'any(.jobs[]; .name==$job and .conclusion=="success")' "$RUNNER_TEMP/jobs.json"
+          done
+          version=$(gh api "$base/contents/release-version?ref=$commit" --jq .content | base64 -d)
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          if gh release view "v$version" >/dev/null 2>&1; then exit 0; fi
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "original=$original" >> "$GITHUB_OUTPUT"
+  arm:
+    needs: identify
+    if: needs.identify.outputs.commit != ''
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ needs.identify.outputs.commit }}
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '26.15.1'
+      - run: test "$(uname -m)" = arm64 && npm ci && npm run build && node scripts/package.mjs
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: retry-arm
+          path: build/release/SiliconFit-macos-arm64.dmg
+          if-no-files-found: error
+  publish:
+    needs: [identify, arm]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          run-id: ${{ needs.identify.outputs.original }}
+          github-token: ${{ github.token }}
+          pattern: siliconfit-*
+          merge-multiple: true
+          path: release
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: retry-arm
+          path: release
+      - name: Verify complete set and publish once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.identify.outputs.version }}
+          SOURCE: ${{ needs.identify.outputs.commit }}
+        run: |
+          set -euo pipefail
+          cd release
+          for file in SiliconFit-linux-{amd64,arm64}.{deb,AppImage} SiliconFit-macos-{x64,arm64}.dmg SiliconFit-windows-x64.exe SiliconFit-web.zip LICENSE THIRD_PARTY.txt NODE-LICENSE.txt; do
+            test -s "$file"
+          done
+          sha256sum * > SHA256SUMS
+          sha256sum -c SHA256SUMS
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY"; then exit 0; fi
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$SOURCE" --prerelease \
+            --title "SiliconFit $TAG" --notes "Experimental alpha. Launch the executable to open the local interface. No models included. Check SHA256SUMS. Windows builds are unsigned. macOS builds are ad hoc signed without notarization. If blocked, build from source. See README and CHANGELOG for setup and limitations." ./*

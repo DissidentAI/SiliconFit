@@ -21,7 +21,7 @@ Generation took only a few milliseconds per sample. This checks the measurement 
 
 50 Node tests cover formulas, model metadata, memory pressure, missing data, loaders, outliers, contribution hygiene, cancellation, stream failures, CLI consent and loopback checks. Ollama tests use local HTTP fixtures. Hardware other than the live Linux scanner is represented by fixtures. A production Ollama download, real GPU telemetry, Apple unified memory and Windows driver detection still need physical validation.
 
-Seven Playwright tests cover Chromium at widths 320, 390, 768, 1280 and 1536. The suite checks the title and initial render, model details, task switching, comparison, sidebar navigation, overflow, console errors, filters, import rejection, simulation, French and dark theme, real loopback startup and parity with the CLI. The public site also passed a live switch from the simulated PC to an Apple M2 and direct navigation to all 62 catalogue variants.
+Eight Playwright tests cover Chromium at widths 320, 390, 768, 1280 and 1536. The suite checks the title and initial render, model details, task switching, comparison, sidebar navigation, overflow, console errors, filters, import rejection, simulation, French and dark theme, real loopback startup and parity with the CLI. The optional single-file export was also opened offline with all 62 variants, with no outbound requests. The public site also passed a live switch from the simulated PC to an Apple M2 and direct navigation to all 62 catalogue variants.
 
 ## Visual review
 

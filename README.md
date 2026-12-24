@@ -32,7 +32,7 @@ npm run build
 npm run desktop
 ```
 
-For the web-only simulator, run `npm run dev`. The production static files are in `dist/`. Serve them over HTTP. The same application is embedded into `build/siliconfit.cjs`.
+For the web-only simulator, run `npm run dev`. The production static files are in `dist/`. Serve them over HTTP. For a portable offline simulator, run `node scripts/offline.mjs` after the build and open `build/SiliconFit-offline.html` directly. The same application is embedded into `build/siliconfit.cjs`.
 
 ```sh
 node build/siliconfit.cjs scan
