@@ -17,4 +17,4 @@ Implementation order and gates
 
 ## UI system
 
-Near-white paper, black Inter headings, tabular readings, warm gray rules, vermilion for actions and segmented meters. A persistent rail becomes a drawer. The Overview pairs one technical copper illustration with the configuration and one selectable recommendation table. Details expose assumptions, expert controls and provenance on demand. The calculator starts with an explicitly simulated machine on the web. Desktop starts from a scan. No measurements are seeded.
+Near-white paper, black Inter headings, tabular readings, warm gray rules, vermilion for actions and segmented meters. A persistent rail becomes a drawer. The Overview pairs one technical copper illustration with the configuration and one selectable recommendation table. Details expose assumptions, expert controls and provenance on demand. The calculator starts with an explicitly simulated machine on the web. Desktop starts from a scan. No measurements are seeded in user history or Open Data. The web benchmark view separately presents measured developer fixtures with reproduction notes.

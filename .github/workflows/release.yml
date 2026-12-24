@@ -1,4 +1,4 @@
-name: Package and publish alpha
+name: Package and publish prerelease
 on:
   push:
     branches: [main]
@@ -23,7 +23,7 @@ jobs:
       - id: version
         run: |
           tag="v$(cat release-version)"
-          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta)\.[0-9]+$ ]]
           [[ "$tag" == v$(node -p 'require("./package.json").version') ]]
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
       - run: npm ci && npm audit --audit-level=high
@@ -49,9 +49,16 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y squashfs-tools
       - run: npm ci
       - run: npm run build
+      - run: npm test
       - run: node scripts/package.mjs
+      - name: Verify actual inference with the standalone executable
+        run: python3 scripts/probe.py --yes --packaged
+      - shell: bash
+        run: cp build/probe.json "build/release/probe-${{ matrix.os }}.json"
       - if: matrix.os == 'ubuntu-24.04'
         run: |
+          node scripts/offline.mjs
+          cp build/SiliconFit-offline.html build/release/
           cp build/NODE-LICENSE.txt public/THIRD_PARTY.txt LICENSE build/release/
           python3 -c 'import shutil; shutil.make_archive("build/release/SiliconFit-web", "zip", "dist")'
           python3 -m zipfile -t build/release/SiliconFit-web.zip
@@ -77,7 +84,12 @@ jobs:
           TAG: ${{ needs.validate.outputs.tag }}
         run: |
           cd release
+          for file in SiliconFit-linux-{amd64,arm64}.{deb,AppImage} SiliconFit-macos-{x64,arm64}.dmg SiliconFit-windows-x64.exe SiliconFit-web.zip SiliconFit-offline.html LICENSE THIRD_PARTY.txt NODE-LICENSE.txt; do
+            test -s "$file"
+          done
+          test "$(find . -name 'probe-*.json' | wc -l)" -eq 5
+          if gh release view "$TAG" -R "$GITHUB_REPOSITORY"; then exit 0; fi
           sha256sum * > SHA256SUMS
           sha256sum -c SHA256SUMS
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "SiliconFit $TAG" --notes "Experimental alpha. Launch the executable to open the local interface. No models included. Verify SHA256SUMS. Windows builds are unsigned and macOS builds are ad hoc signed, without notarization. If blocked, build from source. See README and CHANGELOG for scope, setup and validation limits." ./*
+            --title "SiliconFit $TAG" --notes "Public testing build with verified CPU measurements, KV occupancy controls and experimental local calibration. GPU estimates have substantial uncertainty. Launch the executable to open the local interface. No models included. Verify SHA256SUMS. Windows builds are unsigned and macOS builds are ad hoc signed, without notarization. If blocked, build from source. See README and CHANGELOG for scope, setup and validation limits." ./*

@@ -16,7 +16,7 @@ Find local language models that fit your machine, compare actual weight variants
 
 ### Desktop and CLI
 
-This is an **experimental alpha**. Select the package for your platform and architecture from [Releases](https://github.com/DissidentAI/SiliconFit/releases). Check the file against SHA256SUMS with a trusted copy of the release manifest. On Linux, make the AppImage executable or install the Debian package. Windows uses an EXE. On macOS, open the DMG and copy the app to Applications. Run the launcher with no arguments for Desktop. It opens the system browser on a private loopback port. Keep the launcher running. End it with Ctrl+C in the terminal or quit the process using your system monitor.
+This is a **public beta for CPU testing**. Select the package for your platform and architecture from [Releases](https://github.com/DissidentAI/SiliconFit/releases). Check the file against SHA256SUMS with a trusted copy of the release manifest. On Linux, make the AppImage executable or install the Debian package. Windows uses an EXE. On macOS, open the DMG and copy the app to Applications. Run the launcher with no arguments for Desktop. It opens the system browser on a private loopback port. Keep the launcher running. End it with Ctrl+C in the terminal or quit the process using your system monitor.
 
 Windows builds lack an Authenticode signature. The Mac app uses an ad hoc signature and has no Apple notarization. Some systems will block these files. Keep OS protections enabled and use the source build below if necessary. Linux AppImages may require FUSE. The source tree and desktop executable contain no model weights.
 
@@ -42,9 +42,20 @@ node build/siliconfit.cjs simulate --ram 32 --vram 12 --gpu-bandwidth 500
 node build/siliconfit.cjs report --format json > my-private-report.json
 ```
 
+## What the beta measures
+
+[Explore the measured CPU runs](https://dissidentai.github.io/SiliconFit/#benchmark) or [reproduce the validation](docs/beta-validation.md). Benchmark history explains which local measurements were excluded, then replays earlier eligible runs against later observations. The simulator and CLI distinguish the context reserved in memory from the tokens actually present during generation.
+
+```sh
+node build/siliconfit.cjs simulate --context 8192 --occupied 512
+node build/siliconfit.cjs history --threads 1 --json
+```
+
+The [independent check](research/engine-evaluation.md) used 150 published observations across 48 GPU labels. The midpoint error averaged 17–49% across multi-device groups on one short Llama 2 workload. Use the ranges cautiously, especially for ROCm. No general-purpose accuracy guarantee or GPU certification is implied.
+
 ## Reading the numbers
 
-- The initial snapshot contains 62 Ollama variants from 29 cards across eight families. Weight bytes come from pinned manifests. [Model metadata and context assumptions](docs/engine.md) are documented. Consult each model's own license for commercial terms.
+- The beta snapshot contains 63 Ollama variants from 29 cards across eight families. Weight bytes come from pinned manifests. [Model metadata and context assumptions](docs/engine.md) are documented. Consult each model's own license for commercial terms.
 - The planner distinguishes dedicated VRAM, shared graphics and unified memory. Capacity is in GiB. Download size is in decimal GB. Missing readings remain unknown. System counters, runtime availability and physical accelerator support vary by OS.
 - A rate range describes a theoretical scenario or a labeled experimental local calibration. Only a completed benchmark is a measurement. If bandwidth is unknown, enter an assumption in Hardware Lab or run eligible CPU benchmarks. Very short smoke tests do not predict production throughput.
 - Quality ranking uses transparent task and capacity heuristics. Publisher scores retain their own protocols. Energy estimates require assumed whole-system watts. Board telemetry measures a narrower scope.
@@ -56,7 +67,7 @@ node build/siliconfit.cjs report --format json > my-private-report.json
 | --- | --- |
 | Product | [Architecture](docs/architecture.md) · [Mobile screenshot](docs/images/mobile.png) · [Roadmap](ROADMAP.md) |
 | Shared engine | [Portable TypeScript API](src/engine/index.ts) · [Prediction method](docs/engine.md) · [External pilot](research/engine-evaluation.md) |
-| Native integration | [Hardware probes](docs/hardware.md) · [Benchmark protocol](docs/benchmark.md) · [Validation notes](docs/validation.md) |
+| Native integration | [Hardware probes](docs/hardware.md) · [Benchmark protocol](docs/benchmark.md) · [Beta evidence](docs/beta-validation.md) |
 | Community | [Data card](data/README.md) · [JSON Schema](schemas/benchmark-v1.schema.json) · [Contributor guide](CONTRIBUTING.md) |
 | Operations | [Distribution](docs/release.md) · [Security](SECURITY.md) · [Research and alternatives](research/landscape.md) |
 

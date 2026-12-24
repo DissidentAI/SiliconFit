@@ -1,3 +1,4 @@
+import pkg from '../package.json' with { type: 'json' }
 import { parseArgs } from 'node:util'
 import { readFile, stat } from 'node:fs/promises'
 import { reviewHistory } from './evidence.ts'
@@ -10,7 +11,7 @@ import { catalogModel, execute, history, localHistory, save } from './local.ts'
 import { contribution } from './data/index.ts'
 import { desktop } from './server.ts'
 import type { Hardware, Progress, Run } from './contracts.ts'
-const help = `SiliconFit 0.1.0-alpha.1 · Your hardware. Your models. Your intelligence.
+const help = `SiliconFit ${pkg.version} · Your hardware. Your models. Your intelligence.
   desktop [--no-open]
   scan | report [--format json]
   models [--catalog]
@@ -80,7 +81,7 @@ async function main() {
     return
   }
   if (v.version) {
-    console.log('0.1.0-alpha.1')
+    console.log(pkg.version)
     return
   }
   if (!cmd || cmd === 'desktop') {

@@ -1,8 +1,8 @@
 # Roadmap
 
-## Before beta
+## Before a stable release
 
-1. Test Ollama installs, restart and cancellation on physical Windows, Apple Silicon and multiple GPU systems. Verify backend identity and model versions before admitting additional calibration groups. Validate performance on machines withheld from development.
+1. Extend the verified Linux Ollama install and cancellation checks to physical Windows, Apple Silicon and multiple GPU systems. Test restart and interrupted transfers. Verify backend identity and model versions before admitting additional calibration groups. Validate calibration on new machines, unseen models and long prompts. Address large ROCm midpoint errors with an independent evaluation after any tuning.
 2. Improve onboarding for machines with unknown bandwidth, make energy and quality uncertainty easier to compare, add measured prompt-depth sweeps and monitor actual memory pressure.
 3. Publish a first moderated Open Data snapshot only when reviewed measurements exist. Add Parquet verification and stronger privacy review. Validate installers on clean hosts, then plan certificates and notarization subject to funding.
 

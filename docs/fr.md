@@ -30,8 +30,19 @@ Dans **Mes modèles**, choisissez un modèle local pour discuter. **Benchmark** 
 
 La détection, les calculs, les conversations et les mesures restent locaux. Le téléchargement des modèles contacte le registre via Ollama. Les 100 derniers résultats techniques sont conservés dans le dossier personnel, sous `.siliconfit/measurements-v1.json`. Aucun export n'est envoyé automatiquement. Ne publiez jamais un rapport matériel brut. Seul le fichier de contribution filtré, vérifié par vos soins et conforme au protocole peut être proposé sous CC0.
 
-Cette alpha privilégie les modèles de langage. Les estimations comportent une incertitude importante. La calibration automatique reste expérimentale et limitée aux mesures Ollama dont le placement CPU est vérifié. Le [pilote externe](../research/engine-evaluation.md) montre que l’erreur peut augmenter. Les résultats d’un modèle minuscule ne permettent aucune extrapolation aux grands modèles.
+Cette bêta privilégie les modèles de langage. Les estimations comportent une incertitude importante. La calibration automatique reste expérimentale et limitée aux mesures Ollama dont le placement CPU est vérifié. Le [pilote externe](../research/engine-evaluation.md) montre que l’erreur peut augmenter. Les résultats d’un modèle minuscule ne permettent aucune extrapolation aux grands modèles.
 
 ## Simulateur dans un seul fichier
 
 Après la compilation, lancez `node scripts/offline.mjs`. Copiez ensuite `build/SiliconFit-offline.html` sur un ordinateur déconnecté et ouvrez-le dans votre navigateur. Les polices, illustrations et données du catalogue sont intégrées. La détection automatique et l’inférence restent réservées au lanceur local.
+
+
+## Bêta 0.2
+
+La page [Benchmark](https://dissidentai.github.io/SiliconFit/#benchmark) donne accès aux 33 mesures CPU du projet. Les séries d’essai restent séparées du classement communautaire. Le [rapport de validation](beta-validation.md) explique comment reproduire les mesures. La portée de ces essais est limitée à une machine virtuelle pour Ollama et aux machines de compilation pour llama.cpp.
+
+Dans le simulateur, indiquez la capacité réservée pour le calcul mémoire et l’occupation moyenne du cache pour le débit. Sans valeur explicite, l’occupation vaut la moitié du contexte. Par exemple, `siliconfit simulate --context 8192 --occupied 512` réserve 8 192 tokens et estime le débit avec 512 tokens en cache.
+
+L’historique indique si les versions, les options, le contexte effectif et la dispersion permettent une calibration. Vérifiez un test avec `siliconfit history --threads 1 --json` s’il a été mesuré avec un thread. Les résultats trop variables restent visibles. Le recalcul utilise exclusivement les séries antérieures retenues et l’occupation observée lors de la mesure étudiée.
+
+Les estimations GPU restent indicatives. Dans une [analyse externe](../research/engine-evaluation.md) sur un modèle unique, l’erreur moyenne du milieu des fourchettes varie de 17 à 49 % selon les groupes de plusieurs références. La surestimation est particulièrement marquée sous ROCm.

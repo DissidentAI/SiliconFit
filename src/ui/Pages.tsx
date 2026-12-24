@@ -1,3 +1,4 @@
+import pkg from '../../package.json' with { type: 'json' }
 import { useState } from 'react'
 import { entries, type Entry, groupKey } from '../data/index.ts'
 import { useFit, github, download, num } from './state.ts'
@@ -193,7 +194,7 @@ export function Downloads() {
         : /linux/i.test(navigator.platform)
           ? 'Linux'
           : ''
-  const tag = 'v0.1.0-alpha.1'
+  const tag = 'v' + pkg.version
   const base = github + '/releases/download/' + tag + '/'
   const packages = [
     { os: 'Windows', cpu: 'x64', file: 'windows-x64', formats: ['exe'] },

@@ -1,6 +1,6 @@
 # Retry only the Apple Silicon leg on the alternate standard runner.
 # All five builds must come from exactly the same reviewed main commit.
-name: Complete alpha on alternate Apple Silicon runner
+name: Complete prerelease on alternate Apple Silicon runner
 on:
   push:
     branches: [main]
@@ -40,7 +40,7 @@ jobs:
             jq -e --arg job "$job" 'any(.jobs[]; .name==$job and .conclusion=="success")' "$RUNNER_TEMP/jobs.json"
           done
           version=$(gh api "$base/contents/release-version?ref=$commit" --jq .content | base64 -d)
-          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta)\.[0-9]+$ ]]
           if gh release view "v$version" >/dev/null 2>&1; then exit 0; fi
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -48,7 +48,7 @@ jobs:
   arm:
     needs: identify
     if: needs.identify.outputs.commit != ''
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -58,11 +58,12 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '26.15.1'
-      - run: test "$(uname -m)" = arm64 && npm ci && npm run build && node scripts/package.mjs
+      - run: test "$(uname -m)" = arm64 && npm ci && npm test && npm run build && node scripts/package.mjs
+      - run: python3 scripts/probe.py --yes --packaged && cp build/probe.json build/release/probe-macos-15.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: retry-arm
-          path: build/release/SiliconFit-macos-arm64.dmg
+          path: build/release/
           if-no-files-found: error
   publish:
     needs: [identify, arm]
@@ -93,8 +94,12 @@ jobs:
           for file in SiliconFit-linux-{amd64,arm64}.{deb,AppImage} SiliconFit-macos-{x64,arm64}.dmg SiliconFit-windows-x64.exe SiliconFit-web.zip LICENSE THIRD_PARTY.txt NODE-LICENSE.txt; do
             test -s "$file"
           done
+          if [[ $TAG == *-beta.* ]]; then
+            test -s SiliconFit-offline.html
+            test "$(find . -name 'probe-*.json' | wc -l)" -eq 5
+          fi
           sha256sum * > SHA256SUMS
           sha256sum -c SHA256SUMS
           if gh release view "$TAG" -R "$GITHUB_REPOSITORY"; then exit 0; fi
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$SOURCE" --prerelease \
-            --title "SiliconFit $TAG" --notes "Experimental alpha. Launch the executable to open the local interface. No models included. Check SHA256SUMS. Windows builds are unsigned. macOS builds are ad hoc signed without notarization. If blocked, build from source. See README and CHANGELOG for setup and limitations." ./*
+            --title "SiliconFit $TAG" --notes "Public testing build with verified CPU measurements, KV occupancy controls and experimental local calibration. GPU estimates have substantial uncertainty. Launch the executable to open the local interface. No models included. Check SHA256SUMS. Windows builds are unsigned. macOS builds are ad hoc signed without notarization. If blocked, build from source. See README and CHANGELOG for setup and limitations." ./*

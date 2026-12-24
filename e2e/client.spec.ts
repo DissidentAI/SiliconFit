@@ -1,3 +1,4 @@
+import pkg from '../package.json' with { type: 'json' }
 import { test, expect } from '@playwright/test'
 import { spawn, execFileSync } from 'node:child_process'
 import { once } from 'node:events'
@@ -57,7 +58,9 @@ for (const width of [1536, 1280, 768, 390, 320]) {
         expect(
           paths.every((link) =>
             link?.startsWith(
-              'https://github.com/DissidentAI/SiliconFit/releases/download/v0.1.0-alpha.1/SiliconFit-',
+              'https://github.com/DissidentAI/SiliconFit/releases/download/v' +
+                pkg.version +
+                '/SiliconFit-',
             ),
           ),
         ).toBe(true)

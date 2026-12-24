@@ -10,3 +10,10 @@ Use the public GitHub-hosted standard runners. No deployment secret is required.
 - No Windows certificate or Apple Developer ID is provided. macOS builds are ad hoc signed, without notarization. Do not disable Gatekeeper or other OS protections. No background updates. Roll back a website issue with a reviewed revert on main and a new successful build. Withdraw a defective binary with a public advisory and issue a distinct version.
 
 The initial alpha used macOS 26 after the macOS 15 arm64 pool stayed queued. Future builds use macOS 26 by default. For a retry, select an available standard arm64 image in the alternate runner workflow. The reviewed retry manifest names the original main release run and full SHA. The workflow checks its provenance and four successful platform jobs plus validation, checks out that exact commit and requires every package before publishing. It cannot substitute artifacts built from a different source revision. Never change the manifest without an explicit release mandate. GitHub rejects an existing release tag rather than replacing it.
+
+
+## Beta distribution checks
+
+The package version is the source of the CLI version and download URLs. Change the marker on main only with a release mandate. The main pipeline validates the package, runs unit and browser tests, builds the launchers and calls `python3 scripts/probe.py --yes --packaged` in each package job. The script uses disposable storage. Four targets use verified archives. The Intel Mac job builds just llama-bench from pinned source. All five jobs must produce evidence before publication. No model weights ship in the release.
+
+The web job leaves the prior working site online if the requested package has no published checksum manifest. After verifying release assets, use the workflow dispatch for Verify and deploy or push the verified release evidence to main. The alternate ARM retry is reserved for an unavailable runner. It verifies the original commit, runs the same checks and cannot replace a published tag.
