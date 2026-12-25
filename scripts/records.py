@@ -24,7 +24,16 @@ PROBES = {
     "probe-windows-2025.json": "ac2fd07c0c94ecb240e4bcc1d1c2627353279f1489273943409c6258334e2cea",
 }
 # Add complete, public, reviewed release sets here. Keep all earlier pins.
-RELEASES = {BETA: PROBES}
+RELEASES = {
+    BETA: PROBES,
+    "v1.0.0-rc.2": {
+        "probe-macos-15-intel.json": "5c543d2eac83be0effdfc9573d01d707d0e2df3af27dccac46e682fb5031c755",
+        "probe-macos-15.json": "11e59876b9d8f1017079e58ac89a9fe6ba56471c795d6df6b391db94bcd7c1c7",
+        "probe-ubuntu-24.04-arm.json": "9476fbf59e09e21c1e519d487078ec7db61eb9a655823a4ba9d22ef74a5cedae",
+        "probe-ubuntu-24.04.json": "64563d70e5f7c2ddec3a3e16eb14402317b5eedad53e3cb97b38815e2f0dec44",
+        "probe-windows-2025.json": "1ee745458da1c5ef7554d3f3956a7bcf865be5e10043a215379b5a1f541d5aa3",
+    },
+}
 FAMILIES = ("Apple M", "AMD EPYC", "AMD Ryzen", "Intel Xeon", "Intel Core",
             "Arm Neoverse", "Ampere Altra", None)
 

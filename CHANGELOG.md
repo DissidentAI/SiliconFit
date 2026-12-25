@@ -2,6 +2,7 @@
 
 ## Web and open research · 2026-12-25
 
+- Add all five [verified release probes](docs/rc-validation.md) with the available anonymous hardware fields. Flag high variability in CPU measurements and handle missing browser bit width conservatively.
 - Index all 21 series from two hosted CPU cache-depth studies, including missed forecasts in the separate research reports.
 - Add filters for platform architecture, release, logical CPU count, inference threads and generated tokens. Preserve unknown prefill speeds in the v2 study export.
 

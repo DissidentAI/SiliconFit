@@ -168,3 +168,17 @@ test('dispersion warnings compare like statistics and handle missing values', ()
   assert.equal(highDispersion({ ...qa[0], spread: null }), false)
   assert.equal(highDispersion({ ...study[0], tps: 20, spread: 4 }), false)
 })
+
+test('published RC2 probes retain five anonymous configurations, even with unknown CPU family', () => {
+  const rows = selectRecords(qa, '', { tag: 'v1.0.0-rc.2' })
+  assert.equal(rows.length, 5)
+  assert.equal(new Set(rows.map((r) => r.os + ' ' + r.arch)).size, 5)
+  assert(
+    rows.every(
+      (r) => r.logicalCPUs && r.ram && r.repeats === 5 && r.generated === 16 && r.backend === 'CPU',
+    ),
+  )
+  assert.equal(rows.find((r) => r.os === 'Linux' && r.arch === 'arm64')?.cpu, null)
+  assert.equal(rows.filter(highDispersion).length, 1)
+  assert.equal(rows.find(highDispersion)?.cpu, 'Apple M')
+})

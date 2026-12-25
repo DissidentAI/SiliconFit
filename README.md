@@ -25,7 +25,7 @@ Find local language models that fit your machine, compare actual weight variants
 
 ### Desktop and CLI
 
-This is a **public release candidate**. Select the package for your platform and architecture from [Releases](https://github.com/DissidentAI/SiliconFit/releases). Check the file against SHA256SUMS with a trusted copy of the release manifest. On Linux, make the AppImage executable or install the Debian package. Windows uses an EXE. On macOS, open the DMG and copy the app to Applications. Run the launcher with no arguments for Desktop. It opens the system browser on a private loopback port. Keep the launcher running. End it with Ctrl+C in the terminal or quit the process using your system monitor.
+The [v1.0.0-rc.2 release candidate](https://github.com/DissidentAI/SiliconFit/releases/tag/v1.0.0-rc.2) includes binaries for five OS and processor combinations. Read the [package checks and remaining risks](docs/rc-validation.md). Select the package for your platform and architecture from [Releases](https://github.com/DissidentAI/SiliconFit/releases). Check the file against SHA256SUMS with a trusted copy of the release manifest. On Linux, make the AppImage executable or install the Debian package. Windows uses an EXE. On macOS, open the DMG and copy the app to Applications. Run the launcher with no arguments for Desktop. It opens the system browser on a private loopback port. Keep the launcher running. End it with Ctrl+C in the terminal or quit the process using your system monitor.
 
 Windows builds lack an Authenticode signature. The Mac app uses an ad hoc signature and has no Apple notarization. Some systems will block these files. Keep OS protections enabled and use the source build below if necessary. Linux AppImages may require FUSE. The source tree and desktop executable contain no model weights.
 
@@ -80,7 +80,7 @@ The [independent check](research/engine-evaluation.md) used 150 published observ
 | --- | --- |
 | Product | [Architecture](docs/architecture.md) · [Mobile screenshot](docs/images/mobile.png) · [Roadmap](ROADMAP.md) |
 | Shared engine | [Portable TypeScript API](src/engine/index.ts) · [Prediction method](docs/engine.md) · [External pilot](research/engine-evaluation.md) |
-| Native integration | [Hardware probes](docs/hardware.md) · [Benchmark protocol](docs/benchmark.md) · [Beta evidence](docs/beta-validation.md) |
+| Native integration | [Hardware probes](docs/hardware.md) · [Benchmark protocol](docs/benchmark.md) · [Candidate checks](docs/rc-validation.md) · [Beta evidence](docs/beta-validation.md) |
 | Community | [Data card](data/README.md) · [JSON Schema](schemas/benchmark-v1.schema.json) · [Contributor guide](CONTRIBUTING.md) |
 | Operations | [Distribution](docs/release.md) · [Security](SECURITY.md) · [Research and alternatives](research/landscape.md) |
 
