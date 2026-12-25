@@ -1,0 +1,51 @@
+import { test, expect } from '@playwright/test'
+import { qaSize } from '../src/data/records.ts'
+import { readFile } from 'node:fs/promises'
+
+test('anonymous directory filters, shows available hardware and exports just the selected research', async ({
+  page,
+}) => {
+  await page.goto('/#leaderboard')
+  await page.getByRole('button', { name: /SiliconFit tests/ }).click()
+  await expect(page.locator('.recordTools')).toContainText(qaSize + ' / ' + qaSize)
+  const search = page.getByRole('searchbox', { name: 'Search measurements' })
+  await search.fill('epyc smollm2')
+  await expect(page.locator('.record')).toHaveCount(8)
+  await page.locator('.record summary').first().click()
+  await expect(page.locator('.record[open]')).toContainText('31 GiB')
+  await page.getByRole('button', { name: /External study/ }).click()
+  await expect(page.locator('.recordTools')).toContainText('219 / 219')
+  await page.getByRole('button', { name: 'Filters' }).click()
+  await page.getByRole('combobox', { name: 'Backend', exact: true }).selectOption('Vulkan')
+  await page.getByRole('combobox', { name: 'Initial depth', exact: true }).selectOption('0')
+  await expect(page.locator('.record')).toHaveCount(6)
+  await page.locator('.record summary').first().click()
+  await expect(page.locator('.record[open]')).toContainText('shared with RAM')
+  const saving = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'JSON', exact: true }).click()
+  const saved = JSON.parse(await readFile(await (await saving).path(), 'utf8'))
+  expect(saved.external.credit).toContain('Khadim Hussain')
+  expect(saved.rows).toHaveLength(6)
+  expect(saved.rows[0]).toMatchObject({ backend: 'Vulkan', depth: 0, vram: null })
+  await search.fill('RTX')
+  await expect(page.getByRole('button', { name: 'JSON', exact: true })).toBeDisabled()
+  await page.getByRole('button', { name: 'Reset' }).click()
+  await page.getByRole('button', { name: 'Show more' }).click()
+  await expect(page.locator('.record')).toHaveCount(30)
+  await page.getByRole('button', { name: /Community/ }).click()
+  await expect(page.locator('.record')).toHaveCount(0)
+  await expect(page.locator('main')).toContainText('Reviewed measurements only')
+})
+
+test('small-screen French records stay usable offline', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 })
+  await page.addInitScript(() => localStorage.setItem('sf.lang', 'fr'))
+  await page.goto('/#leaderboard')
+  await page.context().setOffline(true)
+  await page.getByRole('button', { name: /Étude externe/ }).click()
+  await page.getByRole('button', { name: 'Filtres' }).click()
+  await page.getByRole('searchbox', { name: 'Rechercher une mesure' }).fill('4050')
+  await page.locator('.record summary').first().click()
+  await expect(page.locator('.record[open]')).toContainText('6 GB')
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320)
+})

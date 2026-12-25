@@ -1,0 +1,192 @@
+.recordTabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  gap: 0.25em 0.8em;
+}
+.recordTabs button {
+  padding: 0.75rem 0.35rem;
+  background: none;
+  border: 0;
+  color: var(--sub);
+  border-radius: 0;
+  border-bottom: 2px solid transparent;
+}
+.recordTabs button[aria-pressed='true'] {
+  color: var(--link);
+  border-color: var(--accent);
+}
+.recordTabs button span {
+  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
+  font-weight: 620;
+}
+.recordDirectory p {
+  max-width: 93ch;
+  font-size: 0.94rem;
+}
+.recordCredit,
+.recordDirectory > p:last-child {
+  font-size: 0.86rem;
+}
+.recordFilters,
+#recordAdvanced:not([hidden]) {
+  display: grid;
+  grid-template-columns: 1.5fr 1.2fr 0.85fr auto;
+  align-items: end;
+  gap: 0.9rem;
+  margin: 1.3rem 0;
+}
+#recordAdvanced:not([hidden]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.recordFilters label span {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.recordFilters span svg {
+  position: absolute;
+  left: 0.85em;
+  color: var(--sub);
+}
+.recordFilters input {
+  padding-left: 2.65em;
+  width: 100%;
+}
+.recordFilters button {
+  font-size: 0.92rem;
+}
+.recordTools {
+  font-size: 0.88em;
+  color: var(--sub);
+  margin-bottom: 0.7rem;
+}
+.recordTools button:last-child {
+  margin-left: auto;
+}
+details.record {
+  margin: 0;
+  padding: 0;
+  font-size: 0.94em;
+  font-variant-numeric: tabular-nums;
+}
+.record summary {
+  padding: 1rem 0.25rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.85fr) auto;
+  align-items: center;
+  gap: 1em;
+  font-weight: 490;
+}
+.record summary::-webkit-details-marker {
+  display: none;
+}
+.record summary:hover,
+.record[open] summary {
+  background: var(--rail);
+}
+.record summary span:nth-of-type(4) {
+  text-align: right;
+}
+.record b,
+.record strong {
+  font-weight: 620;
+}
+.record small {
+  display: block;
+  margin-top: 0.24em;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+.record summary svg {
+  color: var(--sub);
+  transition: transform 0.15s;
+}
+.record[open] summary svg {
+  transform: rotate(180deg);
+}
+.record[open] summary {
+  margin-bottom: 0.5em;
+}
+.record .between {
+  padding: 1em 0;
+  font-size: 0.94em;
+}
+.recordDetail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2em;
+}
+.recordDetail dl {
+  font-size: 0.92em;
+  margin: 0 0 1em;
+  overflow-wrap: anywhere;
+}
+.moreRecords {
+  margin: 1em auto;
+}
+@media (min-width: 965px) {
+  .record summary {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 0.85fr) minmax(0, 0.8fr) auto;
+  }
+}
+@media (max-width: 964px) {
+  .recordPlan {
+    display: none;
+  }
+}
+@media (max-width: 840px) {
+  .recordFilters,
+  #recordAdvanced:not([hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 655px) {
+  .recordTabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+  }
+  .recordTabs button {
+    font-size: 0.86rem;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.3rem;
+    padding: 0.6rem 0.1rem;
+    overflow-wrap: anywhere;
+  }
+  .record summary {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.45em;
+    font-size: 0.94rem;
+  }
+  .record summary span:nth-of-type(2) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 0.5em;
+    font-size: 0.93em;
+  }
+  .record summary span:nth-of-type(4) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .record summary svg {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .recordDetail {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .recordDetail dl {
+    margin: 0;
+  }
+  .recordFilters label:first-child,
+  .recordFilters button {
+    grid-column: 1 / -1;
+  }
+}

@@ -256,3 +256,13 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Hardware records
+Data from TechAPI (https://github.com/GetTechAPI/TechAPI), CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+Hardware data filtered, normalized and corrected for simulation and distributed under the same license. See docs/systems.md for provenance.
+
+Benchmark records adapted from Khadim Hussain, llama-bench results on consumer GPUs and laptops (https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/). Fields reduced and hardware categories normalized.
+
+Model metadata
+Ollama Library (https://ollama.com/library) and Hugging Face Hub (https://huggingface.co/models). Original model rights remain with their respective owners. Metadata only. See docs/models.md.

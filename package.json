@@ -8,6 +8,7 @@
     "node": ">=22.13"
   },
   "scripts": {
+    "database": "tsx scripts/database.ts",
     "test": "tsx --test tests/*.test.ts",
     "check": "tsc --noEmit",
     "dev": "vite",

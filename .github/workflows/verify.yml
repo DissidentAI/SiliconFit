@@ -24,6 +24,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm exec -- tsx scripts/data.ts check
+      - run: npm run database
+      - run: python3 -B -m unittest discover -s tests -p 'test_probe.py'
       - run: npm run build
       - run: npm exec -- playwright install --with-deps --only-shell chromium
       - run: npm run e2e
@@ -33,8 +35,22 @@ jobs:
           name: static-app
           path: dist
           retention-days: 3
+  engines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22'
+      - run: npm ci && npm run build
+      - run: npm exec -- playwright install --with-deps webkit firefox
+      - run: npm exec -- playwright test --browser=webkit browser.spec.ts directory.spec.ts records.spec.ts
+      - run: npm exec -- playwright test --browser=firefox browser.spec.ts directory.spec.ts records.spec.ts
   pages:
-    needs: verify
+    needs: [verify, engines]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.repository == 'DissidentAI/SiliconFit'
     runs-on: ubuntu-latest
     permissions:

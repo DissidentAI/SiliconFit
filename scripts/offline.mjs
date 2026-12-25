@@ -1,3 +1,4 @@
+import { buildSync } from 'esbuild'
 // Optional post-build export. No bundler plugin or runtime server is required.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { extname } from 'node:path'
@@ -19,7 +20,18 @@ const css = entry('.css').replace(
   /url\(\.\/([\w.-]+)\)/g,
   (_, name) => 'url(' + embed('assets/' + name) + ')',
 )
-let js = entry('.js')
+// Inline the optional database chunks while keeping regular web navigation lazy.
+const entryPoint = assets.find((n) => n.startsWith('index-') && n.endsWith('.js'))
+let js = buildSync({
+  entryPoints: ['dist/assets/' + entryPoint],
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  target: 'es2022',
+  minify: true,
+  write: false,
+}).outputFiles[0].text
+if (/\bimport\s*\(/.test(js)) throw Error('Unresolved offline dependency')
 for (const name of assets.filter((n) => n.endsWith('.svg')))
   js = js.replaceAll(name, () => embed('assets/' + name))
 const page = read('index.html')

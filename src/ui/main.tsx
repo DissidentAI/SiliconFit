@@ -1,10 +1,12 @@
-import { useState } from 'react'
+import { useState, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   House,
   Search,
   Scale,
   Cpu,
+  Smartphone,
+  Database,
   ChartNoAxesColumnIncreasing,
   Layers,
   Trophy,
@@ -23,11 +25,14 @@ import { Lab, Compare } from './Lab.tsx'
 import { Runtime } from './Runtime.tsx'
 import { Docs, Downloads, Settings, Leaderboard } from './Pages.tsx'
 
+const ModelIndex = lazy(() => import('./ModelIndex.tsx'))
 const links: Record<string, LucideIcon> = {
   overview: House,
   discover: Search,
+  library: Database,
   compare: Scale,
   lab: Cpu,
+  phones: Smartphone,
   benchmark: ChartNoAxesColumnIncreasing,
   models: Layers,
   leaderboard: Trophy,
@@ -82,6 +87,12 @@ function App() {
     discover: <Catalog />,
     compare: <Compare />,
     lab: <Lab />,
+    phones: <Lab phones />,
+    library: (
+      <Suspense fallback={<p role="status">{t('Loading…', 'Chargement…')}</p>}>
+        <ModelIndex />
+      </Suspense>
+    ),
     benchmark: <Runtime bench />,
     models: <Runtime bench={false} />,
     leaderboard: <Leaderboard />,

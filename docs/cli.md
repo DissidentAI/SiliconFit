@@ -35,3 +35,17 @@ Exit status 0 means success, 2 means usage, validation or confirmation required,
 `status` explains whether calibration can use each run. `replay` is null without an earlier comparable calibration. Otherwise it contains the earlier range evaluated at this run's observed mean occupancy, the inclusion flag and the signed midpoint error as a percentage of observed speed. Positive errors indicate overprediction. This is a retrospective diagnostic, conditional on the measured workload. It does not establish cross-model accuracy.
 
 For very short Ollama models the CLI can use a custom 128–511 token context with an explicit cap of at most 32 output tokens. The standard prediction interface and llama-bench require at least 512. These short diagnostics stay outside the community protocol.
+
+## Offline directory
+
+```sh
+siliconfit hardware --kind gpu --search "RTX 4090" --json
+siliconfit hardware --kind phone --search "Galaxy S25" --json
+siliconfit library --registry Ollama --search "qwen3:8b-q8_0" --json
+siliconfit library --registry "Hugging Face" --search whisper
+siliconfit simulate --device "Google Pixel 9" --app-limit 3 --context 2048 --json
+```
+
+Use `cpu`, `gpu`, `phone`, `system` or `soc` for hardware search. Text shows the first 40 hits. JSON returns every match. Pass one exact device name or its unique source URL to the simulator for a phone, tablet, laptop or SoC. An ambiguous name exits with code 2. The URL is a local lookup key. No link is fetched. `--ram` overrides nominal GiB and `--app-limit` supplies an independent RAM ceiling in GiB. Mobile results are memory scenarios with unknown speed.
+
+The [model directory](models.md) covers discovery. Only the smaller `models --catalog` selection has the geometry and cryptographic pins required for prediction and installation.

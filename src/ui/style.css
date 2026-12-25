@@ -1418,3 +1418,148 @@ progress {
     font-size: 1.2rem;
   }
 }
+.directory {
+  margin: 1rem 0 1.5rem;
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
+}
+.directory .filters {
+  margin-bottom: 1rem;
+}
+.directory select {
+  max-width: min(100%, 18rem);
+}
+.directory .filters .search {
+  min-width: min(16rem, 100%);
+}
+.directoryList {
+  border-top: 1px solid var(--line);
+  margin: 0.75rem 0;
+}
+.directoryList small {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.88em;
+}
+.partLine {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  gap: 0.5rem;
+}
+.partLine button {
+  text-align: left;
+  flex: 1;
+  justify-content: start;
+  padding: 0.85em 0.6em;
+  border: 0;
+  gap: 1em;
+}
+.partLine svg {
+  flex-shrink: 0;
+}
+.partLine button svg:last-child {
+  margin-left: auto;
+  color: var(--link);
+}
+.partLine small {
+  font-weight: 440;
+}
+.credit {
+  color: var(--sub);
+  font-size: 0.85rem;
+}
+.credit a.text {
+  display: inline-flex;
+  vertical-align: middle;
+  gap: 0.2rem;
+}
+.modelLine {
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+  border-radius: 0;
+}
+.modelLine summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 40%) 1em;
+  align-items: center;
+  padding: 1rem 0.5rem;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+.modelLine summary:hover,
+.modelLine[open] summary {
+  background: var(--rail);
+}
+.modelLine summary:after {
+  content: '+';
+  color: var(--link);
+  font-size: 1.3em;
+}
+.modelLine[open] summary:after {
+  content: '−';
+}
+.modelLine summary span:nth-child(2) {
+  text-align: right;
+  font-size: 0.88em;
+  font-weight: 480;
+  color: var(--sub);
+}
+.modelLine .between {
+  padding: 0.8rem 0.5rem;
+  gap: 0.5rem;
+}
+.modelLine code {
+  display: block;
+  padding: 0 0.5rem 1rem;
+}
+.tagList {
+  max-height: 46vh;
+  overflow: auto;
+}
+.tagList .between {
+  border-top: 1px solid var(--line);
+}
+.directoryBar {
+  margin: 1rem 0;
+}
+.directoryBar button[aria-pressed='true'] {
+  border-color: var(--link);
+  color: var(--link);
+}
+.profileTitle h3,
+.lab h3 {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 680px) {
+  header .actions button:first-of-type:nth-last-of-type(3) {
+    flex-basis: 100%;
+  }
+  .directory select,
+  .directory .filters .search {
+    width: 100%;
+    max-width: none;
+  }
+  .partLine button {
+    padding-inline: 0;
+    gap: 0.45em;
+  }
+  .partLine button svg:first-child {
+    display: none;
+  }
+  .modelLine summary {
+    grid-template-columns: minmax(0, 1fr) 1em;
+  }
+  .modelLine summary span:nth-child(2) {
+    text-align: left;
+    grid-row: 2;
+  }
+  .modelLine summary:after {
+    grid-area: 1/2;
+  }
+  .directoryBar {
+    font-size: 0.9rem;
+  }
+}

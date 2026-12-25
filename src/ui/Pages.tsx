@@ -4,7 +4,15 @@ import { entries, type Entry, groupKey } from '../data/index.ts'
 import { useFit, github, download, num } from './state.ts'
 import { Link, Numeric } from './shared.tsx'
 import { Download } from 'lucide-react'
+import { Records } from './Records.tsx'
 export function Leaderboard() {
+  return (
+    <Records approved={entries.length}>
+      <Community />
+    </Records>
+  )
+}
+function Community() {
   const { t } = useFit()
   const [filters, set] = useState<Record<string, string>>({})
   const [sort, order] = useState('speed')
@@ -104,7 +112,20 @@ export function Leaderboard() {
             <table>
               <thead>
                 <tr>
-                  {['CPU', 'GPU', 'n', 'tok/s', 'MAD', 'J/token', 'tok/s/GiB', 'Date'].map((s) => (
+                  {[
+                    'CPU',
+                    'GPU',
+                    t('System', 'Système'),
+                    'RAM',
+                    'VRAM',
+                    'Backend',
+                    'n',
+                    'tok/s',
+                    'MAD',
+                    'J/token',
+                    'tok/s/GiB',
+                    'Date',
+                  ].map((s) => (
                     <th key={s}>{s}</th>
                   ))}
                 </tr>
@@ -115,7 +136,13 @@ export function Leaderboard() {
                   .map((r, i) => (
                     <tr key={i}>
                       <td>{r.cpu}</td>
-                      <td>{r.gpu || '—'}</td>
+                      <td>{r.gpu ? r.gpuCount + ' × ' + r.gpu : '—'}</td>
+                      <td>
+                        {r.os} · {r.arch}
+                      </td>
+                      <td>{r.ramGB ? r.ramGB + ' GiB' : '—'}</td>
+                      <td>{r.vramGB ? r.vramGB + ' GiB' : r.memory}</td>
+                      <td>{r.backend}</td>
                       <td>{r.samples.length}</td>
                       <td>{num(r.tps, 3)}</td>
                       <td>{num(r.spread)}</td>
@@ -294,11 +321,13 @@ export function Docs() {
         )}
       </p>
       <div className="actions">
-        {['engine', 'hardware', 'benchmark', 'dataset', 'cli'].map((d) => (
-          <Link key={d} href={github + '/blob/main/docs/' + d + '.md'}>
-            {d}
-          </Link>
-        ))}
+        {['engine', 'hardware', 'systems', 'models', 'records', 'benchmark', 'dataset', 'cli'].map(
+          (d) => (
+            <Link key={d} href={github + '/blob/main/docs/' + d + '.md'}>
+              {d}
+            </Link>
+          ),
+        )}
         <Link href={github}>GitHub</Link>
       </div>
     </div>

@@ -1,3 +1,7 @@
+import { parts } from './data/systems.ts'
+import { modelIndex } from './data/models.ts'
+import { findModels, partIndex, findParts } from './data/search.ts'
+import { configure } from './scenario.ts'
 import pkg from '../package.json' with { type: 'json' }
 import { parseArgs } from 'node:util'
 import { readFile, stat } from 'node:fs/promises'
@@ -15,6 +19,9 @@ const help = `SiliconFit ${pkg.version} · Your hardware. Your models. Your inte
   desktop [--no-open]
   scan | report [--format json]
   models [--catalog]
+  hardware [--kind cpu|gpu|soc|phone|system] [--search TEXT]
+  library [--search TEXT] [--registry Ollama|"Hugging Face"]
+  simulate --device "Google Pixel 9" [--app-limit 4]
   recommend [--use-case coding] [--context 4096] [--occupied 256] [--hardware report.json]
   simulate [--ram 32] [--vram 12] [--backend CUDA] [--bandwidth 60]
   compare TAG TAG [--hardware report.json]
@@ -67,6 +74,11 @@ async function main() {
       gguf: string,
       index: string,
       hardware: string,
+      device: string,
+      search: string,
+      registry: string,
+      kind: string,
+      'app-limit': string,
       'use-case': string,
       ram: string,
       vram: string,
@@ -101,6 +113,30 @@ async function main() {
         p.status || '',
         p.total && p.completed !== undefined ? Math.round((100 * p.completed) / p.total) + '%' : '',
       )
+  }
+  if (cmd === 'hardware' || cmd === 'library') {
+    const rows =
+      cmd === 'hardware'
+        ? findParts(partIndex(parts), v.search || '', v.kind || '')
+        : findModels(modelIndex, v.search || '', v.registry || '')
+    if (json) output(rows)
+    else {
+      console.table(
+        rows
+          .slice(0, 40)
+          .map(({ name, kind, registry, cpu, gpu, ram, vram, description }) => ({
+            name,
+            category: kind || registry,
+            info:
+              description ||
+              [cpu, gpu, ram ? ram + ' GiB RAM' : '', vram ? vram + ' GiB VRAM' : '']
+                .filter(Boolean)
+                .join(' · '),
+          })),
+      )
+      console.log(rows.length + ' results. Use --json for the full list.')
+    }
+    return
   }
   if (cmd === 'models') {
     const rows = v.catalog ? models : await execute({ action: 'inventory' }, abort.signal, progress)
@@ -226,7 +262,18 @@ async function main() {
   if (!['recommend', 'simulate', 'compare'].includes(cmd)) throw new Usage(help)
   contextSchema.parse(context)
   let h: Hardware
-  if (v.hardware) {
+  if (v.device !== undefined) {
+    if (v.hardware || cmd !== 'simulate' || v.vram || v['gpu-bandwidth'])
+      throw new Usage('Use --device with simulate and no conflicting profile or VRAM')
+    const matches = parts.filter(
+      (p) =>
+        ['phone', 'system', 'soc'].includes(p.kind) &&
+        [p.name, p.source].some((x) => x.toLowerCase() === v.device!.toLowerCase()),
+    )
+    if (matches.length !== 1)
+      throw new Usage('Select one exact device name or source URL from hardware --search')
+    h = configure(example, matches[0])
+  } else if (v.hardware) {
     const file = await stat(v.hardware)
     if (!file.isFile() || file.size > 131072)
       throw new Usage('Expected a hardware report below 128 KiB')
@@ -235,7 +282,10 @@ async function main() {
   const simulated =
     cmd === 'simulate' ||
     !!v.hardware ||
-    [v.ram, v.vram, v.backend, v.bandwidth, v['gpu-bandwidth'], v.watts].some((i) => i !== undefined)
+    [v['app-limit'], v.ram, v.vram, v.backend, v.bandwidth, v['gpu-bandwidth'], v.watts].some(
+      (i) => i !== undefined,
+    )
+  if (v['app-limit'] !== undefined) h.appLimitGB = +v['app-limit']
   if (v.ram) {
     h.ramGB = +v.ram
     h.freeRamGB = null

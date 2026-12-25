@@ -65,6 +65,8 @@ export const labels: Record<string, [string, string]> = {
   download: ['Download desktop', 'Télécharger'],
   docs: ['Documentation', 'Documentation'],
   settings: ['Settings', 'Réglages'],
+  library: ['Model database', 'Base des modèles'],
+  phones: ['Smartphones', 'Smartphones'],
   general: ['General assistant', 'Assistant généraliste'],
   coding: ['Programming', 'Programmation'],
   reasoning: ['Reasoning & math', 'Raisonnement et maths'],
@@ -139,7 +141,22 @@ function preference(key: string, fallback: string) {
 }
 const route = () => {
   const s = location.hash.slice(1)
-  return Object.keys(labels).slice(0, 10).includes(s) ? s : 'overview'
+  return [
+    'overview',
+    'discover',
+    'lab',
+    'compare',
+    'models',
+    'benchmark',
+    'leaderboard',
+    'download',
+    'docs',
+    'settings',
+    'library',
+    'phones',
+  ].includes(s)
+    ? s
+    : 'overview'
 }
 export function useApp() {
   const [page, setPage] = useState(route)

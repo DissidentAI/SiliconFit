@@ -18,6 +18,9 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: npm exec -- tsx scripts/catalog.ts
+      - run: npm exec -- tsx scripts/model-index.ts
+      - run: python3 scripts/systems.py --refresh
+      - run: npm run database
       - run: npm test && npm run build && npm exec -- tsx scripts/data.ts check
       - run: git diff -- src/engine/catalog.json > catalog.patch
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -26,3 +29,6 @@ jobs:
           path: |
             src/engine/catalog.json
             catalog.patch
+            src/data/indexes/
+            src/data/techapi/
+            build/SiliconFit.sqlite

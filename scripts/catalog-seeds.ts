@@ -21,6 +21,8 @@ const visionRoles = 'general documents rag translation writing multimodal'
 const llamaRoles = 'general agents writing translation rag'
 const variants = (id: string, formats: string[]) => [id, ...formats.map((f) => id + '-' + f)]
 const i8 = ['instruct-q8_0']
+const small = ['instruct-q2_K', 'instruct-q3_K_M', 'instruct-q5_K_M', 'instruct-q6_K']
+const compact = ['instruct-q2_K', 'instruct-q5_K_M', ...i8]
 const q8 = ['q8_0']
 const g8 = ['it-q8_0']
 const familyLlama = 'Llama'
@@ -30,9 +32,37 @@ export const seeds: Seed[] = [
     repo: 'HuggingFaceTB/SmolLM2-135M-Instruct',
     family: 'SmolLM',
     name: 'SmolLM2 135M',
-    tags: ['smollm2:135m', 'smollm2:135m-instruct-q2_K'],
+    tags: variants('smollm2:135m', [...small, 'instruct-q4_K_M', ...i8]),
     roles: 'general',
   },
+  {
+    repo: 'HuggingFaceTB/SmolLM2-360M-Instruct',
+    family: 'SmolLM',
+    name: 'SmolLM2 360M',
+    tags: variants('smollm2:360m', [...small, 'instruct-q4_K_M', ...i8]),
+    roles: 'general',
+  },
+  {
+    repo: 'HuggingFaceTB/SmolLM2-1.7B-Instruct',
+    family: 'SmolLM',
+    name: 'SmolLM2 1.7B',
+    tags: variants('smollm2:1.7b', [...small, 'instruct-q4_K_M']),
+    roles: 'general writing',
+  },
+  ...['0.5', '1.5', '3', '7'].map((n) => ({
+    repo: 'Qwen/Qwen2.5-' + n + 'B-Instruct',
+    family: 'Qwen',
+    name: 'Qwen2.5 ' + n + 'B',
+    tags: variants('qwen2.5:' + n + 'b', compact),
+    roles: 'general translation documents writing rag',
+  })),
+  ...['1.5', '7'].map((n) => ({
+    repo: 'Qwen/Qwen2-Math-' + n + 'B-Instruct',
+    family: 'Qwen',
+    name: 'Qwen2 Math ' + n + 'B',
+    tags: ['qwen2-math:' + n + 'b-instruct-q4_K_M', 'qwen2-math:' + n + 'b-instruct-q8_0'],
+    roles: 'reasoning science',
+  })),
   ...['0.6', '1.7', '8', '14', '32'].map((n) => ({
     repo: 'Qwen/Qwen3-' + n + 'B',
     family: 'Qwen',
@@ -60,13 +90,28 @@ export const seeds: Seed[] = [
     activeB: 3.3,
     quality: quality('Qwen3 30B 2507', 'MMLU-Pro', 78.4),
   },
-  ...['1.5', '7', '14', '32'].map((n) => ({
+  {
+    repo: 'Qwen/Qwen3-4B-Thinking-2507',
+    family: 'Qwen',
+    name: 'Qwen3 4B Thinking',
+    tags: ['qwen3:4b-thinking', 'qwen3:4b-thinking-2507-q8_0'],
+    roles: 'reasoning science',
+  },
+  ...['0.5', '1.5', '3', '7', '14', '32'].map((n) => ({
     repo: 'Qwen/Qwen2.5-Coder-' + n + 'B-Instruct',
     family: 'Qwen',
     name: 'Qwen2.5 Coder ' + n + 'B',
-    tags: variants('qwen2.5-coder:' + n + 'b', i8),
+    tags: variants('qwen2.5-coder:' + n + 'b', Number(n) <= 3 ? compact : i8),
     roles: 'coding',
   })),
+  {
+    repo: 'google/gemma-3-270m-it',
+    configRepo: 'unsloth/gemma-3-270m-it',
+    family: 'Gemma',
+    name: 'Gemma 3 270M',
+    tags: ['gemma3:270m', 'gemma3:270m-it-bf16'],
+    roles: 'general',
+  },
   ...['1', '4', '12', '27'].map((n) => ({
     repo: 'google/gemma-3-' + n + 'b-it',
     configRepo: 'unsloth/gemma-3-' + n + 'b-it',
@@ -80,7 +125,7 @@ export const seeds: Seed[] = [
     configRepo: 'unsloth/Llama-3.2-' + n + 'B-Instruct',
     family: familyLlama,
     name: 'Llama 3.2 ' + n + 'B',
-    tags: variants('llama3.2:' + n + 'b', n === '1' ? ['instruct-q4_K_M'] : i8),
+    tags: variants('llama3.2:' + n + 'b', [...small, ...(n === '1' ? ['instruct-q4_K_M'] : i8)]),
     roles: llamaRoles,
     tools: true,
   })),
@@ -120,6 +165,20 @@ export const seeds: Seed[] = [
     tags: variants('deepseek-r1:8b', ['0528-qwen3-q8_0']),
     roles: 'reasoning science',
     quality: quality('DeepSeek R1 0528', 'AIME 2024 pass@1', 86),
+  },
+  {
+    repo: 'deepseek-ai/DeepSeek-R1-Distill-Llama-70B',
+    family: 'DeepSeek',
+    name: 'DeepSeek R1 70B',
+    tags: ['deepseek-r1:70b', 'deepseek-r1:70b-llama-distill-q8_0'],
+    roles: 'reasoning science',
+  },
+  {
+    repo: 'microsoft/phi-4',
+    family: 'Phi',
+    name: 'Phi 4 14B',
+    tags: variants('phi4:14b', q8),
+    roles: 'general reasoning science',
   },
   {
     repo: 'microsoft/Phi-4-mini-instruct',

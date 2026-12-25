@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import statistics
 import subprocess
@@ -20,6 +21,35 @@ TOOLS = {
 }
 MODEL = "https://huggingface.co/ggml-org/models/resolve/499bc8821c6b12b4e53c5bffcb21ec206f212d81/tinyllamas/stories260K.gguf"
 DIGEST = "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d"
+
+
+def release_hardware(report, env):
+    """Aggregate hardware fields for official packaged CI checks only."""
+    if (env.get("GITHUB_ACTIONS") != "true"
+            or env.get("RUNNER_ENVIRONMENT") != "github-hosted"
+            or env.get("GITHUB_REPOSITORY") != "DissidentAI/SiliconFit"
+            or env.get("GITHUB_REF") != "refs/heads/main"
+            or env.get("GITHUB_JOB") not in ("package", "arm")):
+        return None
+    # Reconstruct from constants. Never echo raw host strings.
+    label = str(report.get("cpu", "")).upper().replace("(R)", "").replace("(TM)", "")
+    families = (
+        (r"\bAPPLE M[1-9]\b", "Apple M"),
+        (r"\bAMD EPYC\b", "AMD EPYC"),
+        (r"\bAMD RYZEN\b", "AMD Ryzen"),
+        (r"\bINTEL XEON\b", "Intel Xeon"),
+        (r"\bINTEL CORE\b", "Intel Core"),
+        (r"\bNEOVERSE\b", "Arm Neoverse"),
+        (r"\bAMPERE ALTRA\b", "Ampere Altra"),
+    )
+    cpu = next((family for pattern, family in families if re.search(pattern, label)), None)
+    ram = report.get("ramGB")
+    threads = report.get("threads")
+    return {
+        "schema": 1, "cpuFamily": cpu,
+        "logicalCPUs": threads if type(threads) is int and 1 <= threads <= 4096 else None,
+        "ramGiB": round(ram) if type(ram) in (float, int) and 1 <= ram <= 65536 else None,
+    }
 
 
 def get(url, path, digest, limit):
@@ -43,6 +73,9 @@ def verify(work, cli):
     if scenario["hardware"]["backend"] != "CPU" or not scenario["results"][0]["speed"]:
         raise ValueError("Invalid CPU scenario")
     result = {"os": os_name, "arch": arch, "scan": True, "simulation": True, "run": None}
+    metadata = release_hardware(report, os.environ)
+    if metadata:
+        result["hardware"] = metadata
     if (os_name, arch) == ("Darwin", "x64"):
         # This release ships no Intel Mac binary. Compile the exact release source.
         archive = work / "source.tgz"

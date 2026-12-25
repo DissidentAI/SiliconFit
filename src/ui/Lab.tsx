@@ -1,14 +1,16 @@
-import { changeOS } from '../scenario.ts'
+import { changeOS, configure } from '../scenario.ts'
 import { isMobile } from '../engine/memory.ts'
-import { useState } from 'react'
-import { ArrowRight, Download } from 'lucide-react'
+import { useState, lazy, Suspense } from 'react'
+import { ArrowRight, Download, Database, Smartphone, X } from 'lucide-react'
 import { type Hardware, type GPU } from '../contracts.ts'
 import { predict, type Prediction } from '../engine/index.ts'
 import { backend, profile, presets, example } from '../profile.ts'
 import { Numeric, Status, Mark } from './shared.tsx'
 import { num, range, download, useFit, unique } from './state.ts'
 
-export function Lab() {
+const Directory = lazy(() => import('./Directory.tsx'))
+export function Lab({ phones = false }: { phones?: boolean }) {
+  const [picker, pick] = useState<string | null>(phones ? 'phone' : null)
   const {
     hardware,
     options,
@@ -54,19 +56,67 @@ export function Lab() {
       : null
   return (
     <>
-      <p>
-        {t(
-          'Change one or more assumptions and compare before applying. Presets are illustrative. Leave unknown values blank.',
-          'Modifiez les hypothèses avant de les appliquer. Les profils sont illustratifs. Laissez vides les valeurs inconnues.',
-        )}
-      </p>
-      <div className="actions presets">
-        {Object.entries(presets).map(([key, h]) => (
-          <button key={key} onClick={() => setDraft(h)}>
-            {key === 'CPU only' ? t(key, 'CPU seul') : key}
+      <div className="actions directoryBar">
+        <button aria-pressed={picker === ''} onClick={() => pick(picker === '' ? null : '')}>
+          <Database />
+          {t('Hardware database', 'Base matérielle')}
+        </button>
+        <button
+          aria-pressed={picker === 'phone'}
+          onClick={() => pick(picker === 'phone' ? null : 'phone')}
+        >
+          <Smartphone />
+          Smartphones
+        </button>
+        {picker !== null && (
+          <button className="icon" onClick={() => pick(null)} aria-label={t('Close', 'Fermer')}>
+            <X />
           </button>
-        ))}
+        )}
       </div>
+      {picker !== null && (
+        <Suspense fallback={<p role="status">{t('Loading…', 'Chargement…')}</p>}>
+          <Directory
+            key={picker}
+            kind={picker}
+            onSelect={(p) => {
+              const selected = configure(draft, p)
+              setDraft(selected)
+              setCost(null)
+              pick(null)
+              if (isMobile(selected)) {
+                const m = rows.find((r) => r.model.id === 'smollm2:135m')
+                if (m) setId(m.model.id)
+              }
+              window.scrollTo(0, 0)
+            }}
+          />
+        </Suspense>
+      )}
+      {!isMobile(draft) && !phones && (
+        <>
+          <p>
+            {t(
+              'Change one or more assumptions and compare before applying. Presets are illustrative. Leave unknown values blank.',
+              'Modifiez les hypothèses avant de les appliquer. Les profils sont illustratifs. Laissez vides les valeurs inconnues.',
+            )}
+          </p>
+          <div className="actions presets">
+            {Object.entries(presets).map(([key, h]) => (
+              <button
+                key={key}
+                onClick={() => {
+                  setDraft(h)
+                  setCost(null)
+                  pick(null)
+                }}
+              >
+                {key === 'CPU only' ? t(key, 'CPU seul') : key}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault()
@@ -84,7 +134,25 @@ export function Lab() {
         <div className="lab">
           <div>
             <h3>{draft.device || t('System', 'Système')}</h3>
-            {isMobile(draft) && <p>{l('mobile')}</p>}
+            {isMobile(draft) && (
+              <>
+                <p>{l('mobile')}</p>
+                <p>
+                  {t(
+                    'Set the app limit if known. Otherwise the estimate uses total RAM minus a system reserve.',
+                    'Précisez la limite de l’application si vous la connaissez. Sinon le calcul utilise la RAM totale après réserve système.',
+                  )}
+                </p>
+              </>
+            )}
+            {draft.backend === 'unknown' && (
+              <p>
+                {t(
+                  'Select a backend to test an acceleration scenario.',
+                  'Choisissez un moteur pour simuler l’accélération.',
+                )}
+              </p>
+            )}
             <div className="fields">
               <label>
                 CPU
@@ -150,116 +218,139 @@ export function Lab() {
                 value={draft.appLimitGB}
                 onChange={(appLimitGB) => patch({ appLimitGB })}
               />
-              <Numeric
-                label={t('RAM bandwidth · GB/s', 'Débit RAM · Go/s')}
-                value={draft.bandwidthGBs}
-                min={0.1}
-                onChange={(bandwidthGBs) => patch({ bandwidthGBs })}
-              />
-              <Numeric
-                label="CPU · TFLOPS"
-                min={0.001}
-                value={draft.tflops}
-                onChange={(tflops) => patch({ tflops })}
-              />
+              {isMobile(draft) ? (
+                <label>
+                  GPU
+                  <input value={draft.gpus[0]?.name ?? l('unknown')} readOnly />
+                </label>
+              ) : (
+                <>
+                  <Numeric
+                    label={t('RAM bandwidth · GB/s', 'Débit RAM · Go/s')}
+                    value={draft.bandwidthGBs}
+                    min={0.1}
+                    onChange={(bandwidthGBs) => patch({ bandwidthGBs })}
+                  />
+                  <Numeric
+                    label="CPU · TFLOPS"
+                    min={0.001}
+                    value={draft.tflops}
+                    onChange={(tflops) => patch({ tflops })}
+                  />
+                </>
+              )}
               <Numeric
                 label={t('Free disk · GiB', 'Disque libre · Gio')}
                 value={draft.diskGB}
                 onChange={(diskGB) => patch({ diskGB })}
               />
-              <Numeric
-                label={t('System load · W', 'Système en charge · W')}
-                value={draft.watts}
-                min={1}
-                onChange={(watts) => patch({ watts })}
-              />
-              <Numeric
-                label={t('Hardware price · €', 'Prix du matériel · €')}
-                value={cost}
-                min={1}
-                onChange={setCost}
-              />
-            </div>
-            <div className="between">
-              <h3>{t('Graphics', 'Graphiques')}</h3>
               {!isMobile(draft) && (
-                <label className="inline">
-                  {t('GPU count', 'Nombre de GPU')}
-                  <select
-                    value={draft.gpus.length}
-                    onChange={(e) => {
-                      const n = +e.target.value
-                      patch({
-                        gpus: Array.from(
-                          { length: n },
-                          (_, i) =>
-                            draft.gpus[i] ||
-                            draft.gpus[0] || {
-                              ...example.gpus[0],
-                              name: 'GPU',
-                              vramGB: null,
-                              tflops: null,
-                              bandwidthGBs: null,
-                            },
-                        ),
-                        backend: n === 0 ? 'CPU' : draft.backend,
-                      })
-                    }}
-                  >
-                    {Array.from({ length: Math.max(9, draft.gpus.length + 1) }, (_, i) => (
-                      <option key={i}>{i}</option>
-                    ))}
-                  </select>
-                </label>
+                <>
+                  <Numeric
+                    label={t('System load · W', 'Système en charge · W')}
+                    value={draft.watts}
+                    min={1}
+                    onChange={(watts) => patch({ watts })}
+                  />
+                  <Numeric
+                    label={t('Hardware price · €', 'Prix du matériel · €')}
+                    value={cost}
+                    min={1}
+                    onChange={setCost}
+                  />
+                </>
               )}
             </div>
-            {draft.gpus.map((g, i) => (
-              <div className="fields group" key={i}>
-                <label>
-                  GPU {i + 1}
-                  <input
-                    required
-                    value={g.name}
-                    maxLength={160}
-                    onChange={(e) => edit(i, { name: e.target.value })}
-                  />
-                </label>
-                <label>
-                  {t('Memory type', 'Type de mémoire')}
-                  <select
-                    value={g.memory}
-                    onChange={(e) =>
-                      edit(i, { memory: e.target.value as GPU['memory'], vramGB: null, freeGB: null })
-                    }
-                  >
-                    {!isMobile(draft) && <option value="dedicated">{t('Dedicated', 'Dédiée')}</option>}
-                    <option value="unified">{t('Unified', 'Unifiée')}</option>
-                    <option value="shared">{t('Shared', 'Partagée')}</option>
-                    <option value="unknown">{l('unknown')}</option>
-                  </select>
-                </label>
-                {g.memory === 'dedicated' && (
-                  <Numeric
-                    label="VRAM · GiB"
-                    value={g.vramGB}
-                    min={0.1}
-                    onChange={(vramGB) => edit(i, { vramGB, freeGB: null })}
-                  />
-                )}
-                <Numeric
-                  label={t('Bandwidth · GB/s', 'Débit · Go/s')}
-                  min={0.1}
-                  value={g.bandwidthGBs}
-                  onChange={(bandwidthGBs) => edit(i, { bandwidthGBs })}
-                />
-                <Numeric
-                  label="GPU · TFLOPS"
-                  min={0.001}
-                  value={g.tflops}
-                  onChange={(tflops) => edit(i, { tflops })}
-                />
-              </div>
-            ))}
+            {!isMobile(draft) && (
+              <>
+                <div className="between">
+                  <h3>{t('Graphics', 'Graphiques')}</h3>
+                  {!isMobile(draft) && (
+                    <label className="inline">
+                      {t('GPU count', 'Nombre de GPU')}
+                      <select
+                        value={draft.gpus.length}
+                        onChange={(e) => {
+                          const n = +e.target.value
+                          patch({
+                            gpus: Array.from(
+                              { length: n },
+                              (_, i) =>
+                                draft.gpus[i] ||
+                                draft.gpus[0] || {
+                                  ...example.gpus[0],
+                                  name: 'GPU',
+                                  vramGB: null,
+                                  tflops: null,
+                                  bandwidthGBs: null,
+                                },
+                            ),
+                            backend: n === 0 ? 'CPU' : draft.backend,
+                          })
+                        }}
+                      >
+                        {Array.from({ length: Math.max(9, draft.gpus.length + 1) }, (_, i) => (
+                          <option key={i}>{i}</option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                </div>
+                {draft.gpus.map((g, i) => (
+                  <div className="fields group" key={i}>
+                    <label>
+                      GPU {i + 1}
+                      <input
+                        required
+                        value={g.name}
+                        maxLength={160}
+                        onChange={(e) => edit(i, { name: e.target.value })}
+                      />
+                    </label>
+                    <label>
+                      {t('Memory type', 'Type de mémoire')}
+                      <select
+                        value={g.memory}
+                        onChange={(e) =>
+                          edit(i, {
+                            memory: e.target.value as GPU['memory'],
+                            vramGB: null,
+                            freeGB: null,
+                          })
+                        }
+                      >
+                        {!isMobile(draft) && (
+                          <option value="dedicated">{t('Dedicated', 'Dédiée')}</option>
+                        )}
+                        <option value="unified">{t('Unified', 'Unifiée')}</option>
+                        <option value="shared">{t('Shared', 'Partagée')}</option>
+                        <option value="unknown">{l('unknown')}</option>
+                      </select>
+                    </label>
+                    {g.memory === 'dedicated' && (
+                      <Numeric
+                        label="VRAM · GiB"
+                        value={g.vramGB}
+                        min={0.1}
+                        onChange={(vramGB) => edit(i, { vramGB, freeGB: null })}
+                      />
+                    )}
+                    <Numeric
+                      label={t('Bandwidth · GB/s', 'Débit · Go/s')}
+                      min={0.1}
+                      value={g.bandwidthGBs}
+                      onChange={(bandwidthGBs) => edit(i, { bandwidthGBs })}
+                    />
+                    <Numeric
+                      label="GPU · TFLOPS"
+                      min={0.001}
+                      value={g.tflops}
+                      onChange={(tflops) => edit(i, { tflops })}
+                    />
+                  </div>
+                ))}
+              </>
+            )}
           </div>
           <aside className="preview">
             <h3>{t('Model check', 'Compatibilité')}</h3>

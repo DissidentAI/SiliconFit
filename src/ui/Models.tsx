@@ -1,3 +1,4 @@
+import { isMobile } from '../engine/memory.ts'
 import { DetectBrowser } from './BrowserScan.tsx'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -11,6 +12,7 @@ import {
   SlidersHorizontal,
   Upload,
   RefreshCw,
+  Database,
 } from 'lucide-react'
 import { energy, type Prediction } from '../engine/index.ts'
 import { profile } from '../profile.ts'
@@ -178,7 +180,14 @@ export function Catalog({ overview = false }: { overview?: boolean }) {
   return (
     <>
       {overview && <Profile />}
-      {overview && (h.os.match(/^(iOS|Android|iPadOS|HarmonyOS|Mobile)/i) || h.ramGB === null) && (
+      {!overview && (
+        <button className="text" onClick={() => go('library')}>
+          <Database />
+          {l('library')} · Ollama & Hugging Face
+          <ArrowRight />
+        </button>
+      )}
+      {overview && (isMobile(h) || h.ramGB === null) && (
         <p>
           {h.ramGB === null
             ? t(
