@@ -1,7 +1,7 @@
 import catalog from './catalog.json' with { type: 'json' }
 import type { Hardware } from '../contracts.ts'
 import type { Calibration, Fit, Model, ModelGeometry, Prediction } from './types.ts'
-import { planMemory, uncertainBackend } from './memory.ts'
+import { planMemory, uncertainBackend, isMobile } from './memory.ts'
 import { energy, throughput } from './performance.ts'
 
 export type { Calibration, Fit, Model, ModelGeometry, Prediction, Range } from './types.ts'
@@ -74,7 +74,8 @@ export function estimate(
   if (insufficient) reasons.push('memory')
   if (unknown) reasons.push('unknown-memory')
   if (storage) reasons.push('storage')
-  if (backend) reasons.push('backend')
+  if (isMobile(h)) reasons.push('mobile')
+  else if (backend) reasons.push('backend')
   if (multiple) reasons.push('multi-gpu')
   if (shared) reasons.push('shared')
   if (partial) reasons.push('partial')

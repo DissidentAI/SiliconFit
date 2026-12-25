@@ -16,6 +16,8 @@ export interface GPU {
 }
 export interface Hardware {
   os: string
+  device?: string
+  appLimitGB?: number | null
   arch: string
   cpu: string
   cores: number | null

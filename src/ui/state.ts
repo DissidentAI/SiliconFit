@@ -101,6 +101,10 @@ export const labels: Record<string, [string, string]> = {
     'Insufficient disk for a new download.',
     'Espace insuffisant pour un nouveau téléchargement.',
   ],
+  mobile: [
+    'Mobile memory scenario only. Runtime, thermal limits and speed are unverified.',
+    'Simulation mémoire mobile. Moteur, limites thermiques et débit non vérifiés.',
+  ],
   backend: ['Backend support unverified.', 'Accélération non vérifiée.'],
   'multi-gpu': ['Multi-GPU split unverified.', 'Répartition multi-GPU incertaine.'],
   shared: ['Shared graphics memory, capacity uncertain.', 'Capacité graphique partagée incertaine.'],
@@ -146,7 +150,7 @@ export function useApp() {
   const t = (en: string, fr: string) => (lang === 'fr' ? fr : en)
   const l = (key: string) => (labels[key] ? t(...labels[key]) : key)
   const [hardware, update] = useState<Hardware>(example)
-  const [source, setSource] = useState<'detected' | 'simulated' | 'imported'>('simulated')
+  const [source, setSource] = useState<'detected' | 'simulated' | 'imported' | 'browser'>('simulated')
   const [previous, setPrevious] = useState<Hardware | null>(null)
   const [goal, setGoal] = useState('general')
   const [options, setOptions] = useState<Options>({ mode: 'quick', context: 4096 })

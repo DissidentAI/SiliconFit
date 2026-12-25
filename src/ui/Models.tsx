@@ -1,3 +1,4 @@
+import { DetectBrowser } from './BrowserScan.tsx'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
@@ -21,6 +22,7 @@ export function OverviewActions() {
   const ref = useRef<HTMLInputElement>(null)
   return (
     <div className="actions">
+      {!desktop && <DetectBrowser />}
       {desktop && (
         <button onClick={detect}>
           <RefreshCw />
@@ -71,13 +73,15 @@ function Profile() {
       </div>
       <div className="profileData">
         <div className="profileTitle">
-          <h3>{t('Hardware profile', 'Configuration')}</h3>
+          <h3>{h.device || t('Hardware profile', 'Configuration')}</h3>
           <span className="status">
-            {source === 'detected'
-              ? t('Detected', 'Détectée')
-              : source === 'simulated'
-                ? t('Simulated', 'Simulée')
-                : t('Imported', 'Importée')}
+            {source === 'browser'
+              ? t('Browser', 'Navigateur')
+              : source === 'detected'
+                ? t('Detected', 'Détectée')
+                : source === 'simulated'
+                  ? t('Simulated', 'Simulée')
+                  : t('Imported', 'Importée')}
           </span>
         </div>
         <div className="specs">
@@ -86,7 +90,7 @@ function Profile() {
             <small>GPU</small>
             <strong title={g?.name}>
               {h.gpus.length > 1 ? h.gpus.length + ' × ' : ''}
-              {g?.name ?? t('CPU only', 'CPU seul')}
+              {g?.name ?? (source === 'browser' ? l('unknown') : t('CPU only', 'CPU seul'))}
             </strong>
             <span>
               {g
@@ -103,13 +107,19 @@ function Profile() {
           <div>
             <Cpu />
             <small>CPU</small>
-            <strong title={h.cpu}>{h.cpu}</strong>
-            <span>{h.cores != null ? h.cores + t(' cores', ' cœurs') : l('unknown')}</span>
+            <strong title={h.cpu}>{h.cpu === 'Unknown' ? l('unknown') : h.cpu}</strong>
+            <span>
+              {h.cores != null
+                ? h.cores + t(' cores', ' cœurs')
+                : h.threads
+                  ? h.threads + t(' threads', ' fils')
+                  : l('unknown')}
+            </span>
           </div>
           <div>
             <MemoryStick />
             <small>{t('Memory', 'Mémoire')}</small>
-            <strong>{num(h.ramGB, 3)} GiB</strong>
+            <strong>{h.ramGB ? num(h.ramGB, 3) + ' GiB' : l('unknown')}</strong>
             <span>
               {g?.memory === 'unified' ? t('Unified', 'Unifiée') : t('System RAM', 'RAM système')}
             </span>
@@ -168,6 +178,16 @@ export function Catalog({ overview = false }: { overview?: boolean }) {
   return (
     <>
       {overview && <Profile />}
+      {overview && (h.os.match(/^(iOS|Android|iPadOS|HarmonyOS|Mobile)/i) || h.ramGB === null) && (
+        <p>
+          {h.ramGB === null
+            ? t(
+                'Enter a RAM budget in Hardware Lab to check fit.',
+                'Indiquez la RAM dans le simulateur pour vérifier la compatibilité.',
+              )
+            : l('mobile')}
+        </p>
+      )}
       <div className="sectionTitle">
         <h2>
           {overview

@@ -33,7 +33,9 @@ function selectedCards(h: Hardware) {
     )
   return h.gpus
 }
+export const isMobile = (h: Hardware) => /^(Android|iOS|iPadOS|Mobile|HarmonyOS)\b/i.test(h.os)
 export function uncertainBackend(h: Hardware) {
+  if (isMobile(h)) return true
   if (h.backend === 'CPU') return false
   if (!selectedCards(h).length || h.backend === 'unknown') return true
   if (h.backends?.length && !h.backends.includes(h.backend)) return true
@@ -47,7 +49,8 @@ export function planMemory(m: Model, h: Hardware, context: number) {
   const shared = selected.some((g) => g.memory === 'shared')
   const unified = selected.some((g) => g.memory === 'unified')
   const accelerated = selected.length > 0
-  const system = budget(h.ramGB, h.freeRamGB, true)
+  const available = budget(h.ramGB, h.freeRamGB, true)
+  const system = h.appLimitGB == null ? available : Math.min(h.appLimitGB, available ?? Infinity)
   const deviceBudgets = devices.map((g) => budget(g.vramGB, g.freeGB, false))
   const unknown =
     system === null ||

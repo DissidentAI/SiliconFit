@@ -10,7 +10,7 @@ Find local language models that fit your machine, compare actual weight variants
 
 ## First run
 
-1. **Choose your machine.** On the [web](https://dissidentai.github.io/SiliconFit/#lab), edit a simulated profile or import a private hardware report. Desktop scans the computer when it starts.
+1. **Choose your machine.** On the [web](https://dissidentai.github.io/SiliconFit/#lab), choose **Detect device**, edit a simulated profile or import a private hardware report. Desktop scans the computer when it starts.
 2. **Choose your goal.** Pick programming, translation or another task. Open a result to inspect its sources, fit, memory budget, assumptions and quantization options. Check multiple rows to compare. Overview highlights one leading variant per family for variety. Discover lists all variants.
 3. **Measure locally.** Start [Ollama](https://ollama.com/download). In Desktop, check the model terms and download size, then confirm installation. Open My Models to chat or Benchmark to time a local run. A local GGUF can also be tested from the CLI with [llama-bench](docs/benchmark.md).
 
@@ -61,7 +61,7 @@ The [independent check](research/engine-evaluation.md) used 150 published observ
 - The planner distinguishes dedicated VRAM, shared graphics and unified memory. Capacity is in GiB. Download size is in decimal GB. Missing readings remain unknown. System counters, runtime availability and physical accelerator support vary by OS.
 - A rate range describes a theoretical scenario or a labeled experimental local calibration. Only a completed benchmark is a measurement. If bandwidth is unknown, enter an assumption in Hardware Lab or run eligible CPU benchmarks. Very short smoke tests do not predict production throughput.
 - Quality ranking uses transparent task and capacity heuristics. Publisher scores retain their own protocols. Energy estimates require assumed whole-system watts. Board telemetry measures a narrower scope.
-- The static web app never probes your hardware or local Ollama. The desktop app stores technical results locally. No automatic community uploads. [Open Data](data/README.md) starts empty and requires [moderation](docs/dataset.md).
+- The web [browser scan](docs/hardware.md#optional-web-detection) is opt-in and never contacts local Ollama. The desktop app stores technical results locally. No automatic community uploads. [Open Data](data/README.md) starts empty and requires [moderation](docs/dataset.md).
 
 ## Engineering
 

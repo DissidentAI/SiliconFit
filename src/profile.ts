@@ -21,6 +21,8 @@ export const backend = z.enum([
 export const profile = z
   .strictObject({
     os: text,
+    device: text.optional(),
+    appLimitGB: positive.optional(),
     arch: text,
     cpu: text,
     cores: z.int().min(1).max(65536).nullable(),

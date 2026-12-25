@@ -34,7 +34,7 @@ Cette bêta privilégie les modèles de langage. Les estimations comportent une 
 
 ## Simulateur dans un seul fichier
 
-Après la compilation, lancez `node scripts/offline.mjs`. Copiez ensuite `build/SiliconFit-offline.html` sur un ordinateur déconnecté et ouvrez-le dans votre navigateur. Les polices, illustrations et données du catalogue sont intégrées. La détection automatique et l’inférence restent réservées au lanceur local.
+Après la compilation, lancez `node scripts/offline.mjs`. Copiez ensuite `build/SiliconFit-offline.html` sur un ordinateur déconnecté et ouvrez-le dans votre navigateur. Les polices, illustrations et données du catalogue sont intégrées. Le lanceur local est nécessaire pour la détection native et l’inférence.
 
 
 ## Bêta 0.2
@@ -46,3 +46,7 @@ Dans le simulateur, indiquez la capacité réservée pour le calcul mémoire et 
 L’historique indique si les versions, les options, le contexte effectif et la dispersion permettent une calibration. Vérifiez un test avec `siliconfit history --threads 1 --json` s’il a été mesuré avec un thread. Les résultats trop variables restent visibles. Le recalcul utilise exclusivement les séries antérieures retenues et l’occupation observée lors de la mesure étudiée.
 
 Les estimations GPU restent indicatives. Dans une [analyse externe](../research/engine-evaluation.md) sur un modèle unique, l’erreur moyenne du milieu des fourchettes varie de 17 à 49 % selon les groupes de plusieurs références. La surestimation est particulièrement marquée sous ROCm.
+
+## Navigateur et smartphone
+
+Cliquez sur **Détecter**, puis **Analyser localement**. Les informations restent dans l’onglet. Le navigateur peut masquer le GPU et arrondir la RAM. Vérifiez le système et renseignez la mémoire réelle dans le simulateur. Les processeurs logiques disponibles ne renseignent pas le nombre de cœurs physiques. Pour Android ou iOS, la limite de RAM de l’application borne le budget après réservation système. Les modèles trop lourds sont écartés. Le débit et la compatibilité du moteur mobile restent inconnus.

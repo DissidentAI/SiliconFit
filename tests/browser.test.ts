@@ -1,0 +1,72 @@
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { browserScan, platform } from '../src/browser.ts'
+import { profile, example } from '../src/profile.ts'
+import { models, predict, makeCalibration } from '../src/engine/index.ts'
+test('web hints preserve logical counts, leave true RAM, physical cores and VRAM unknown', async () => {
+  const r = await browserScan(
+    {
+      hardwareConcurrency: 8,
+      deviceMemory: 4,
+      userAgentData: {
+        platform: 'Android',
+        getHighEntropyValues: async () => ({ model: 'Pixel 9', architecture: 'arm', bitness: '64' }),
+      },
+      gpu: { requestAdapter: async () => ({ info: { description: 'Mali-G710' } }) },
+    },
+    () => {
+      throw Error()
+    },
+  )
+  assert.equal(r.hardware.arch, 'arm64')
+  assert.equal(r.model, 'Pixel 9')
+  assert.equal(r.ramHint, 4)
+  assert.equal(r.hardware.threads, 8)
+  assert.equal(r.hardware.cores, null)
+  assert.equal(r.hardware.ramGB, null)
+  assert.equal(r.hardware.gpus[0].vramGB, null)
+  assert.equal(r.hardware.backend, 'CPU')
+  assert.equal(r.api, 'WebGPU')
+  profile.parse(r.hardware)
+})
+test('blocked APIs, WebGL fallback, software adapters and minimal browsers', async () => {
+  const n = {
+    userAgent: 'iPhone OS 18 like Mac OS X',
+    get hardwareConcurrency(): number {
+      throw Error()
+    },
+    userAgentData: {
+      getHighEntropyValues: async () => {
+        throw Error()
+      },
+    },
+    gpu: { requestAdapter: async () => null },
+  }
+  const r = await browserScan(n, () => 'ANGLE (Apple GPU)')
+  assert.equal(r.hardware.os, 'iOS')
+  assert.equal(r.hardware.threads, null)
+  assert.equal(r.api, 'WebGL')
+  assert.equal((await browserScan({}, () => 'ANGLE (SwiftShader)')).hardware.gpus.length, 0)
+  const bare = await browserScan({}, () => {
+    throw Error()
+  })
+  assert.equal(bare.hardware.os, 'unknown')
+  assert.equal(bare.ramHint, null)
+  assert.equal(platform('Linux Android 10'), 'Android')
+  assert.equal(platform('Windows NT'), 'Windows')
+  profile.parse(bare.hardware)
+})
+test('phone simulation is capacity-only even with speculative desktop bandwidth', () => {
+  for (const os of ['iOS', 'Android', 'iPadOS', 'HarmonyOS', 'Mobile']) {
+    const h = { ...example, os, backend: 'CPU' as const, gpus: [], ramGB: 8, appLimitGB: 3 }
+    const small = models.find((m) => m.sizeGB < 0.5)!
+    const p = predict(small, h, 512)
+    assert.equal(p.speed, null)
+    assert.equal(p.fit, 'experimental')
+    assert.ok(p.reasons.includes('mobile'))
+    assert.equal(predict(small, { ...h, appLimitGB: 0.1 }, 512).fit, 'incompatible')
+    assert.equal(predict(small, { ...h, ramGB: 0.5, appLimitGB: 4 }, 512).fit, 'incompatible')
+    assert.equal(makeCalibration(small, h, 512, 123), null)
+    assert.throws(() => profile.parse({ ...h, appLimitGB: -1 }))
+  }
+})

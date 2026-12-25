@@ -1,3 +1,5 @@
+import { changeOS } from '../scenario.ts'
+import { isMobile } from '../engine/memory.ts'
 import { useState } from 'react'
 import { ArrowRight, Download } from 'lucide-react'
 import { type Hardware, type GPU } from '../contracts.ts'
@@ -81,7 +83,8 @@ export function Lab() {
       >
         <div className="lab">
           <div>
-            <h3>{t('System', 'Système')}</h3>
+            <h3>{draft.device || t('System', 'Système')}</h3>
+            {isMobile(draft) && <p>{l('mobile')}</p>}
             <div className="fields">
               <label>
                 CPU
@@ -102,8 +105,20 @@ export function Lab() {
               />
               <label>
                 OS
-                <select value={draft.os} onChange={(e) => patch({ os: e.target.value })}>
-                  {[...new Set(['Windows', 'Linux', 'macOS', draft.os])].map((os) => (
+                <select value={draft.os} onChange={(e) => setDraft(changeOS(draft, e.target.value))}>
+                  {[
+                    ...new Set([
+                      'Windows',
+                      'Linux',
+                      'macOS',
+                      'ChromeOS',
+                      'Android',
+                      'iOS',
+                      'iPadOS',
+                      'HarmonyOS',
+                      draft.os,
+                    ]),
+                  ].map((os) => (
                     <option key={os}>{os}</option>
                   ))}
                 </select>
@@ -114,9 +129,13 @@ export function Lab() {
                   value={draft.backend}
                   onChange={(e) => patch({ backend: backend.parse(e.target.value) })}
                 >
-                  {backend.options.map((b) => (
-                    <option key={b}>{b}</option>
-                  ))}
+                  {backend.options
+                    .filter(
+                      (b) => !isMobile(draft) || ['CPU', 'unknown'].includes(b) || draft.backend === b,
+                    )
+                    .map((b) => (
+                      <option key={b}>{b}</option>
+                    ))}
                 </select>
               </label>
               <Numeric
@@ -124,6 +143,12 @@ export function Lab() {
                 min={0.1}
                 value={draft.ramGB}
                 onChange={(ramGB) => patch({ ramGB, freeRamGB: null })}
+              />
+              <Numeric
+                label={t('App RAM limit · GiB', 'Limite RAM de l’appli · Gio')}
+                min={0.1}
+                value={draft.appLimitGB}
+                onChange={(appLimitGB) => patch({ appLimitGB })}
               />
               <Numeric
                 label={t('RAM bandwidth · GB/s', 'Débit RAM · Go/s')}
@@ -157,34 +182,36 @@ export function Lab() {
             </div>
             <div className="between">
               <h3>{t('Graphics', 'Graphiques')}</h3>
-              <label className="inline">
-                {t('GPU count', 'Nombre de GPU')}
-                <select
-                  value={draft.gpus.length}
-                  onChange={(e) => {
-                    const n = +e.target.value
-                    patch({
-                      gpus: Array.from(
-                        { length: n },
-                        (_, i) =>
-                          draft.gpus[i] ||
-                          draft.gpus[0] || {
-                            ...example.gpus[0],
-                            name: 'GPU',
-                            vramGB: null,
-                            tflops: null,
-                            bandwidthGBs: null,
-                          },
-                      ),
-                      backend: n === 0 ? 'CPU' : draft.backend,
-                    })
-                  }}
-                >
-                  {Array.from({ length: Math.max(9, draft.gpus.length + 1) }, (_, i) => (
-                    <option key={i}>{i}</option>
-                  ))}
-                </select>
-              </label>
+              {!isMobile(draft) && (
+                <label className="inline">
+                  {t('GPU count', 'Nombre de GPU')}
+                  <select
+                    value={draft.gpus.length}
+                    onChange={(e) => {
+                      const n = +e.target.value
+                      patch({
+                        gpus: Array.from(
+                          { length: n },
+                          (_, i) =>
+                            draft.gpus[i] ||
+                            draft.gpus[0] || {
+                              ...example.gpus[0],
+                              name: 'GPU',
+                              vramGB: null,
+                              tflops: null,
+                              bandwidthGBs: null,
+                            },
+                        ),
+                        backend: n === 0 ? 'CPU' : draft.backend,
+                      })
+                    }}
+                  >
+                    {Array.from({ length: Math.max(9, draft.gpus.length + 1) }, (_, i) => (
+                      <option key={i}>{i}</option>
+                    ))}
+                  </select>
+                </label>
+              )}
             </div>
             {draft.gpus.map((g, i) => (
               <div className="fields group" key={i}>
@@ -205,7 +232,7 @@ export function Lab() {
                       edit(i, { memory: e.target.value as GPU['memory'], vramGB: null, freeGB: null })
                     }
                   >
-                    <option value="dedicated">{t('Dedicated', 'Dédiée')}</option>
+                    {!isMobile(draft) && <option value="dedicated">{t('Dedicated', 'Dédiée')}</option>}
                     <option value="unified">{t('Unified', 'Unifiée')}</option>
                     <option value="shared">{t('Shared', 'Partagée')}</option>
                     <option value="unknown">{l('unknown')}</option>
