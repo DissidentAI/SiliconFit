@@ -266,3 +266,12 @@ Benchmark records adapted from Khadim Hussain, llama-bench results on consumer G
 
 Model metadata
 Ollama Library (https://ollama.com/library) and Hugging Face Hub (https://huggingface.co/models). Original model rights remain with their respective owners. Metadata only. See docs/models.md.
+
+GPU summaries
+Adapted from localai.computer (2026), Local AI Hardware Dataset and llama.cpp forum contributors.
+https://huggingface.co/datasets/localai4/localai-hardware-dataset/tree/2c2c78305f0ca2b94c7a934c8ac1dbf4bc5827c3
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Grouped per contributor and workload. Original credits and comment links in measured-benchmarks.json.
+https://github.com/ggml-org/llama.cpp/discussions/10879
+https://github.com/ggml-org/llama.cpp/discussions/15013
+https://github.com/ggml-org/llama.cpp/discussions/15021

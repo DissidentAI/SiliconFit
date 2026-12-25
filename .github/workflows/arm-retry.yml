@@ -48,7 +48,7 @@ jobs:
   arm:
     needs: identify
     if: needs.identify.outputs.commit != ''
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -61,7 +61,7 @@ jobs:
       - run: test "$(uname -m)" = arm64 && npm ci && npm test && npm run build && node scripts/package.mjs
       - if: contains(needs.identify.outputs.version, '-rc.')
         run: python3 scripts/check-package.py
-      - run: python3 scripts/probe.py --yes --packaged && cp build/probe.json build/release/probe-macos-15.json
+      - run: python3 scripts/probe.py --yes --packaged && cp build/probe.json build/release/probe-macos-26.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: retry-arm

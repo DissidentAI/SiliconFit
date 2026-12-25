@@ -26,9 +26,11 @@ def run(*args):
     return subprocess.check_output(list(args), timeout=90, encoding='utf8').strip()
 
 
-def verify(executable):
-    if digest(executable) != digest(EXE) or run(executable, '--version') != VERSION:
-        raise ValueError('Unexpected packaged executable or version')
+def verify(executable, reference=EXE):
+    if digest(executable) != digest(reference):
+        raise ValueError('Packaged executable differs from its signed staging copy')
+    if run(executable, '--version') != VERSION:
+        raise ValueError('Unexpected packaged version')
     data = json.loads(run(executable, 'simulate', '--device', 'Google Pixel 9', '--app-limit', '3', '--json'))
     if (data['hardware']['os'] != 'Android' or data['hardware']['ramGB'] != 12
             or not data['simulated'] or not data['results']
@@ -57,7 +59,11 @@ with tempfile.TemporaryDirectory(prefix='siliconfit-package-') as temporary:
         try:
             app = mount / 'SiliconFit.app'
             run('codesign', '--verify', app)
-            verify(app / 'Contents/MacOS/siliconfit')
+            # Signing the .app also seals Info.plist in the Mach-O signature.
+            # Compare to that final signed copy and run the executable on the mounted image.
+            staged = BUILD / 'disk/SiliconFit.app'
+            run('codesign', '--verify', staged)
+            verify(app / 'Contents/MacOS/siliconfit', staged / 'Contents/MacOS/siliconfit')
         finally:
             run('hdiutil', 'detach', mount)
     elif platform.system() == 'Linux':

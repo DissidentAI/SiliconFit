@@ -129,6 +129,8 @@ if __name__ == "__main__":
     cli = ["node", "build/siliconfit.cjs"]
     if args.packaged:
         cli = ["build/siliconfit.exe" if sys.platform == "win32" else "build/siliconfit"]
+        if sys.platform == "darwin":
+            cli = ["build/disk/SiliconFit.app/Contents/MacOS/siliconfit"]
     with tempfile.TemporaryDirectory(prefix="sf-probe-") as directory:
         evidence = verify(Path(directory).resolve(), cli)
     Path("build/probe.json").write_text(json.dumps(evidence, indent=2) + "\n", encoding="utf-8")

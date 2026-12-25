@@ -1,6 +1,15 @@
 # Changelog
 
-## 1.0.0-rc.1 · 2026-12-25
+## 1.0.0-rc.2 · 2026-12-25
+
+- Offer local GPU lookup from a browser renderer label with explicit product selection.
+- Add privacy-filtered GPU summaries and the latest SQLite v2 snapshot to Pages.
+
+- Validate the mounted DMG against the signed staged application. Run inference on the same signed bytes.
+
+## 1.0.0-rc.1 · internal, unpublished
+
+The first candidate was withheld after the mounted Mac application failed a digest comparison against the pre-bundle executable.
 
 - Add opt-in browser signals with manual confirmation of memory and simulator limits for phones.
 - Include 20,728 hardware records, the Ollama and selected Hub directories, and 127 pinned variants.

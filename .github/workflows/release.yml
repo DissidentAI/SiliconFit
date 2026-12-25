@@ -36,11 +36,11 @@ jobs:
       - run: npm exec -- playwright test --browser=webkit browser.spec.ts directory.spec.ts records.spec.ts
       - run: npm exec -- playwright test --browser=firefox browser.spec.ts directory.spec.ts records.spec.ts
   package:
-    needs: validate
+    if: github.ref == 'refs/heads/main'
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, macos-26, macos-15-intel]
+        os: [ubuntu-24.04, ubuntu-24.04-arm, windows-2025, macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:

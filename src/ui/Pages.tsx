@@ -247,7 +247,12 @@ export function Downloads() {
       </p>
       <div className="actions">
         <Link href={github + '/releases/tag/' + tag}>{tag}</Link>
-        <Link href={base + 'SiliconFit.sqlite'}>{t('SQLite database', 'Base SQLite')}</Link>
+        <Link href="https://dissidentai.github.io/SiliconFit/data/SiliconFit.sqlite">
+          {t('SQLite · latest data', 'SQLite · données récentes')}
+        </Link>
+        <Link href={base + 'SiliconFit.sqlite'}>
+          {t('SQLite · release', 'SQLite · version publiée')}
+        </Link>
         <Link href={base + 'SiliconFit-offline.html'}>{t('Offline HTML', 'HTML hors ligne')}</Link>
         <Link href={base + 'SHA256SUMS'}>SHA256SUMS</Link>
       </div>

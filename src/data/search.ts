@@ -64,3 +64,13 @@ export function findModels(index: ModelEntry[], query: string, registry = '', ca
     )
   })
 }
+
+// A renderer string is a search suggestion only. Do not infer VRAM or enable an API.
+export function adapterQuery(value: string) {
+  const name = value.replace(/\((?:R|TM)\)/gi, '').replace(/\s+/g, ' ')
+  return (
+    /\b(?:(?:RTX|GTX) ?A?\d{3,4}(?: Ti Super| Super| Ti)?(?: Laptop)?|RX ?\d{3,4}(?: XTX| XT| GRE| M)?|Arc [AB]\d{3}M?|Apple M\d(?: Pro| Max| Ultra)?)\b/i.exec(
+      name,
+    )?.[0] ?? ''
+  )
+}

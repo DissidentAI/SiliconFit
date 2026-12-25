@@ -105,3 +105,32 @@ test('archive cannot carry private fields, account handles, raw host labels or m
   for (const r of [qa[0], study[0]]) assert.throws(() => validateEntry(r))
   assert.ok([...qa, ...study].every((r) => !JSON.stringify(r).includes('@')))
 })
+
+import gpuGroups from '../src/data/gpu-groups.json' with { type: 'json' }
+test('aggregate GPU directory excludes identity fields and individual dispersion for small groups', () => {
+  const { rows } = gpuGroups
+  assert.equal(rows.length, 49)
+  assert.equal(
+    rows.reduce((n, r) => n + r.reports, 0),
+    202,
+  )
+  assert.equal(new Set(rows.map((r) => r.gpu)).size, 19)
+  for (const row of rows) {
+    assert.deepEqual(Object.keys(row), [
+      'gpu',
+      'backend',
+      'flash',
+      'thread',
+      'first',
+      'last',
+      'reports',
+      'contributors',
+      'tps',
+      'mad',
+    ])
+    assert.ok([10879, 15013, 15021].includes(row.thread))
+    assert.ok(row.contributors >= 2 && row.reports >= row.contributors)
+    assert.ok(row.first <= row.last && row.tps > 0)
+    assert.equal(row.mad === null, row.contributors < 3)
+  }
+})

@@ -1,6 +1,6 @@
 # Public SQLite snapshot
 
-Run `npm ci` and `npm run database` on Node 22.13 or newer to create `build/SiliconFit.sqlite`. The generator uses Node's bundled SQLite module. Some Node versions label this module experimental. It reads the same public files as the offline HTML and CLI. It never scans the host, network or private benchmark history. SQLite 3.37 or newer supports STRICT tables. Schema version 1 is recorded in `PRAGMA user_version`.
+Run `npm ci` and `npm run database` on Node 22.13 or newer to create `build/SiliconFit.sqlite`. The generator uses Node's bundled SQLite module. Some Node versions label this module experimental. It reads the same public files as the offline HTML and CLI. It never scans the host, network or private benchmark history. SQLite 3.37 or newer supports STRICT tables. The second release candidate and the [current Pages export](https://dissidentai.github.io/SiliconFit/data/SiliconFit.sqlite) use schema 2 with an additional table. Check `PRAGMA user_version` and the [matching SHA-256](https://dissidentai.github.io/SiliconFit/data/SHA256SUMS).
 
 | Table | Contents |
 | --- | --- |
@@ -9,6 +9,7 @@ Run `npm ci` and `npm run database` on Node 22.13 or newer to create `build/Sili
 | variants | File-backed Ollama tags with their size and context labels, including aliases |
 | predictions | Full digest, configuration and geometry for supported variants. These are inputs to the engine. |
 | measurements | [Anonymized measurements](records.md) separated by collection and protocol. Full technical information in JSON details |
+| gpu_summaries | Added in version 2. [Grouped external GPU reports](records.md#accelerator-groups) with median tok/s and optional MAD. Model, quantization and workload are in the matching provenance row. |
 | provenance | Collection sources, attribution, dates or revisions and reuse terms |
 
 ```sql

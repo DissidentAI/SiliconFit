@@ -81,3 +81,20 @@ test('a mobile import cannot enlarge the memory budget with a desktop GPU or cal
   assert.equal(result.speed, null)
   assert.equal(result.vramGB, 0)
 })
+
+import { adapterQuery, findParts, partIndex } from '../src/data/search.ts'
+import { parts } from '../src/data/systems.ts'
+test('browser adapters only suggest product tokens for a local lookup', () => {
+  for (const [raw, key] of [
+    ['ANGLE (NVIDIA, NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11 vs_5_0)', 'RTX 4090'],
+    ['AMD Radeon RX 7900 XTX Direct3D11', 'RX 7900 XTX'],
+    ['Apple M4 Pro GPU', 'Apple M4 Pro'],
+    ['Intel(R) Arc(TM) A770 Graphics', 'Arc A770'],
+    ['Google SwiftShader', ''],
+  ])
+    assert.equal(adapterQuery(raw), key)
+  const products = partIndex(parts)
+  const first = findParts(products, 'RTX 4090', 'gpu')[0]
+  assert.equal(first.name, 'NVIDIA GeForce RTX 4090')
+  assert.equal(first.vram, 24)
+})

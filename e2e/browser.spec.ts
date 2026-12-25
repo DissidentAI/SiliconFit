@@ -63,3 +63,25 @@ test('real browser detection on a compact screen handles missing or redacted cap
   await expect(page.locator('.result')).toHaveCount(0)
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320)
 })
+
+test('browser GPU lookup requires a manual variant and backend selection', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'gpu', {
+      value: {
+        requestAdapter: async () => ({
+          info: { description: 'NVIDIA GeForce RTX 4090 (0x00002684) Direct3D11' },
+        }),
+      },
+    })
+  })
+  await page.goto('/')
+  await page.getByText('Detect device').click()
+  await page.getByText('Scan locally').click()
+  await page.getByText('Review in Hardware Lab').click()
+  await page.getByText('Look up RTX 4090').click()
+  await expect(page.getByLabel('Find hardware')).toHaveValue('RTX 4090')
+  await expect(page.getByRole('combobox', { name: 'Backend' })).toHaveValue('CPU')
+  await page.locator('.partLine button').first().click()
+  await expect(page.getByRole('combobox', { name: 'Backend' })).toHaveValue('unknown')
+  await expect(page.getByLabel('VRAM · GiB')).toHaveValue('24')
+})

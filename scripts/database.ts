@@ -1,3 +1,4 @@
+import gpuGroups from '../src/data/gpu-groups.json' with { type: 'json' }
 // Offline, deterministic SQLite export. Only checked-in public inputs can reach this script.
 import { DatabaseSync } from 'node:sqlite'
 import { mkdirSync, mkdtempSync, renameSync, rmSync } from 'node:fs'
@@ -15,7 +16,7 @@ try {
   const db = new DatabaseSync(file)
   try {
     db.exec(`
- PRAGMA user_version=1;
+ PRAGMA user_version=2;
  PRAGMA foreign_keys=ON;
  BEGIN;
  CREATE TABLE provenance(collection TEXT PRIMARY KEY, metadata TEXT NOT NULL CHECK(json_valid(metadata))) STRICT;
@@ -32,6 +33,9 @@ try {
  CREATE INDEX variants_parent ON variants(model_id);
  CREATE TABLE predictions(tag TEXT PRIMARY KEY REFERENCES variants(tag), digest TEXT NOT NULL, quant TEXT, weights_bytes INTEGER,
  context INTEGER, geometry TEXT NOT NULL CHECK(json_valid(geometry))) STRICT;
+ CREATE TABLE gpu_summaries(gpu TEXT, backend TEXT, flash TEXT, thread INTEGER, first_month TEXT, last_month TEXT,
+ reports INTEGER, contributors INTEGER CHECK(contributors>=2), median_tps REAL, mad_tps REAL,
+ PRIMARY KEY (gpu,backend,flash,thread)) STRICT;
  CREATE TABLE measurements(id INTEGER PRIMARY KEY, collection TEXT NOT NULL REFERENCES provenance(collection), protocol TEXT,
  date TEXT, os TEXT, cpu TEXT, gpu TEXT, ram REAL, vram REAL, unit TEXT, backend TEXT, model TEXT, quant TEXT, context INTEGER,
  tokens_per_second REAL NOT NULL CHECK(tokens_per_second>0), details TEXT NOT NULL CHECK(json_valid(details))) STRICT;
@@ -49,6 +53,7 @@ try {
       models: modelSnapshot,
       siliconfit: sources,
       external,
+      gpu_summaries: gpuGroups.metadata,
       community: { source: 'https://github.com/DissidentAI/SiliconFit/blob/main/data/README.md' },
     }
     for (const [name, data] of Object.entries(info)) provenance.run(name, JSON.stringify(data))
@@ -145,6 +150,20 @@ try {
         r.tps,
         JSON.stringify(r),
       )
+    const summary = db.prepare('INSERT INTO gpu_summaries VALUES(?,?,?,?,?,?,?,?,?,?)')
+    for (const g of gpuGroups.rows)
+      summary.run(
+        g.gpu,
+        g.backend,
+        g.flash,
+        g.thread,
+        g.first,
+        g.last,
+        g.reports,
+        g.contributors,
+        g.tps,
+        g.mad,
+      )
     db.exec('COMMIT')
     assert.equal(db.prepare('PRAGMA integrity_check').get()?.integrity_check, 'ok')
     assert.equal(db.prepare('PRAGMA foreign_key_check').all().length, 0)
@@ -161,6 +180,7 @@ try {
       models: modelIndex.length,
       variants: modelSnapshot.ollama.includedTags,
       predictions: models.length,
+      gpu_summaries: gpuGroups.rows.length,
       measurements: archive('siliconfit').length + archive('external').length + entries.length,
     })) {
       assert.equal(db.prepare('SELECT count(*) AS n FROM ' + table).get()?.n, n)

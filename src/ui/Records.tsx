@@ -1,3 +1,4 @@
+import { GpuGroups, gpuCount } from './GpuGroups.tsx'
 import { useState, type ReactNode } from 'react'
 import { ChevronDown, Download, Search, SlidersHorizontal } from 'lucide-react'
 import {
@@ -19,10 +20,13 @@ import './records.css'
 
 export function Records({ approved, children }: { approved: number; children: ReactNode }) {
   const { t } = useFit()
-  const [group, setGroup] = useState<Archive | 'community'>(approved ? 'community' : 'siliconfit')
+  const [group, setGroup] = useState<Archive | 'community' | 'groups'>(
+    approved ? 'community' : 'siliconfit',
+  )
   const tabs = [
     ['siliconfit', t('SiliconFit tests', 'Essais SiliconFit'), qaSize],
     ['external', t('External study', 'Étude externe'), studySize],
+    ['groups', t('GPU groups', 'Groupes GPU'), gpuCount],
     ['community', t('Community', 'Communauté'), approved],
   ] as const
   return (
@@ -38,7 +42,13 @@ export function Records({ approved, children }: { approved: number; children: Re
           </button>
         ))}
       </div>
-      {group === 'community' ? children : <StudyRecords key={group} group={group} />}
+      {group === 'groups' ? (
+        <GpuGroups />
+      ) : group === 'community' ? (
+        children
+      ) : (
+        <StudyRecords key={group} group={group} />
+      )}
     </>
   )
 }

@@ -1,3 +1,4 @@
+import { adapterQuery } from '../data/search.ts'
 import { changeOS, configure } from '../scenario.ts'
 import { isMobile, systemBudget } from '../engine/memory.ts'
 import { useState, lazy, Suspense } from 'react'
@@ -31,6 +32,10 @@ export function Lab({ phones = false }: { phones?: boolean }) {
   } = useFit()
   const [draft, setDraft] = useState(hardware)
   const budget = systemBudget(draft)
+  const adapter =
+    source === 'browser' && draft === hardware && !isMobile(draft)
+      ? adapterQuery(draft.gpus[0]?.name ?? '')
+      : ''
   const [ctx, setCtx] = useState<number | null>(options.context)
   const [depth, setDepth] = useState(occupied)
   const [cost, setCost] = useState(price)
@@ -69,6 +74,14 @@ export function Lab({ phones = false }: { phones?: boolean }) {
           <Smartphone />
           Smartphones
         </button>
+        {adapter && (
+          <button
+            aria-pressed={picker === 'gpu' || picker === 'soc'}
+            onClick={() => pick(/^Apple/i.test(adapter) ? 'soc' : 'gpu')}
+          >
+            {t('Look up', 'Rechercher')} {adapter}
+          </button>
+        )}
         {picker !== null && (
           <button className="icon" onClick={() => pick(null)} aria-label={t('Close', 'Fermer')}>
             <X />
@@ -80,6 +93,7 @@ export function Lab({ phones = false }: { phones?: boolean }) {
           <Directory
             key={picker}
             kind={picker}
+            initial={picker === 'soc' || picker === 'gpu' ? adapter : ''}
             onSelect={(p) => {
               const selected = configure(draft, p)
               setDraft(selected)

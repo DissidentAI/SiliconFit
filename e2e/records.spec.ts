@@ -49,3 +49,17 @@ test('small-screen French records stay usable offline', async ({ page }) => {
   await expect(page.locator('.record[open]')).toContainText('6 GB')
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320)
 })
+
+test('GPU group filters keep external protocols separate', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.goto('/#leaderboard')
+  await page.getByRole('button', { name: /GPU groups/ }).click()
+  await expect(page.locator('.recordTools')).toContainText('202 reports')
+  await page.getByRole('combobox', { name: 'GPU', exact: true }).selectOption('RTX 5090')
+  await page.getByRole('combobox', { name: 'Backend', exact: true }).selectOption('CUDA')
+  await page.getByRole('combobox', { name: 'Flash Attention' }).selectOption('off')
+  await expect(page.locator('.record')).toHaveCount(1)
+  await page.locator('.record summary').click()
+  await expect(page.locator('.recordDetail')).toContainText('llama.cpp #15013')
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320)
+})

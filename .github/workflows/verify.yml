@@ -29,6 +29,12 @@ jobs:
       - run: npm run build
       - run: npm exec -- playwright install --with-deps --only-shell chromium
       - run: npm run e2e
+      - name: Export public data for Pages after the app build
+        run: |
+          mkdir -p dist/data
+          cp build/SiliconFit.sqlite dist/data/
+          cd dist/data
+          sha256sum SiliconFit.sqlite > SHA256SUMS
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
@@ -81,6 +87,9 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           rsync -a --delete "$RUNNER_TEMP/site/assets/" assets/
           cp "$RUNNER_TEMP/site/"{index.html,chip.webp,mark.svg,robots.txt,sitemap.xml,THIRD_PARTY.txt} .
+          mkdir -p data
+          cp "$RUNNER_TEMP/site/data/"{SiliconFit.sqlite,SHA256SUMS} data/
+          git add data/SiliconFit.sqlite data/SHA256SUMS
           git add assets index.html chip.webp mark.svg robots.txt sitemap.xml THIRD_PARTY.txt
           if ! git diff --cached --quiet; then
             git commit -m "Deploy $GITHUB_SHA"

@@ -17,11 +17,21 @@ import { useFit } from './state.ts'
 import { Link } from './shared.tsx'
 const position = partIndex(parts)
 const icons = { phone: Smartphone, cpu: Cpu, gpu: Gpu, soc: MemoryStick, system: Monitor }
-export default function Directory({ kind, onSelect }: { kind: string; onSelect: (p: Part) => void }) {
+export default function Directory({
+  kind,
+  initial,
+  onSelect,
+}: {
+  kind: string
+  initial: string
+  onSelect: (p: Part) => void
+}) {
   const { t, hardware } = useFit()
   const [category, categorySet] = useState(kind)
   const [query, setQuery] = useState(
-    kind === 'phone' && hardware.device && /^(Android|iOS)$/.test(hardware.os) ? hardware.device : '',
+    kind === 'phone' && hardware.device && /^(Android|iOS)$/.test(hardware.os)
+      ? hardware.device
+      : initial,
   )
   const [vendor, setVendor] = useState('')
   const [page, setPage] = useState(0)
