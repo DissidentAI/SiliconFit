@@ -28,7 +28,7 @@ try {
       .getByRole('status')
       .filter({ hasText: /verified|No WebGPU|discarded|Check the|Stopped/ })
       .waitFor()
-    assert.equal(await pane.getByRole('status').innerText(), '16 verified tokens per run')
+    assert.equal(await pane.locator('.inline [role=status]').innerText(), '16 verified tokens per run')
     const saved = page.waitForEvent('download')
     await pane.getByRole('button', { name: /Save timings/ }).click()
     const data = JSON.parse(await readFile(await (await saved).path(), 'utf8'))
@@ -47,6 +47,10 @@ try {
     assert.equal(data.milliseconds.length, 3)
     assert(data.milliseconds.every((x) => x > 0))
     assert.equal(data.medianTps, 16000 / [...data.milliseconds].sort((a, b) => a - b)[1])
+    const noisy =
+      data.madTps > 0.15 * data.medianTps ||
+      data.milliseconds.some((ms) => Math.abs(16000 / ms - data.medianTps) > 0.35 * data.medianTps)
+    assert.equal(await pane.getByText(/High variability/).isVisible(), noisy)
     assert(await page.evaluate(() => document.body.scrollWidth <= 320))
     assert.deepEqual(requests, [])
     if (process.env.SCREEN_DIR)

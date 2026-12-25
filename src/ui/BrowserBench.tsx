@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { download, github, useFit } from './state.ts'
 import { Link } from './shared.tsx'
-import { loadTiny, tinyCPU, tinyHash, tinyURL, verifyTokens } from '../tiny.ts'
+import { browserVariation, loadTiny, tinyCPU, tinyHash, tinyURL, verifyTokens } from '../tiny.ts'
 import { tinyGPU } from '../tiny-gpu.ts'
 
 const middle = (xs: number[]) => [...xs].sort((a, b) => a - b)[1]
@@ -207,6 +207,14 @@ export function BrowserBench() {
             </div>
           </div>
           <p>{result.milliseconds.map((ms) => number(16000 / ms)).join(' · ')} tok/s</p>
+          {browserVariation(result) && (
+            <p className="recordWarning" role="status">
+              {t(
+                'High variability. Close busy apps and repeat before comparing speeds.',
+                'Forte dispersion. Fermez les applications actives et répétez le test avant de comparer les débits.',
+              )}
+            </p>
+          )}
           <button onClick={() => download('siliconfit-browser.json', result)}>
             {t('Save timings', 'Enregistrer les mesures')} · JSON
           </button>

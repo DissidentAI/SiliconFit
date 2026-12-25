@@ -132,3 +132,15 @@ export function tinyCPU(w: Float32Array) {
     return ids
   }
 }
+
+// Three samples can have a small MAD even when one trial is much slower or faster.
+export function browserVariation(result: {
+  milliseconds: number[]
+  medianTps: number
+  madTps: number
+}) {
+  return (
+    result.madTps > 0.15 * result.medianTps ||
+    result.milliseconds.some((ms) => Math.abs(16000 / ms - result.medianTps) > 0.35 * result.medianTps)
+  )
+}

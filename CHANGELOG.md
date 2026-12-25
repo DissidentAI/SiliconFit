@@ -2,6 +2,7 @@
 
 ## Additional web research · 2026-12-25
 
+- Flag browser trials with outlying rates even if the median absolute deviation is small.
 - Match Android CPU results within each randomized session. Expose both primary and follow-up comparisons.
 - Withhold all large-model timings on each GPU product and audit transfer from two small Qwen runs. Publish errors, baselines and abstentions for both depths.
 
