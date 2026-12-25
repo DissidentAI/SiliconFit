@@ -1,0 +1,5076 @@
+{
+  "10": {
+    "anchor": "honor-10-beridzeg45-2344-4gb",
+    "records": [
+      "honor-10-8gb-128gb-4g-lte",
+      "honor-10-aitoolbuzz-2833-8gb-64gb-4g-lte",
+      "honor-10-allphones-2777-8gb-64gb-4g-lte",
+      "honor-10-scrapegsma-3747"
+    ]
+  },
+  "10-lite": {
+    "anchor": "honor-10-lite-beridzeg45-5305-3gb",
+    "records": [
+      "honor-10-lite-6gb-128gb-4g-lte",
+      "honor-10-lite-aitoolbuzz-2834-6gb-32gb-4g-lte",
+      "honor-10-lite-allphones-2785-6gb-32gb-4g-lte",
+      "honor-10-lite-scrapegsma-3739"
+    ]
+  },
+  "12": {
+    "anchor": "oneplus-12",
+    "manufacturer": "https://www.oneplus.com/ca_en/12/specs",
+    "records": [
+      "oneplus-12-12gb-256gb"
+    ]
+  },
+  "15": {
+    "anchor": "xiaomi-15",
+    "records": [
+      "xiaomi-15-16gb-512gb",
+      "xiaomi-15-aitoolbuzz-12713-16gb-256gb-5g",
+      "xiaomi-15-allphones-8453-16gb-256gb-5g"
+    ]
+  },
+  "15-pro": {
+    "anchor": "xiaomi-15-pro",
+    "records": [
+      "xiaomi-15-pro-16gb-512gb",
+      "xiaomi-15-pro-aitoolbuzz-12714-16gb-256gb-5g",
+      "xiaomi-15-pro-allphones-8054-16gb-256gb-5g"
+    ]
+  },
+  "16": {
+    "anchor": "meizu-16-beridzeg45-6432-6gb",
+    "records": [
+      "meizu-16-8gb-128gb-4g-lte",
+      "meizu-16-aitoolbuzz-5530-8gb",
+      "meizu-16-allphones-2377-8gb-64gb-4g-lte",
+      "meizu-16-scrapegsma-5559"
+    ]
+  },
+  "16-plus": {
+    "anchor": "meizu-16-plus-beridzeg45-1088-6gb",
+    "records": [
+      "meizu-16-plus-8gb-128gb-4g-lte",
+      "meizu-16-plus-8gb-256gb-4g-lte",
+      "meizu-16-plus-aitoolbuzz-5531-8gb",
+      "meizu-16-plus-allphones-2376-8gb-128gb-4g-lte",
+      "meizu-16-plus-scrapegsma-5560"
+    ]
+  },
+  "16s": {
+    "anchor": "meizu-16s-beridzeg45-3462-6gb",
+    "records": [
+      "meizu-16s-8gb-256gb-4g-lte",
+      "meizu-16s-aitoolbuzz-5532-8gb",
+      "meizu-16s-allphones-2387-8gb-128gb-4g-lte",
+      "meizu-16s-scrapegsma-269"
+    ]
+  },
+  "16s-pro": {
+    "anchor": "meizu-16s-pro-beridzeg45-3391-6gb",
+    "records": [
+      "meizu-16s-pro-8gb-256gb-4g-lte",
+      "meizu-16s-pro-aitoolbuzz-5533-8gb",
+      "meizu-16s-pro-allphones-2389-8gb-128gb-4g-lte",
+      "meizu-16s-pro-scrapegsma-267"
+    ]
+  },
+  "16t": {
+    "anchor": "meizu-16t-beridzeg45-6024-6gb",
+    "records": [
+      "meizu-16t-8gb-256gb-4g-lte",
+      "meizu-16t-aitoolbuzz-5534-8gb",
+      "meizu-16t-allphones-2391-8gb-128gb-4g-lte",
+      "meizu-16t-scrapegsma-265"
+    ]
+  },
+  "17-pro": {
+    "anchor": "meizu-17-pro-beridzeg45-1868-8gb",
+    "records": [
+      "meizu-17-pro-aitoolbuzz-5538-12gb",
+      "meizu-17-pro-allphones-2393-12gb-128gb-5g",
+      "meizu-17-pro-scrapegsma-263"
+    ]
+  },
+  "2-pro": {
+    "anchor": "realme-2-pro-beridzeg45-869-4gb",
+    "records": [
+      "realme-2-pro-8gb-128gb-4g-lte",
+      "realme-2-pro-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "realme-2-pro-aitoolbuzz-8719-8gb-64gb-4g-lte",
+      "realme-2-pro-allphones-6325-8gb-64gb-4g-lte",
+      "realme-2-pro-scrapegsma-7772"
+    ]
+  },
+  "20": {
+    "anchor": "honor-20-beridzeg45-6106-6gb",
+    "records": [
+      "honor-20-8gb-256gb-4g-lte",
+      "honor-20-aitoolbuzz-2839-8gb-128gb-4g-lte",
+      "honor-20-allphones-2728-8gb-128gb-4g-lte",
+      "honor-20-scrapegsma-50"
+    ]
+  },
+  "20-lite-china": {
+    "anchor": "honor-20-lite-beridzeg45-7062-4gb",
+    "records": [
+      "honor-20-lite-aitoolbuzz-2841-8gb-64gb",
+      "honor-20-lite-allphones-2738-8gb-64gb-4g-lte",
+      "honor-20-lite-china-8gb-128gb-4g-lte",
+      "honor-20-lite-china-scrapegsma-40"
+    ]
+  },
+  "20s": {
+    "anchor": "honor-20s-beridzeg45-6388-6gb",
+    "records": [
+      "honor-20s-8gb-128gb-4g-lte",
+      "honor-20s-aitoolbuzz-2849-8gb-128gb-4g-lte",
+      "honor-20s-allphones-2735-8gb-128gb-4g-lte",
+      "honor-20s-scrapegsma-43"
+    ]
+  },
+  "5i": {
+    "anchor": "realme-5i-beridzeg45-800-3gb",
+    "records": [
+      "realme-5i-4gb-128gb-4g-lte",
+      "realme-5i-aitoolbuzz-8725-4gb-32gb-4g-lte",
+      "realme-5i-allphones-6342-4gb-32gb-4g-lte",
+      "realme-5i-scrapegsma-506"
+    ]
+  },
+  "6a-pro": {
+    "anchor": "honor-6a-beridzeg45-672-2gb",
+    "records": [
+      "honor-6a-aitoolbuzz-2883-3gb-16gb-4g-lte",
+      "honor-6a-allphones-2769-3gb-16gb-4g-lte",
+      "honor-6a-pro-3gb-32gb-4g-lte",
+      "honor-6a-pro-scrapegsma-3755"
+    ]
+  },
+  "6x": {
+    "anchor": "honor-6x-beridzeg45-1814-3gb",
+    "records": [
+      "honor-6x-4gb-32gb",
+      "honor-6x-allphones-2764-4gb-32gb-4g-lte",
+      "honor-6x-scrapegsma-3760"
+    ]
+  },
+  "70-pro": {
+    "anchor": "honor-70-pro-plus-beridzeg45-2435-8gb",
+    "records": [
+      "honor-70-pro-plus-aitoolbuzz-2890-12gb-128gb-5g",
+      "honor-70-pro-plus-allphones-2845-12gb-256gb-5g"
+    ]
+  },
+  "7a": {
+    "anchor": "honor-7a-beridzeg45-2809-2gb",
+    "records": [
+      "honor-7a-3gb-32gb-4g-lte",
+      "honor-7a-aitoolbuzz-2891-3gb-16gb",
+      "honor-7a-allphones-2776-3gb-16gb-4g-lte",
+      "honor-7a-scrapegsma-3748"
+    ]
+  },
+  "7c": {
+    "anchor": "honor-7c-beridzeg45-1103-3gb",
+    "records": [
+      "honor-7c-4gb-64gb-4g-lte",
+      "honor-7c-aitoolbuzz-2892-4gb-32gb",
+      "honor-7c-allphones-2775-4gb-32gb-4g-lte",
+      "honor-7c-scrapegsma-3749"
+    ]
+  },
+  "7i": {
+    "anchor": "honor-7i-beridzeg45-2250-2gb",
+    "records": [
+      "honor-7i-3gb-32gb-4g-lte",
+      "honor-7i-allphones-2756-3gb-16gb-4g-lte",
+      "honor-7i-scrapegsma-3768"
+    ]
+  },
+  "7x": {
+    "anchor": "honor-7x-beridzeg45-23-3gb",
+    "records": [
+      "honor-7x-4gb-128gb-4g-lte",
+      "honor-7x-aitoolbuzz-2895-4gb-32gb-4g-lte",
+      "honor-7x-allphones-2772-4gb-32gb-4g-lte",
+      "honor-7x-scrapegsma-3751"
+    ]
+  },
+  "8a-pro": {
+    "anchor": "honor-8a-pro-beridzeg45-2800-2gb",
+    "records": [
+      "honor-8a-pro-3gb-64gb-4g",
+      "honor-8a-pro-3gb-64gb-4g-lte",
+      "honor-8a-pro-aitoolbuzz-2905-3gb-32gb",
+      "honor-8a-pro-allphones-2725-3gb-32gb-4g-lte",
+      "honor-8a-pro-scrapegsma-3733"
+    ]
+  },
+  "9n-9i": {
+    "anchor": "honor-9n-beridzeg45-3118-3gb",
+    "records": [
+      "honor-9n-9i-4gb-128gb-4g-lte",
+      "honor-9n-9i-scrapegsma-3744",
+      "honor-9n-aitoolbuzz-2920-4gb-32gb-4g-lte",
+      "honor-9n-allphones-2780-4gb-32gb-4g-lte"
+    ]
+  },
+  "a5-ax5": {
+    "anchor": "oppo-a5-beridzeg45-1325-3gb",
+    "records": [
+      "oppo-a5-aitoolbuzz-7509-4gb-32gb-4g-lte",
+      "oppo-a5-allphones-6031-4gb-32gb-4g-lte",
+      "oppo-a5-ax5-4gb-64gb-4g-lte",
+      "oppo-a5-ax5-scrapegsma-453"
+    ]
+  },
+  "a56-5g": {
+    "anchor": "oppo-a56-5g-beridzeg45-3056-4gb",
+    "records": [
+      "oppo-a56-5g-6gb-128gb-5g",
+      "oppo-a56-5g-aitoolbuzz-7527-6gb-128gb-5g",
+      "oppo-a56-5g-allphones-5913-6gb-128gb-5g"
+    ]
+  },
+  "a57": {
+    "anchor": "oppo-a57-beridzeg45-5783-6gb",
+    "records": [
+      "oppo-a57-8gb-256gb-5g",
+      "oppo-a57-aitoolbuzz-7529-8gb-128gb-5g",
+      "oppo-a57-allphones-6126-8gb-128gb-5g"
+    ]
+  },
+  "a6-note": {
+    "anchor": "lenovo-a6-note-beridzeg45-4179-2gb",
+    "records": [
+      "lenovo-a6-note-3gb-32gb",
+      "lenovo-a6-note-3gb-32gb-4g",
+      "lenovo-a6-note-3gb-32gb-4g-lte",
+      "lenovo-a6-note-aitoolbuzz-4560-3gb-16gb-4g-lte",
+      "lenovo-a6-note-allphones-3858-3gb-16gb-4g-lte",
+      "lenovo-a6-note-scrapegsma-163"
+    ]
+  },
+  "a71-2018": {
+    "anchor": "oppo-a71-beridzeg45-1311-2gb",
+    "records": [
+      "oppo-a71-2018-3gb-16gb-4g-lte",
+      "oppo-a71-2018-scrapegsma-6975",
+      "oppo-a71-aitoolbuzz-7543-3gb-16gb-4g-lte",
+      "oppo-a71-allphones-6022-3gb-16gb-4g-lte"
+    ]
+  },
+  "a78": {
+    "anchor": "oppo-a78-beridzeg45-2531-4gb",
+    "records": [
+      "oppo-a78-8gb-128gb-5g",
+      "oppo-a78-aitoolbuzz-7556-8gb-128gb-5g",
+      "oppo-a78-allphones-6143-8gb-128gb-5g"
+    ]
+  },
+  "a83": {
+    "anchor": "oppo-a83-beridzeg45-1561-2gb",
+    "records": [
+      "oppo-a83-3gb-32gb-4g",
+      "oppo-a83-3gb-32gb-4g-lte"
+    ]
+  },
+  "ace-2": {
+    "anchor": "oneplus-ace-2-beridzeg45-3357-12gb",
+    "records": [
+      "oneplus-ace-2-aitoolbuzz-7416-18gb-256gb-5g",
+      "oneplus-ace-2-allphones-5836-18gb-256gb-5g"
+    ]
+  },
+  "ace-pro": {
+    "anchor": "oneplus-ace-pro-beridzeg45-4972-12gb",
+    "records": [
+      "oneplus-ace-pro-aitoolbuzz-7424-16gb-256gb-5g",
+      "oneplus-ace-pro-allphones-5800-16gb-256gb-5g"
+    ]
+  },
+  "ace2": {
+    "anchor": "oppo-ace2-beridzeg45-1101-8gb",
+    "records": [
+      "oppo-ace2-allphones-6058-12gb-128gb-5g",
+      "oppo-ace2-scrapegsma-430"
+    ]
+  },
+  "alcatel-1se-2020-4gb-128gb-4g-lte": {
+    "anchor": "alcatel-1se-beridzeg45-2530-3gb",
+    "records": [
+      "alcatel-1se-2020-4gb-128gb-4g-lte",
+      "alcatel-1se-aitoolbuzz-118-4gb-32gb-4g-lte",
+      "alcatel-1se-allphones-2307-4gb-32gb-4g-lte"
+    ]
+  },
+  "alcatel-5-3gb-32gb-4g-lte": {
+    "anchor": "alcatel-5-beridzeg45-1900-2gb",
+    "records": [
+      "alcatel-5-3gb-32gb-4g-lte",
+      "alcatel-5-aitoolbuzz-149-3gb-16gb-4g-lte",
+      "alcatel-5-allphones-2282-3gb-16gb-4g-lte",
+      "alcatel-5-scrapegsma-1803"
+    ]
+  },
+  "alcatel-a5-led-3gb-16gb-4g": {
+    "anchor": "alcatel-a5-led-beridzeg45-5724-2gb",
+    "records": [
+      "alcatel-a5-led-3gb-16gb-4g",
+      "alcatel-a5-led-aitoolbuzz-154-3gb-16gb-4g-lte",
+      "alcatel-a5-led-allphones-1535-3gb-16gb-4g-lte"
+    ]
+  },
+  "alcatel-flash-plus-2-3gb-32gb-4g-lte": {
+    "anchor": "alcatel-flash-plus-2-beridzeg45-2687-2gb",
+    "records": [
+      "alcatel-flash-plus-2-3gb-32gb-4g-lte",
+      "alcatel-flash-plus-2-allphones-1527-3gb-16gb-4g-lte",
+      "alcatel-flash-plus-2-scrapegsma-1827"
+    ]
+  },
+  "alcatel-idol-4-3gb-16gb-4g": {
+    "anchor": "alcatel-idol-4-beridzeg45-2878-2gb",
+    "records": [
+      "alcatel-idol-4-3gb-16gb-4g",
+      "alcatel-idol-4-3gb-16gb-4g-lte",
+      "alcatel-idol-4-allphones-1520-3gb-16gb-4g-lte",
+      "alcatel-idol-4-scrapegsma-1833"
+    ]
+  },
+  "aquaris-m5": {
+    "anchor": "bq-aquaris-m5-beridzeg45-2448-2gb",
+    "records": [
+      "bq-aquaris-m5",
+      "bq-aquaris-m5-aitoolbuzz-1836-3gb",
+      "bq-aquaris-m5-scrapegsma-3135"
+    ]
+  },
+  "aquaris-m5-5": {
+    "anchor": "bq-aquaris-m5-5-beridzeg45-3880-2gb",
+    "records": [
+      "bq-aquaris-m5-5",
+      "bq-aquaris-m5-5-aitoolbuzz-1837-3gb",
+      "bq-aquaris-m5-5-scrapegsma-3136"
+    ]
+  },
+  "aquaris-u-plus": {
+    "anchor": "bq-aquaris-u-plus-beridzeg45-4729-2gb",
+    "records": [
+      "bq-aquaris-u-plus-aitoolbuzz-1840-3gb",
+      "bq-aquaris-u-plus-scrapegsma-3131"
+    ]
+  },
+  "aquaris-u2": {
+    "anchor": "bq-aquaris-u2-beridzeg45-3657-2gb",
+    "records": [
+      "bq-aquaris-u2-aitoolbuzz-1841-3gb",
+      "bq-aquaris-u2-scrapegsma-3124"
+    ]
+  },
+  "aquaris-v": {
+    "anchor": "bq-aquaris-v-beridzeg45-4866-2gb",
+    "records": [
+      "bq-aquaris-v-aitoolbuzz-1843-4gb",
+      "bq-aquaris-v-scrapegsma-3126"
+    ]
+  },
+  "aquaris-v-plus": {
+    "anchor": "bq-aquaris-v-plus-beridzeg45-5486-3gb",
+    "records": [
+      "bq-aquaris-v-plus-aitoolbuzz-1844-4gb",
+      "bq-aquaris-v-plus-scrapegsma-3125"
+    ]
+  },
+  "aquaris-vs": {
+    "anchor": "bq-aquaris-vs-beridzeg45-2299-3gb",
+    "records": [
+      "bq-aquaris-vs-aitoolbuzz-1845-4gb",
+      "bq-aquaris-vs-scrapegsma-3122"
+    ]
+  },
+  "aquaris-x2": {
+    "anchor": "bq-aquaris-x2-beridzeg45-842-3gb",
+    "records": [
+      "bq-aquaris-x2-aitoolbuzz-1849-4gb",
+      "bq-aquaris-x2-scrapegsma-3120"
+    ]
+  },
+  "aquaris-x2-pro": {
+    "anchor": "bq-aquaris-x2-pro-beridzeg45-1564-4gb",
+    "records": [
+      "bq-aquaris-x2-pro-aitoolbuzz-1850-6gb",
+      "bq-aquaris-x2-pro-scrapegsma-3119"
+    ]
+  },
+  "aquaris-x5": {
+    "anchor": "bq-aquaris-x5-beridzeg45-2040-2gb",
+    "records": [
+      "bq-aquaris-x5-aitoolbuzz-1851-3gb",
+      "bq-aquaris-x5-scrapegsma-3134"
+    ]
+  },
+  "aquaris-x5-plus": {
+    "anchor": "bq-aquaris-x5-plus-beridzeg45-5256-2gb",
+    "records": [
+      "bq-aquaris-x5-plus-aitoolbuzz-1852-3gb",
+      "bq-aquaris-x5-plus-scrapegsma-3132"
+    ]
+  },
+  "aquos-s2": {
+    "anchor": "sharp-aquos-s2-beridzeg45-3221-4gb",
+    "records": [
+      "sharp-aquos-s2-aitoolbuzz-10531-6gb",
+      "sharp-aquos-s2-allphones-2030-6gb-64gb-4g-lte"
+    ]
+  },
+  "asus-rog-phone-9-pro-allphones-2363-24gb-512gb-5g": {
+    "anchor": "asus-rog-phone-9-pro",
+    "manufacturer": "https://rog.asus.com/phones/rog-phone-9-pro/spec/",
+    "records": [
+      "asus-rog-phone-9-pro-aitoolbuzz-1001-24gb-512gb-5g",
+      "asus-rog-phone-9-pro-allphones-2363-24gb-512gb-5g"
+    ]
+  },
+  "asus-zenfone-10-allphones-2357-16gb-128gb-5g": {
+    "anchor": "asus-zenfone-10",
+    "records": [
+      "asus-zenfone-10-aitoolbuzz-1025-16gb-128gb-5g",
+      "asus-zenfone-10-allphones-2357-16gb-128gb-5g"
+    ]
+  },
+  "asus-zenfone-11-ultra-allphones-2360-16gb-256gb-5g": {
+    "anchor": "asus-zenfone-11-ultra",
+    "records": [
+      "asus-zenfone-11-ultra-aitoolbuzz-1026-16gb-256gb-5g",
+      "asus-zenfone-11-ultra-allphones-2360-16gb-256gb-5g"
+    ]
+  },
+  "asus-zenfone-4-max-zc520kl-3gb-32gb-4g-lte": {
+    "anchor": "asus-zenfone-4-max-zc520kl-beridzeg45-857-2gb",
+    "records": [
+      "asus-zenfone-4-max-zc520kl-3gb-32gb-4g-lte",
+      "asus-zenfone-4-max-zc520kl-aitoolbuzz-1053-3gb-16gb-4g-lte",
+      "asus-zenfone-4-max-zc520kl-allphones-1578-3gb-16gb-4g-lte"
+    ]
+  },
+  "asus-zenfone-max-plus-m2-zb634kl-4gb-64gb-4g-lte": {
+    "anchor": "asus-zenfone-max-plus-zb634kl-beridzeg45-3694-3gb",
+    "records": [
+      "asus-zenfone-max-plus-m2-zb634kl-4gb-64gb-4g-lte",
+      "asus-zenfone-max-plus-zb634kl-aitoolbuzz-1095-4gb-32gb-4g-lte",
+      "asus-zenfone-max-plus-zb634kl-allphones-2332-4gb-32gb-4g-lte"
+    ]
+  },
+  "axon-10-pro": {
+    "anchor": "zte-axon-10-pro-beridzeg45-7031-6gb",
+    "records": [
+      "zte-axon-10-pro-12gb-256gb-4g-lte",
+      "zte-axon-10-pro-aitoolbuzz-13367-12gb-128gb-4g-lte",
+      "zte-axon-10-pro-allphones-636-12gb-128gb-4g-lte",
+      "zte-axon-10-pro-scrapegsma-876"
+    ]
+  },
+  "axon-11-5g": {
+    "anchor": "zte-axon-11-5g-beridzeg45-2029-6gb",
+    "records": [
+      "zte-axon-11-5g-allphones-919-8gb-128gb-5g",
+      "zte-axon-11-5g-scrapegsma-862"
+    ]
+  },
+  "axon-7-max": {
+    "anchor": "zte-axon-7-max-beridzeg45-3345-2gb",
+    "records": [
+      "zte-axon-7-max",
+      "zte-axon-7-max-4gb-64gb-4g-lte",
+      "zte-axon-7-max-aitoolbuzz-13388-4gb-16gb-4g-lte",
+      "zte-axon-7-max-allphones-24-4gb-16gb-4g-lte",
+      "zte-axon-7-max-scrapegsma-10479"
+    ]
+  },
+  "black-shark": {
+    "anchor": "xiaomi-black-shark-beridzeg45-6968-6gb",
+    "records": [
+      "xiaomi-black-shark-8gb-128gb-4g-lte",
+      "xiaomi-black-shark-aitoolbuzz-12717-8gb-64gb-4g-lte",
+      "xiaomi-black-shark-allphones-8243-8gb-64gb-4g-lte",
+      "xiaomi-black-shark-scrapegsma-10185"
+    ]
+  },
+  "black-shark-2": {
+    "anchor": "xiaomi-black-shark-2-beridzeg45-6155-6gb",
+    "records": [
+      "xiaomi-black-shark-2-12gb-256gb-4g-lte",
+      "xiaomi-black-shark-2-aitoolbuzz-12718-12gb-128gb-4g-lte",
+      "xiaomi-black-shark-2-allphones-8162-12gb-128gb-4g-lte",
+      "xiaomi-black-shark-2-scrapegsma-10155"
+    ]
+  },
+  "black-shark-2-pro": {
+    "anchor": "xiaomi-black-shark-2-pro-beridzeg45-912-8gb",
+    "records": [
+      "xiaomi-black-shark-2-pro-aitoolbuzz-12719-12gb-128gb-4g-lte",
+      "xiaomi-black-shark-2-pro-allphones-8269-12gb-128gb-4g-lte"
+    ]
+  },
+  "black-shark-3": {
+    "anchor": "xiaomi-black-shark-3-beridzeg45-5272-8gb",
+    "records": [
+      "xiaomi-black-shark-3-allphones-8289-12gb-128gb-5g",
+      "xiaomi-black-shark-3-scrapegsma-819"
+    ]
+  },
+  "black-shark-helo": {
+    "anchor": "xiaomi-black-shark-helo-beridzeg45-781-6gb",
+    "records": [
+      "xiaomi-black-shark-helo-10gb-256gb-4g-lte",
+      "xiaomi-black-shark-helo-aitoolbuzz-12730-10gb-128gb-4g-lte",
+      "xiaomi-black-shark-helo-allphones-8263-10gb-128gb-4g-lte",
+      "xiaomi-black-shark-helo-scrapegsma-10166"
+    ]
+  },
+  "blade-a7": {
+    "anchor": "zte-blade-a7-beridzeg45-5789-2gb",
+    "records": [
+      "zte-blade-a7-3gb-64gb-4g-lte",
+      "zte-blade-a7-aitoolbuzz-13437-3gb-32gb-4g-lte",
+      "zte-blade-a7-allphones-627-3gb-32gb-4g-lte",
+      "zte-blade-a7-scrapegsma-879"
+    ]
+  },
+  "blade-a7-vita": {
+    "anchor": "zte-blade-a7-vita-beridzeg45-4180-2gb",
+    "records": [
+      "zte-blade-a7-vita-3gb-32gb-4g-lte",
+      "zte-blade-a7-vita-aitoolbuzz-13439-3gb-16gb-4g-lte",
+      "zte-blade-a7-vita-allphones-628-3gb-16gb-4g-lte",
+      "zte-blade-a7-vita-scrapegsma-878"
+    ]
+  },
+  "blade-v7-plus": {
+    "anchor": "zte-blade-v7-plus-beridzeg45-6221-2gb",
+    "records": [
+      "zte-blade-v7-plus-3gb-32gb-4g-lte",
+      "zte-blade-v7-plus-aitoolbuzz-13497-3gb-16gb-4g-lte",
+      "zte-blade-v7-plus-allphones-607-3gb-16gb-4g-lte",
+      "zte-blade-v7-plus-scrapegsma-10461"
+    ]
+  },
+  "blade-v8": {
+    "anchor": "zte-blade-v8-beridzeg45-4964-2gb",
+    "records": [
+      "zte-blade-v8-3gb-32gb-4g-lte",
+      "zte-blade-v8-aitoolbuzz-13499-3gb-16gb-4g-lte",
+      "zte-blade-v8-allphones-25-3gb-16gb-4g-lte",
+      "zte-blade-v8-scrapegsma-10478"
+    ]
+  },
+  "blade-v9": {
+    "anchor": "zte-blade-v9-beridzeg45-1248-3gb",
+    "records": [
+      "zte-blade-v9-4gb-64gb-4g-lte",
+      "zte-blade-v9-aitoolbuzz-13503-4gb-32gb-4g-lte",
+      "zte-blade-v9-allphones-622-4gb-32gb-4g-lte",
+      "zte-blade-v9-scrapegsma-10446"
+    ]
+  },
+  "blade-v9-vita": {
+    "anchor": "zte-blade-v9-vita-beridzeg45-1840-2gb",
+    "records": [
+      "zte-blade-v9-vita-3gb-32gb-4g-lte",
+      "zte-blade-v9-vita-aitoolbuzz-13504-3gb-16gb-4g-lte",
+      "zte-blade-v9-vita-allphones-623-3gb-16gb-4g-lte"
+    ]
+  },
+  "blu-vivo-xi-scrapegsma-2846": {
+    "anchor": "blu-vivo-xi-plus-beridzeg45-4112-4gb",
+    "records": [
+      "blu-vivo-xi-plus-6gb-4gb-4g-lte",
+      "blu-vivo-xi-scrapegsma-2846"
+    ]
+  },
+  "c2-2020": {
+    "anchor": "realme-c2-2020-beridzeg45-3609-2gb",
+    "records": [
+      "realme-c2-2020-3gb-64gb-4g",
+      "realme-c2-2020-3gb-64gb-4g-lte",
+      "realme-c2-2020-aitoolbuzz-8760-3gb-32gb-4g-lte",
+      "realme-c2-2020-allphones-6339-3gb-32gb-4g-lte",
+      "realme-c2-2020-scrapegsma-509"
+    ]
+  },
+  "desire-12s": {
+    "anchor": "htc-desire-12s-beridzeg45-2367-3gb",
+    "records": [
+      "htc-desire-12s-4gb-64gb-4g-lte",
+      "htc-desire-12s-aitoolbuzz-3165-4gb-32gb-4g-lte",
+      "htc-desire-12s-allphones-3165-4gb-32gb-4g-lte",
+      "htc-desire-12s-scrapegsma-3825"
+    ]
+  },
+  "desire-19": {
+    "anchor": "htc-desire-19-plus-beridzeg45-839-4gb",
+    "records": [
+      "htc-desire-19-plus-aitoolbuzz-3166-6gb-64gb-4g-lte",
+      "htc-desire-19-plus-allphones-3166-6gb-64gb-4g-lte",
+      "htc-desire-19-scrapegsma-60"
+    ]
+  },
+  "eluga-x1-pro": {
+    "anchor": "panasonic-eluga-x1-pro-beridzeg45-849-4gb",
+    "records": [
+      "panasonic-eluga-x1-pro-6gb-4gb-4g-lte",
+      "panasonic-eluga-x1-pro-scrapegsma-7080"
+    ]
+  },
+  "eluga-z1-pro": {
+    "anchor": "panasonic-eluga-z1-pro-beridzeg45-321-3gb",
+    "records": [
+      "panasonic-eluga-z1-pro-4gb-64gb-4g-lte",
+      "panasonic-eluga-z1-pro-aitoolbuzz-8007-4gb-32gb-4g-lte",
+      "panasonic-eluga-z1-pro-scrapegsma-7077"
+    ]
+  },
+  "enjoy-10": {
+    "anchor": "huawei-enjoy-10-beridzeg45-3595-4gb",
+    "records": [
+      "huawei-enjoy-10-6gb-128gb-4g-lte",
+      "huawei-enjoy-10-aitoolbuzz-3492-6gb-64gb-4g-lte",
+      "huawei-enjoy-10-allphones-3535-6gb-64gb-4g-lte",
+      "huawei-enjoy-10-scrapegsma-97"
+    ]
+  },
+  "enjoy-20-pro": {
+    "anchor": "huawei-enjoy-20-pro-beridzeg45-6493-6gb",
+    "records": [
+      "huawei-enjoy-20-pro-8gb-128gb-5g",
+      "huawei-enjoy-20-pro-aitoolbuzz-3498-8gb-128gb-5g",
+      "huawei-enjoy-20-pro-allphones-3242-8gb-128gb-5g",
+      "huawei-enjoy-20-pro-scrapegsma-62"
+    ]
+  },
+  "enjoy-6s": {
+    "anchor": "huawei-enjoy-6s-beridzeg45-5739-2gb",
+    "records": [
+      "huawei-enjoy-6s-3gb-32gb-4g-lte",
+      "huawei-enjoy-6s-aitoolbuzz-3507-3gb-16gb-4g-lte",
+      "huawei-enjoy-6s-allphones-3480-3gb-16gb-4g-lte",
+      "huawei-enjoy-6s-scrapegsma-4156"
+    ]
+  },
+  "enjoy-9": {
+    "anchor": "huawei-enjoy-9-beridzeg45-3273-3gb",
+    "records": [
+      "huawei-enjoy-9-4gb-64gb-4g-lte",
+      "huawei-enjoy-9-aitoolbuzz-3513-4gb-32gb-4g-lte",
+      "huawei-enjoy-9-allphones-3515-4gb-32gb-4g-lte",
+      "huawei-enjoy-9-scrapegsma-4099"
+    ]
+  },
+  "enjoy-z-5g": {
+    "anchor": "huawei-enjoy-z-5g-beridzeg45-1191-6gb",
+    "records": [
+      "huawei-enjoy-z-5g-8gb-128gb-5g",
+      "huawei-enjoy-z-5g-aitoolbuzz-3517-8gb-64gb-5g",
+      "huawei-enjoy-z-5g-allphones-3241-8gb-64gb-5g",
+      "huawei-enjoy-z-5g-scrapegsma-63"
+    ]
+  },
+  "f15": {
+    "anchor": "oppo-f15-beridzeg45-1884-4gb",
+    "records": [
+      "oppo-f15-8gb-128gb-4g",
+      "oppo-f15-8gb-128gb-4g-lte",
+      "oppo-f15-aitoolbuzz-7586-8gb-128gb-4g-lte",
+      "oppo-f15-allphones-6051-8gb-128gb-4g-lte",
+      "oppo-f15-scrapegsma-436"
+    ]
+  },
+  "f1s": {
+    "anchor": "oppo-f1s-beridzeg45-684-3gb",
+    "records": [
+      "oppo-f1s",
+      "oppo-f1s-4gb-64gb-4g",
+      "oppo-f1s-allphones-6007-4gb-32gb-4g-lte",
+      "oppo-f1s-scrapegsma-6990"
+    ]
+  },
+  "f3-plus": {
+    "anchor": "oppo-f3-plus-beridzeg45-1897-4gb",
+    "records": [
+      "oppo-f3-plus-6gb-64gb-4g-lte",
+      "oppo-f3-plus-allphones-6009-6gb-64gb-4g-lte",
+      "oppo-f3-plus-scrapegsma-6988"
+    ]
+  },
+  "f5-youth": {
+    "anchor": "oppo-f5-youth-beridzeg45-5533-3gb",
+    "records": [
+      "oppo-f5-youth-4gb-32gb-4g-lte",
+      "oppo-f5-youth-aitoolbuzz-7606-4gb-32gb-4g-lte",
+      "oppo-f5-youth-allphones-6020-4gb-32gb-4g-lte",
+      "oppo-f5-youth-scrapegsma-6977"
+    ]
+  },
+  "f7": {
+    "anchor": "oppo-f7-beridzeg45-4662-4gb",
+    "records": [
+      "oppo-f7-6gb-128gb-4g-lte",
+      "oppo-f7-aitoolbuzz-7607-6gb-64gb-4g-lte",
+      "oppo-f7-allphones-6026-6gb-64gb-4g-lte",
+      "oppo-f7-scrapegsma-6971"
+    ]
+  },
+  "find-x6": {
+    "anchor": "oppo-find-x6-beridzeg45-2745-12gb",
+    "records": [
+      "oppo-find-x6-16gb-512gb",
+      "oppo-find-x6-aitoolbuzz-7634-16gb-256gb-5g",
+      "oppo-find-x6-allphones-6147-16gb-256gb-5g"
+    ]
+  },
+  "find-x6-pro": {
+    "anchor": "oppo-find-x6-pro",
+    "records": [
+      "oppo-find-x6-pro-16gb-512gb",
+      "oppo-find-x6-pro-aitoolbuzz-7635-16gb-256gb-5g",
+      "oppo-find-x6-pro-allphones-6148-16gb-256gb-5g"
+    ]
+  },
+  "g9-plus": {
+    "anchor": "huawei-g9-plus-beridzeg45-986-3gb",
+    "records": [
+      "huawei-g9-plus",
+      "huawei-g9-plus-4gb-64gb-4g-lte",
+      "huawei-g9-plus-aitoolbuzz-3543-4gb-32gb-4g-lte",
+      "huawei-g9-plus-allphones-3296-4gb-32gb-4g-lte",
+      "huawei-g9-plus-scrapegsma-4168"
+    ]
+  },
+  "galaxy-a10s": {
+    "anchor": "samsung-galaxy-a10s-beridzeg45-4887-2gb",
+    "records": [
+      "samsung-galaxy-a10s-3gb-32gb-4g-lte",
+      "samsung-galaxy-a10s-3gb-ram-32gb-3gb-32gb-4g-lte",
+      "samsung-galaxy-a10s-aitoolbuzz-9386-3gb-32gb-4g-lte",
+      "samsung-galaxy-a10s-scrapegsma-1503"
+    ]
+  },
+  "galaxy-a50s": {
+    "anchor": "samsung-galaxy-a50s-beridzeg45-5103-4gb",
+    "records": [
+      "samsung-galaxy-a50s-6gb-128gb-4g",
+      "samsung-galaxy-a50s-6gb-128gb-4g-lte",
+      "samsung-galaxy-a50s-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "samsung-galaxy-a50s-aitoolbuzz-9434-6gb-64gb-4g-lte",
+      "samsung-galaxy-a50s-scrapegsma-1496"
+    ]
+  },
+  "galaxy-a6-2018": {
+    "anchor": "samsung-galaxy-a6-plus-beridzeg45-3565-3gb",
+    "records": [
+      "samsung-galaxy-a6-2018-4gb-64gb-5g",
+      "samsung-galaxy-a6-2018-scrapegsma-7880",
+      "samsung-galaxy-a6-plus-aitoolbuzz-9446-4gb-32gb-4g-lte"
+    ]
+  },
+  "galaxy-a70s": {
+    "anchor": "samsung-galaxy-a70s-beridzeg45-5896-6gb",
+    "records": [
+      "samsung-galaxy-a70s-8gb-128gb-4g",
+      "samsung-galaxy-a70s-8gb-128gb-4g-lte",
+      "samsung-galaxy-a70s-aitoolbuzz-9455-8gb-128gb-4g-lte",
+      "samsung-galaxy-a70s-scrapegsma-1488"
+    ]
+  },
+  "galaxy-a8-star-a9-star": {
+    "anchor": "samsung-galaxy-a8-star-beridzeg45-7104-4gb",
+    "records": [
+      "samsung-galaxy-a8-star-a9-star-6gb-64gb-4g-lte",
+      "samsung-galaxy-a8-star-a9-star-scrapegsma-7875",
+      "samsung-galaxy-a8-star-aitoolbuzz-9465-6gb-64gb-4g-lte"
+    ]
+  },
+  "galaxy-a8s": {
+    "anchor": "samsung-galaxy-a8s-beridzeg45-6725-6gb",
+    "records": [
+      "samsung-galaxy-a8s-8gb-128gb-4g-lte",
+      "samsung-galaxy-a8s-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "samsung-galaxy-a8s-aitoolbuzz-9468-8gb-128gb-4g-lte",
+      "samsung-galaxy-a8s-scrapegsma-7862"
+    ]
+  },
+  "galaxy-j7-duo": {
+    "anchor": "samsung-galaxy-j7-duo-beridzeg45-4033-3gb",
+    "records": [
+      "samsung-galaxy-j7-duo-4gb-32gb-4g",
+      "samsung-galaxy-j7-duo-4gb-32gb-4g-lte",
+      "samsung-galaxy-j7-duo-aitoolbuzz-9594-4gb-32gb-4g-lte",
+      "samsung-galaxy-j7-duo-scrapegsma-7882"
+    ]
+  },
+  "galaxy-note10-lite": {
+    "anchor": "samsung-galaxy-note10-lite-beridzeg45-463-6gb",
+    "records": [
+      "samsung-galaxy-note10-lite-8gb-128gb-4g",
+      "samsung-galaxy-note10-lite-8gb-128gb-4g-lte",
+      "samsung-galaxy-note10-lite-aitoolbuzz-9687-8gb-128gb-4g-lte",
+      "samsung-galaxy-note10-lite-scrapegsma-1482"
+    ]
+  },
+  "galaxy-on6": {
+    "anchor": "samsung-galaxy-on6-beridzeg45-6239-3gb",
+    "records": [
+      "samsung-galaxy-on6-4gb-64gb-4g-lte",
+      "samsung-galaxy-on6-aitoolbuzz-9703-4gb-32gb-4g-lte",
+      "samsung-galaxy-on6-scrapegsma-7872"
+    ]
+  },
+  "galaxy-s10-lite": {
+    "anchor": "samsung-galaxy-s10-lite-beridzeg45-2484-6gb",
+    "records": [
+      "samsung-galaxy-s10-lite-8gb-512gb-4g-lte",
+      "samsung-galaxy-s10-lite-aitoolbuzz-9753-8gb-128gb-4g-lte",
+      "samsung-galaxy-s10-lite-scrapegsma-1483"
+    ]
+  },
+  "gt-6": {
+    "anchor": "realme-gt-6",
+    "records": [
+      "realme-gt-6-aitoolbuzz-8795-16gb-256gb-5g",
+      "realme-gt-6-allphones-6231-16gb-256gb-5g"
+    ]
+  },
+  "gt-7-pro": {
+    "anchor": "realme-gt-7-pro",
+    "records": [
+      "realme-gt-7-pro-16gb-ram-512gb-16gb-512gb-5g",
+      "realme-gt-7-pro-aitoolbuzz-8798-16gb-256gb",
+      "realme-gt-7-pro-allphones-6216-16gb-256gb-5g"
+    ]
+  },
+  "honor-100-16gb-12gb-5g": {
+    "anchor": "honor-100-beridzeg45-3449-12gb",
+    "records": [
+      "honor-100-16gb-12gb-5g",
+      "honor-100-allphones-2879-16gb-256gb-5g"
+    ]
+  },
+  "honor-200-pro-allphones-2687-16gb-256gb-5g": {
+    "anchor": "honor-200-pro",
+    "records": [
+      "honor-200-pro-aitoolbuzz-2845-16gb-256gb-5g",
+      "honor-200-pro-allphones-2687-16gb-256gb-5g"
+    ]
+  },
+  "honor-30-youth-8gb-128gb-5g": {
+    "anchor": "honor-30-youth-beridzeg45-7075-6gb",
+    "records": [
+      "honor-30-youth-8gb-128gb-5g",
+      "honor-30-youth-aitoolbuzz-2854-8gb-64gb",
+      "honor-30-youth-allphones-2813-8gb-64gb-5g"
+    ]
+  },
+  "honor-30s-8gb-256gb-5g": {
+    "anchor": "honor-30s-beridzeg45-3347-6gb",
+    "records": [
+      "honor-30s-8gb-256gb-5g",
+      "honor-30s-aitoolbuzz-2859-8gb-128gb-5g",
+      "honor-30s-allphones-2795-8gb-128gb-5g",
+      "honor-30s-scrapegsma-33"
+    ]
+  },
+  "honor-50-se-12gb-256gb-5g": {
+    "anchor": "honor-50-se-beridzeg45-1377-8gb",
+    "records": [
+      "honor-50-se-12gb-256gb-5g",
+      "honor-50-se-aitoolbuzz-2874-12gb-128gb-5g",
+      "honor-50-se-allphones-2714-12gb-128gb-5g"
+    ]
+  },
+  "honor-5x-3gb-16gb-4g-lte": {
+    "anchor": "honor-5x-beridzeg45-2214-2gb",
+    "records": [
+      "honor-5x-3gb-16gb-4g-lte",
+      "honor-5x-allphones-2757-3gb-16gb-4g-lte"
+    ]
+  },
+  "honor-60-se": {
+    "anchor": "honor-60-se-beridzeg45-5518-8gb",
+    "records": [
+      "honor-60-se-12gb-256gb-5g",
+      "honor-60-se-aitoolbuzz-2882-12gb-128gb-5g",
+      "honor-60-se-allphones-2831-12gb-128gb-5g"
+    ]
+  },
+  "honor-80-12gb-8gb-5g": {
+    "anchor": "honor-80-beridzeg45-2231-8gb",
+    "records": [
+      "honor-80-12gb-8gb-5g",
+      "honor-80-allphones-2697-12gb-256gb-5g"
+    ]
+  },
+  "honor-80-gt-16gb-12gb-5g": {
+    "anchor": "honor-80-gt-beridzeg45-3897-12gb",
+    "records": [
+      "honor-80-gt-16gb-12gb-5g",
+      "honor-80-gt-allphones-2700-16gb-256gb-5g"
+    ]
+  },
+  "honor-80-se-12gb-256gb-5g": {
+    "anchor": "honor-80-se-beridzeg45-391-8gb",
+    "records": [
+      "honor-80-se-12gb-256gb-5g",
+      "honor-80-se-aitoolbuzz-2902-12gb-128gb-5g",
+      "honor-80-se-allphones-2696-12gb-256gb-5g"
+    ]
+  },
+  "honor-magic4-12gb-8gb-5g": {
+    "anchor": "honor-magic4-beridzeg45-710-8gb",
+    "records": [
+      "honor-magic4-12gb-8gb-5g",
+      "honor-magic4-allphones-2832-12gb-128gb-5g"
+    ]
+  },
+  "honor-magic4-lite-8gb-6gb-5g": {
+    "anchor": "honor-magic4-lite-beridzeg45-3247-6gb",
+    "records": [
+      "honor-magic4-lite-8gb-6gb-5g",
+      "honor-magic4-lite-allphones-2839-8gb-128gb-5g"
+    ]
+  },
+  "honor-magic5-pro-aitoolbuzz-2954-16gb-256gb": {
+    "anchor": "honor-magic-5-pro",
+    "records": [
+      "honor-magic5-pro-aitoolbuzz-2954-16gb-256gb",
+      "honor-magic5-pro-allphones-2854-16gb-256gb-5g"
+    ]
+  },
+  "honor-magic6-allphones-2678-16gb-256gb-5g": {
+    "anchor": "honor-magic6-beridzeg45-6422-12gb",
+    "records": [
+      "honor-magic6-aitoolbuzz-2956-16gb-256gb-5g",
+      "honor-magic6-allphones-2678-16gb-256gb-5g"
+    ]
+  },
+  "honor-magic7-pro-allphones-2690-16gb-256gb-5g": {
+    "anchor": "honor-magic-7-pro",
+    "records": [
+      "honor-magic7-pro-aitoolbuzz-2963-16gb-256gb-5g",
+      "honor-magic7-pro-allphones-2690-16gb-256gb-5g"
+    ]
+  },
+  "honor-play-30-plus": {
+    "anchor": "honor-play-30-plus-beridzeg45-1151-4gb",
+    "records": [
+      "honor-play-30-plus-8gb-128gb-5g",
+      "honor-play-30-plus-aitoolbuzz-2992-8gb-128gb-5g",
+      "honor-play-30-plus-allphones-2828-8gb-128gb-5g"
+    ]
+  },
+  "honor-play-40-plus": {
+    "anchor": "honor-play-40-plus-beridzeg45-5872-6gb",
+    "records": [
+      "honor-play-40-plus-8gb-256gb-5g",
+      "honor-play-40-plus-aitoolbuzz-2995-8gb-128gb-5g",
+      "honor-play-40-plus-allphones-2693-8gb-128gb-5g"
+    ]
+  },
+  "honor-play-5t-youth-8gb-128gb-4g-lte": {
+    "anchor": "honor-play-5t-youth-beridzeg45-6171-6gb",
+    "records": [
+      "honor-play-5t-youth-8gb-128gb-4g-lte",
+      "honor-play-5t-youth-aitoolbuzz-3000-8gb-128gb-4g-lte",
+      "honor-play-5t-youth-allphones-2710-8gb-128gb-4g-lte"
+    ]
+  },
+  "honor-v30-8gb-128gb-5g": {
+    "anchor": "honor-v30-beridzeg45-119-6gb",
+    "records": [
+      "honor-v30-8gb-128gb-5g",
+      "honor-v30-aitoolbuzz-3027-8gb-128gb-5g",
+      "honor-v30-allphones-2790-8gb-128gb-5g"
+    ]
+  },
+  "honor-x20": {
+    "anchor": "honor-x20-beridzeg45-390-6gb",
+    "records": [
+      "honor-x20-8gb-256gb-5g",
+      "honor-x20-aitoolbuzz-3049-8gb-128gb-5g",
+      "honor-x20-allphones-2722-8gb-128gb-5g"
+    ]
+  },
+  "honor-x20-se": {
+    "anchor": "honor-x20-se-beridzeg45-2226-6gb",
+    "records": [
+      "honor-x20-se-8gb-128gb-5g",
+      "honor-x20-se-aitoolbuzz-3050-8gb-128gb-5g",
+      "honor-x20-se-allphones-2717-8gb-128gb-5g"
+    ]
+  },
+  "honor-x30": {
+    "anchor": "honor-x30-beridzeg45-727-6gb",
+    "records": [
+      "honor-x30-aitoolbuzz-3051-12gb-128gb-5g",
+      "honor-x30-allphones-2829-12gb-128gb-5g"
+    ]
+  },
+  "honor-x30i": {
+    "anchor": "honor-x30i-beridzeg45-1048-6gb",
+    "records": [
+      "honor-x30i-8gb-256gb-5g",
+      "honor-x30i-aitoolbuzz-3053-8gb-128gb-5g",
+      "honor-x30i-allphones-2824-8gb-128gb-5g"
+    ]
+  },
+  "honor-x40": {
+    "anchor": "honor-x40-beridzeg45-3942-6gb",
+    "records": [
+      "honor-x40-aitoolbuzz-3054-12gb-128gb-5g",
+      "honor-x40-allphones-2849-12gb-128gb-5g"
+    ]
+  },
+  "honor-x40-gt-12gb-8gb-5g": {
+    "anchor": "honor-x40-gt-beridzeg45-1601-8gb",
+    "records": [
+      "honor-x40-gt-12gb-8gb-5g",
+      "honor-x40-gt-allphones-2692-12gb-256gb-5g"
+    ]
+  },
+  "honor-x40i": {
+    "anchor": "honor-x40i-beridzeg45-4641-8gb",
+    "records": [
+      "honor-x40i-12gb-256gb-5g",
+      "honor-x40i-aitoolbuzz-3057-12gb-128gb-5g",
+      "honor-x40i-allphones-2846-12gb-128gb-5g"
+    ]
+  },
+  "honor-x50-16gb-8gb-5g": {
+    "anchor": "honor-x50-beridzeg45-6374-8gb",
+    "records": [
+      "honor-x50-16gb-8gb-5g",
+      "honor-x50-allphones-2865-16gb-128gb-5g"
+    ]
+  },
+  "honor-x50-gt-16gb-12gb-5g": {
+    "anchor": "honor-x50-gt-beridzeg45-1163-12gb",
+    "records": [
+      "honor-x50-gt-16gb-12gb-5g",
+      "honor-x50-gt-allphones-2677-16gb-256gb-5g"
+    ]
+  },
+  "honor-x9a": {
+    "anchor": "honor-x9a-beridzeg45-3124-6gb",
+    "records": [
+      "honor-x9a-aitoolbuzz-3089-8gb-128gb-5g",
+      "honor-x9a-allphones-2703-8gb-128gb-5g"
+    ]
+  },
+  "htc-desire-828-dual-sim-3gb-32gb-4g-lte": {
+    "anchor": "htc-desire-828-dual-sim-beridzeg45-4422-2gb",
+    "records": [
+      "htc-desire-828-dual-sim-3gb-32gb-4g-lte",
+      "htc-desire-828-dual-sim-aitoolbuzz-3219-3gb-16gb-4g-lte",
+      "htc-desire-828-dual-sim-allphones-3149-3gb-16gb-4g-lte"
+    ]
+  },
+  "htc-u11-scrapegsma-3834": {
+    "anchor": "htc-u11",
+    "records": [
+      "htc-u11-6gb-128gb-4g-lte",
+      "htc-u11-aitoolbuzz-3389-6gb-64gb-4g-lte",
+      "htc-u11-allphones-2915-6gb-64gb-4g-lte",
+      "htc-u11-scrapegsma-3834"
+    ]
+  },
+  "huawei-enjoy-10s-8gb-128gb-4g-lte": {
+    "anchor": "huawei-enjoy-10s-beridzeg45-5036-6gb",
+    "records": [
+      "huawei-enjoy-10s-8gb-128gb-4g-lte",
+      "huawei-enjoy-10s-aitoolbuzz-3495-8gb-64gb-4g-lte",
+      "huawei-enjoy-10s-allphones-3536-8gb-64gb-4g-lte"
+    ]
+  },
+  "huawei-enjoy-20-5g-6gb-128gb-5g": {
+    "anchor": "huawei-enjoy-20-5g-beridzeg45-4741-4gb",
+    "records": [
+      "huawei-enjoy-20-5g-6gb-128gb-5g",
+      "huawei-enjoy-20-5g-aitoolbuzz-3496-6gb-64gb-5g",
+      "huawei-enjoy-20-5g-allphones-3246-6gb-64gb-5g"
+    ]
+  },
+  "huawei-enjoy-20-plus-5g-8gb-128gb-5g": {
+    "anchor": "huawei-enjoy-20-plus-5g-beridzeg45-987-6gb",
+    "records": [
+      "huawei-enjoy-20-plus-5g-8gb-128gb-5g",
+      "huawei-enjoy-20-plus-5g-aitoolbuzz-3497-8gb-128gb-5g",
+      "huawei-enjoy-20-plus-5g-allphones-3247-8gb-128gb-5g"
+    ]
+  },
+  "huawei-enjoy-20-se-8gb-128gb-4g-lte": {
+    "anchor": "huawei-enjoy-20-se-beridzeg45-2500-4gb",
+    "records": [
+      "huawei-enjoy-20-se-8gb-128gb-4g-lte",
+      "huawei-enjoy-20-se-aitoolbuzz-3499-8gb-128gb-4g-lte",
+      "huawei-enjoy-20-se-allphones-3572-8gb-128gb-4g-lte"
+    ]
+  },
+  "huawei-enjoy-9s-6gb-128gb-4g-lte": {
+    "anchor": "huawei-enjoy-9s-beridzeg45-5636-4gb",
+    "records": [
+      "huawei-enjoy-9s-6gb-128gb-4g-lte",
+      "huawei-enjoy-9s-aitoolbuzz-3515-6gb-64gb-4g-lte",
+      "huawei-enjoy-9s-allphones-3526-6gb-64gb-4g-lte"
+    ]
+  },
+  "huawei-mate-40-rs-porsche-design-12gb-512gb-5g": {
+    "anchor": "huawei-mate-40-rs-porsche-design-beridzeg45-1771-8gb",
+    "records": [
+      "huawei-mate-40-rs-porsche-design-12gb-512gb-5g",
+      "huawei-mate-40-rs-porsche-design-allphones-3570-12gb-256gb-5g"
+    ]
+  },
+  "huawei-nova-4e-8gb-128gb-4g-lte": {
+    "anchor": "huawei-nova-4e-beridzeg45-2200-4gb",
+    "records": [
+      "huawei-nova-4e-8gb-128gb-4g-lte",
+      "huawei-nova-4e-allphones-3529-8gb-128gb-4g-lte"
+    ]
+  },
+  "huawei-p-smart-2019-6gb-128gb-4g-lte": {
+    "anchor": "huawei-p-smart-plus-2019-beridzeg45-6476-3gb",
+    "records": [
+      "huawei-p-smart-2019-6gb-128gb-4g-lte",
+      "huawei-p-smart-plus-2019-aitoolbuzz-3736-6gb-64gb-4g-lte",
+      "huawei-p-smart-plus-2019-allphones-3506-6gb-64gb-4g-lte"
+    ]
+  },
+  "huawei-p-smart-2019-allphones-3516-4gb-32gb-4g-lte": {
+    "anchor": "huawei-p-smart-2019-beridzeg45-3181-3gb",
+    "records": [
+      "huawei-p-smart-2019-aitoolbuzz-3730-4gb-32gb-4g-lte",
+      "huawei-p-smart-2019-allphones-3516-4gb-32gb-4g-lte"
+    ]
+  },
+  "huawei-p30-lite-8gb-256gb-4g-lte": {
+    "anchor": "huawei-p30-lite-4gb-128gb-4g",
+    "records": [
+      "huawei-p30-lite-8gb-256gb-4g-lte",
+      "huawei-p30-lite-aitoolbuzz-3744-8gb-64gb-4g-lte",
+      "huawei-p30-lite-allphones-3530-8gb-64gb-4g-lte"
+    ]
+  },
+  "huawei-p40-4g-8gb-128gb-4g-lte": {
+    "anchor": "huawei-p40-4g-beridzeg45-1424-4gb",
+    "records": [
+      "huawei-p40-4g-8gb-128gb-4g-lte",
+      "huawei-p40-4g-aitoolbuzz-3748-8gb-128gb-4g-lte",
+      "huawei-p40-4g-allphones-3576-8gb-128gb-4g-lte"
+    ]
+  },
+  "infinix-hot-10-4gb-128gb-4g": {
+    "anchor": "infinix-hot-10-beridzeg45-153-3gb",
+    "records": [
+      "infinix-hot-10-4gb-128gb-4g",
+      "infinix-hot-10-4gb-ram-64gb-4gb-64gb-4g-lte"
+    ]
+  },
+  "infinix-hot-10-allphones-1286-6gb-64gb-4g-lte": {
+    "anchor": "infinix-hot-10-beridzeg45-153-3gb",
+    "records": [
+      "infinix-hot-10-aitoolbuzz-4034-6gb-64gb-4g-lte",
+      "infinix-hot-10-allphones-1286-6gb-64gb-4g-lte"
+    ]
+  },
+  "infinix-hot-12-6gb-128gb-4g": {
+    "anchor": "infinix-hot-12-beridzeg45-2643-4gb",
+    "records": [
+      "infinix-hot-12-6gb-128gb-4g",
+      "infinix-hot-12-aitoolbuzz-4046-6gb-128gb-4g-lte",
+      "infinix-hot-12-allphones-1317-6gb-128gb-4g-lte"
+    ]
+  },
+  "infinix-hot-12i-4gb-64gb-4g": {
+    "anchor": "infinix-hot-12i-beridzeg45-3184-2gb",
+    "records": [
+      "infinix-hot-12i-4gb-64gb-4g",
+      "infinix-hot-12i-4gb-64gb-4g-lte",
+      "infinix-hot-12i-aitoolbuzz-4050-4gb-64gb-4g-lte",
+      "infinix-hot-12i-allphones-1314-4gb-64gb-4g-lte"
+    ]
+  },
+  "infinix-hot-20-allphones-1913-8gb-128gb-4g-lte": {
+    "anchor": "infinix-hot-20-beridzeg45-7093-4gb",
+    "records": [
+      "infinix-hot-20-aitoolbuzz-4051-8gb-128gb-4g-lte",
+      "infinix-hot-20-allphones-1913-8gb-128gb-4g-lte"
+    ]
+  },
+  "infinix-hot-20i-allphones-1332-6gb-64gb-4g-lte": {
+    "anchor": "infinix-hot-20i-beridzeg45-3321-2gb",
+    "records": [
+      "infinix-hot-20i-aitoolbuzz-4054-6gb-64gb-4g-lte",
+      "infinix-hot-20i-allphones-1332-6gb-64gb-4g-lte"
+    ]
+  },
+  "infinix-hot-9-play-4gb-64gb-4g": {
+    "anchor": "infinix-hot-9-play-beridzeg45-2233-2gb",
+    "records": [
+      "infinix-hot-9-play-4gb-64gb-4g",
+      "infinix-hot-9-play-allphones-855-4gb-32gb-4g-lte"
+    ]
+  },
+  "infinix-hot-9-scrapegsma-135": {
+    "anchor": "infinix-hot-9-beridzeg45-6034-2gb",
+    "records": [
+      "infinix-hot-9-aitoolbuzz-4079-4gb-32gb-4g-lte",
+      "infinix-hot-9-allphones-851-4gb-32gb-4g-lte",
+      "infinix-hot-9-scrapegsma-135"
+    ]
+  },
+  "infinix-note-10-6gb-128gb-4g": {
+    "anchor": "infinix-note-10-beridzeg45-2358-4gb",
+    "records": [
+      "infinix-note-10-6gb-128gb-4g",
+      "infinix-note-10-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "infinix-note-10-aitoolbuzz-4084-6gb-64gb-4g-lte",
+      "infinix-note-10-allphones-1297-6gb-64gb-4g-lte"
+    ]
+  },
+  "infinix-note-10-pro-8gb-6gb-4g-lte": {
+    "anchor": "infinix-note-10-pro-beridzeg45-3794-6gb",
+    "records": [
+      "infinix-note-10-pro-8gb-6gb-4g-lte",
+      "infinix-note-10-pro-allphones-1298-8gb-64gb-4g-lte"
+    ]
+  },
+  "infinix-note-11-allphones-1308-6gb-64gb-4g-lte": {
+    "anchor": "infinix-note-11-beridzeg45-354-4gb",
+    "records": [
+      "infinix-note-11-aitoolbuzz-4087-6gb-64gb-4g-lte",
+      "infinix-note-11-allphones-1308-6gb-64gb-4g-lte"
+    ]
+  },
+  "infinix-note-12-vip-8gb-4gb-4g-lte": {
+    "anchor": "infinix-note-12-vip-beridzeg45-1761-4gb",
+    "records": [
+      "infinix-note-12-vip-8gb-4gb-4g-lte",
+      "infinix-note-12-vip-allphones-1321-8gb-128gb-4g-lte"
+    ]
+  },
+  "infinix-note-12i-2022-6gb-4gb-4g-lte": {
+    "anchor": "infinix-note-12i-2022-beridzeg45-1607-4gb",
+    "records": [
+      "infinix-note-12i-2022-6gb-4gb-4g-lte",
+      "infinix-note-12i-2022-allphones-1330-6gb-64gb-4g-lte"
+    ]
+  },
+  "infinix-note-30-vip-12gb-256gb-5g": {
+    "anchor": "infinix-note-30-vip-beridzeg45-3054-8gb",
+    "records": [
+      "infinix-note-30-vip-12gb-256gb-5g",
+      "infinix-note-30-vip-aitoolbuzz-4105-12gb-256gb-5g",
+      "infinix-note-30-vip-allphones-1927-12gb-256gb-5g"
+    ]
+  },
+  "infinix-note-5-4gb-64gb-4g-lte": {
+    "anchor": "infinix-note-5-beridzeg45-4769-3gb",
+    "records": [
+      "infinix-note-5-4gb-64gb-4g-lte",
+      "infinix-note-5-aitoolbuzz-4116-4gb-32gb-4g-lte",
+      "infinix-note-5-allphones-829-4gb-32gb-4g-lte",
+      "infinix-note-5-scrapegsma-4478"
+    ]
+  },
+  "infinix-note-7-4gb-64gb-4g": {
+    "anchor": "infinix-note-7-scrapegsma-132",
+    "records": [
+      "infinix-note-7-4gb-64gb-4g",
+      "infinix-note-7-4gb-64gb-4g-lte"
+    ]
+  },
+  "infinix-s5-6gb-128gb-4g-lte": {
+    "anchor": "infinix-s5-beridzeg45-367-4gb",
+    "records": [
+      "infinix-s5-6gb-128gb-4g-lte",
+      "infinix-s5-aitoolbuzz-4131-6gb-64gb-4g-lte",
+      "infinix-s5-allphones-843-6gb-64gb-4g-lte"
+    ]
+  },
+  "infinix-s5-lite-scrapegsma-138": {
+    "anchor": "infinix-s5-lite-beridzeg45-4597-3gb",
+    "records": [
+      "infinix-s5-lite-4gb-64gb-4g-lte",
+      "infinix-s5-lite-aitoolbuzz-4132-4gb-32gb-4g-lte",
+      "infinix-s5-lite-allphones-847-4gb-32gb-4g-lte",
+      "infinix-s5-lite-scrapegsma-138"
+    ]
+  },
+  "infinix-smart-5-3gb-64gb-4g": {
+    "anchor": "infinix-smart-5-beridzeg45-6489-2gb",
+    "records": [
+      "infinix-smart-5-3gb-64gb-4g",
+      "infinix-smart-5-allphones-856-3gb-32gb-4g-lte"
+    ]
+  },
+  "infinix-smart-6-3gb-64gb-4g": {
+    "anchor": "infinix-smart-6-beridzeg45-1842-2gb",
+    "records": [
+      "infinix-smart-6-3gb-64gb-4g",
+      "infinix-smart-6-allphones-1307-3gb-32gb-4g-lte"
+    ]
+  },
+  "infinix-smart-7-4gb-64gb-4g": {
+    "anchor": "infinix-smart-7-beridzeg45-3941-3gb",
+    "records": [
+      "infinix-smart-7-4gb-64gb-4g",
+      "infinix-smart-7-allphones-1917-4gb-64gb-4g-lte"
+    ]
+  },
+  "infinix-smart-8-4gb-64gb-4g": {
+    "anchor": "infinix-smart-8-beridzeg45-1631-3gb",
+    "records": [
+      "infinix-smart-8-4gb-128gb-4g-lte",
+      "infinix-smart-8-4gb-64gb-4g",
+      "infinix-smart-8-aitoolbuzz-4151-4gb-64gb-4g-lte",
+      "infinix-smart-8-allphones-1932-4gb-64gb-4g-lte"
+    ]
+  },
+  "iqoo": {
+    "anchor": "vivo-iqoo-beridzeg45-4651-6gb",
+    "records": [
+      "vivo-iqoo-12gb-256gb-4g-lte",
+      "vivo-iqoo-aitoolbuzz-11932-12gb-128gb-4g-lte",
+      "vivo-iqoo-allphones-7761-12gb-128gb-4g-lte",
+      "vivo-iqoo-scrapegsma-9887"
+    ]
+  },
+  "iqoo-3-5g": {
+    "anchor": "vivo-iqoo-3-5g-beridzeg45-6616-6gb",
+    "records": [
+      "vivo-iqoo-3-5g-allphones-7787-12gb-128gb-5g",
+      "vivo-iqoo-3-5g-scrapegsma-755"
+    ]
+  },
+  "iqoo-neo": {
+    "anchor": "vivo-iqoo-neo-beridzeg45-2887-6gb",
+    "records": [
+      "vivo-iqoo-neo-8gb-128gb-4g-lte",
+      "vivo-iqoo-neo-aitoolbuzz-11953-8gb-64gb-4g-lte",
+      "vivo-iqoo-neo-allphones-7772-8gb-64gb-4g-lte",
+      "vivo-iqoo-neo-scrapegsma-778"
+    ]
+  },
+  "iqoo-neo-855": {
+    "anchor": "vivo-iqoo-neo-855-beridzeg45-59-6gb",
+    "records": [
+      "vivo-iqoo-neo-855-8gb-256gb-4g-lte",
+      "vivo-iqoo-neo-855-aitoolbuzz-11958-8gb-64gb-4g-lte",
+      "vivo-iqoo-neo-855-allphones-7673-8gb-64gb-4g-lte",
+      "vivo-iqoo-neo-855-scrapegsma-765"
+    ]
+  },
+  "iqoo-neo-855-racing": {
+    "anchor": "vivo-iqoo-neo-855-racing-beridzeg45-2332-8gb",
+    "records": [
+      "vivo-iqoo-neo-855-racing-12gb-128gb-4g-lte",
+      "vivo-iqoo-neo-855-racing-allphones-7783-12gb-128gb-4g-lte",
+      "vivo-iqoo-neo-855-racing-scrapegsma-759"
+    ]
+  },
+  "iqoo-neo3-5g": {
+    "anchor": "vivo-iqoo-neo3-5g-beridzeg45-1229-6gb",
+    "records": [
+      "vivo-iqoo-neo3-5g-allphones-7794-12gb-128gb-5g",
+      "vivo-iqoo-neo3-5g-scrapegsma-748"
+    ]
+  },
+  "iqoo-pro": {
+    "anchor": "vivo-iqoo-pro-beridzeg45-5785-8gb",
+    "records": [
+      "vivo-iqoo-pro-12gb-128gb-4g-lte",
+      "vivo-iqoo-pro-allphones-7778-12gb-128gb-4g-lte",
+      "vivo-iqoo-pro-scrapegsma-774"
+    ]
+  },
+  "iqoo-pro-5g": {
+    "anchor": "vivo-iqoo-pro-5g-beridzeg45-6260-8gb",
+    "records": [
+      "vivo-iqoo-pro-5g-12gb-256gb-5g",
+      "vivo-iqoo-pro-5g-allphones-7663-12gb-128gb-5g",
+      "vivo-iqoo-pro-5g-scrapegsma-773"
+    ]
+  },
+  "k1": {
+    "anchor": "oppo-k1-beridzeg45-2219-4gb",
+    "records": [
+      "oppo-k1-6gb-64gb-4g-lte",
+      "oppo-k1-6gb-ram-64gb-6gb-64gb-4g-lte",
+      "oppo-k1-aitoolbuzz-7645-6gb-64gb-4g-lte",
+      "oppo-k1-allphones-6037-6gb-64gb-4g-lte",
+      "oppo-k1-scrapegsma-6960"
+    ]
+  },
+  "k10-note": {
+    "anchor": "lenovo-k10-note-beridzeg45-252-4gb",
+    "records": [
+      "lenovo-k10-note-6gb-128gb",
+      "lenovo-k10-note-6gb-128gb-4g-lte",
+      "lenovo-k10-note-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "lenovo-k10-note-aitoolbuzz-4613-6gb-64gb-4g-lte",
+      "lenovo-k10-note-allphones-3859-6gb-64gb-4g-lte",
+      "lenovo-k10-note-scrapegsma-162"
+    ]
+  },
+  "k10-pro": {
+    "anchor": "oppo-k10-pro-beridzeg45-658-8gb",
+    "records": [
+      "oppo-k10-pro-12gb-8gb-5g",
+      "oppo-k10-pro-allphones-6129-12gb-128gb-5g"
+    ]
+  },
+  "k11x": {
+    "anchor": "oppo-k11x-beridzeg45-281-8gb",
+    "records": [
+      "oppo-k11x-12gb-8gb-5g",
+      "oppo-k11x-allphones-6156-12gb-128gb-5g"
+    ]
+  },
+  "k13-pro": {
+    "anchor": "lenovo-k13-pro-beridzeg45-4623-4gb",
+    "records": [
+      "lenovo-k13-pro-6gb-128gb",
+      "lenovo-k13-pro-6gb-4gb-4g-lte",
+      "lenovo-k13-pro-allphones-3654-6gb-64gb-4g-lte"
+    ]
+  },
+  "k5-note": {
+    "anchor": "lenovo-k5-note-beridzeg45-932-3gb",
+    "records": [
+      "lenovo-k5-note",
+      "lenovo-k5-note-4gb-32gb-4g-lte",
+      "lenovo-k5-note-allphones-3812-4gb-32gb-4g-lte",
+      "lenovo-k5-note-scrapegsma-4788"
+    ]
+  },
+  "k6-note": {
+    "anchor": "lenovo-k6-note-beridzeg45-6993-3gb",
+    "records": [
+      "lenovo-k6-note",
+      "lenovo-k6-note-4gb-32gb-4g-lte",
+      "lenovo-k6-note-aitoolbuzz-4632-4gb-32gb-4g-lte",
+      "lenovo-k6-note-allphones-3668-4gb-32gb-4g-lte",
+      "lenovo-k6-note-scrapegsma-4768"
+    ]
+  },
+  "k8-note": {
+    "anchor": "lenovo-k8-note-beridzeg45-3236-3gb",
+    "records": [
+      "lenovo-k8-note-4gb-64gb-4g-lte",
+      "lenovo-k8-note-aitoolbuzz-4636-4gb-32gb-4g-lte",
+      "lenovo-k8-note-allphones-3829-4gb-32gb-4g-lte",
+      "lenovo-k8-note-scrapegsma-4756"
+    ]
+  },
+  "k8-plus": {
+    "anchor": "lenovo-k8-plus-beridzeg45-5661-3gb",
+    "records": [
+      "lenovo-k8-plus-4gb-32gb-4g-lte",
+      "lenovo-k8-plus-aitoolbuzz-4637-4gb-32gb-4g-lte",
+      "lenovo-k8-plus-allphones-3831-4gb-32gb-4g-lte",
+      "lenovo-k8-plus-scrapegsma-4754"
+    ]
+  },
+  "k80": {
+    "anchor": "lenovo-k80-beridzeg45-6881-2gb",
+    "records": [
+      "lenovo-k80",
+      "lenovo-k80-4gb-64gb-4g-lte",
+      "lenovo-k80-aitoolbuzz-4638-4gb-32gb-4g-lte",
+      "lenovo-k80-allphones-3692-4gb-32gb-4g-lte",
+      "lenovo-k80-scrapegsma-4809"
+    ]
+  },
+  "k9-pro": {
+    "anchor": "oppo-k9-pro-beridzeg45-3175-8gb",
+    "records": [
+      "oppo-k9-pro-12gb-256gb-5g",
+      "oppo-k9-pro-aitoolbuzz-7664-12gb-128gb-5g",
+      "oppo-k9-pro-allphones-5909-12gb-128gb-5g"
+    ]
+  },
+  "lava-z10": {
+    "anchor": "lava-z10-beridzeg45-3821-2gb",
+    "records": [
+      "lava-z10",
+      "lava-z10-aitoolbuzz-4507-3gb-16gb-4g-lte",
+      "lava-z10-scrapegsma-4626"
+    ]
+  },
+  "le-max-2": {
+    "anchor": "leeco-le-max-2-beridzeg45-1170-4gb",
+    "records": [
+      "leeco-le-max-2-aitoolbuzz-4532-6gb",
+      "leeco-le-max-2-scrapegsma-4730"
+    ]
+  },
+  "le-pro3-elite": {
+    "anchor": "leeco-le-pro3-elite-beridzeg45-3081-4gb",
+    "records": [
+      "leeco-le-pro3-elite-aitoolbuzz-4534-6gb",
+      "leeco-le-pro3-elite-scrapegsma-4727"
+    ]
+  },
+  "lenovo-k5-play-3gb-32gb-4g-lte": {
+    "anchor": "lenovo-k5-play-beridzeg45-2065-2gb",
+    "records": [
+      "lenovo-k5-play-3gb-32gb-4g-lte",
+      "lenovo-k5-play-aitoolbuzz-4628-3gb-16gb-4g-lte",
+      "lenovo-k5-play-allphones-3838-3gb-16gb-4g-lte"
+    ]
+  },
+  "lenovo-z6-pro-scrapegsma-170": {
+    "anchor": "lenovo-z6-pro-beridzeg45-5059-6gb",
+    "records": [
+      "lenovo-z6-pro-12gb-512gb-4g-lte",
+      "lenovo-z6-pro-aitoolbuzz-4780-12gb-128gb-4g-lte",
+      "lenovo-z6-pro-allphones-3851-12gb-128gb-4g-lte",
+      "lenovo-z6-pro-scrapegsma-170"
+    ]
+  },
+  "lg-k11-plus-3gb-64gb-4g": {
+    "anchor": "lg-k11-plus-beridzeg45-959-2gb",
+    "records": [
+      "lg-k11-plus-3gb-32gb-4g-lte",
+      "lg-k11-plus-3gb-64gb-4g",
+      "lg-k11-plus-aitoolbuzz-5045-3gb-16gb-4g-lte",
+      "lg-k11-plus-allphones-4497-3gb-16gb-4g-lte"
+    ]
+  },
+  "lg-k40-3gb-32gb-4g-lte": {
+    "anchor": "lg-k40-beridzeg45-4603-2gb",
+    "records": [
+      "lg-k40-3gb-32gb-4g-lte",
+      "lg-k40-aitoolbuzz-5056-3gb-32gb-4g-lte",
+      "lg-k40-allphones-3880-3gb-32gb-4g-lte",
+      "lg-k40-scrapegsma-4928"
+    ]
+  },
+  "lg-k40s-scrapegsma-189": {
+    "anchor": "lg-k40s-beridzeg45-5144-2gb",
+    "records": [
+      "lg-k40s-3gb-32gb-4g-lte",
+      "lg-k40s-aitoolbuzz-5057-3gb-32gb-4g-lte",
+      "lg-k40s-allphones-3891-3gb-32gb-4g-lte",
+      "lg-k40s-scrapegsma-189"
+    ]
+  },
+  "lg-q-stylus-4gb-64gb-4g-lte": {
+    "anchor": "lg-q-stylus-beridzeg45-5104-3gb",
+    "records": [
+      "lg-q-stylus-4gb-64gb-4g-lte",
+      "lg-q-stylus-aitoolbuzz-5311-4gb-32gb-4g-lte",
+      "lg-q-stylus-allphones-4495-4gb-32gb-4g-lte",
+      "lg-q-stylus-scrapegsma-4939"
+    ]
+  },
+  "lg-q6-3gb-32gb-4g": {
+    "anchor": "lg-q6-beridzeg45-5885-2gb",
+    "records": [
+      "lg-q6-3gb-32gb-4g",
+      "lg-q6-3gb-32gb-4g-lte"
+    ]
+  },
+  "lg-q6-4gb-64gb-4g-lte": {
+    "anchor": "lg-q6-beridzeg45-5885-2gb",
+    "records": [
+      "lg-q6-4gb-64gb-4g-lte",
+      "lg-q6-aitoolbuzz-5315-4gb-16gb-4g-lte",
+      "lg-q6-allphones-4481-4gb-16gb-4g-lte",
+      "lg-q6-scrapegsma-4951"
+    ]
+  },
+  "lg-q7-allphones-4493-4gb-32gb-4g-lte": {
+    "anchor": "lg-q7-beridzeg45-5904-3gb",
+    "records": [
+      "lg-q7-aitoolbuzz-5318-4gb-32gb-4g-lte",
+      "lg-q7-allphones-4493-4gb-32gb-4g-lte"
+    ]
+  },
+  "lg-stylus-2-plus-3gb-16gb-4g": {
+    "anchor": "lg-stylus-2-plus-beridzeg45-6373-2gb",
+    "records": [
+      "lg-stylus-2-plus-3gb-16gb-4g",
+      "lg-stylus-2-plus-3gb-16gb-4g-lte",
+      "lg-stylus-2-plus-3gb-32gb-4g-lte",
+      "lg-stylus-2-plus-aitoolbuzz-5345-3gb-16gb-4g-lte",
+      "lg-stylus-2-plus-allphones-4472-3gb-16gb-4g-lte",
+      "lg-stylus-2-plus-scrapegsma-4978"
+    ]
+  },
+  "lg-w30-scrapegsma-192": {
+    "anchor": "lg-w30-beridzeg45-1211-3gb",
+    "records": [
+      "lg-w30-4gb-64gb-4g-lte",
+      "lg-w30-aitoolbuzz-5414-4gb-32gb-4g-lte",
+      "lg-w30-allphones-3888-4gb-32gb-4g-lte",
+      "lg-w30-scrapegsma-192"
+    ]
+  },
+  "m3s": {
+    "anchor": "meizu-m3s-beridzeg45-4317-2gb",
+    "records": [
+      "meizu-m3s-3gb-32gb-4g-lte",
+      "meizu-m3s-aitoolbuzz-5567-3gb",
+      "meizu-m3s-allphones-1598-3gb-16gb-4g-lte",
+      "meizu-m3s-scrapegsma-5586"
+    ]
+  },
+  "m6t": {
+    "anchor": "meizu-m6t-beridzeg45-506-3gb",
+    "records": [
+      "meizu-m6t-4gb-64gb-4g",
+      "meizu-m6t-4gb-64gb-4g-lte",
+      "meizu-m6t-aitoolbuzz-5576-4gb",
+      "meizu-m6t-allphones-2375-4gb-32gb-4g-lte",
+      "meizu-m6t-scrapegsma-5562"
+    ]
+  },
+  "mate-10-pro": {
+    "anchor": "huawei-mate-10-pro-beridzeg45-2778-4gb",
+    "records": [
+      "huawei-mate-10-pro-6gb-128gb-4g",
+      "huawei-mate-10-pro-6gb-128gb-4g-lte",
+      "huawei-mate-10-pro-6gb-64gb-4g-lte",
+      "huawei-mate-10-pro-aitoolbuzz-3552-6gb-64gb-4g-lte",
+      "huawei-mate-10-pro-allphones-3501-6gb-64gb-4g-lte",
+      "huawei-mate-10-pro-scrapegsma-4132"
+    ]
+  },
+  "mate-20-pro": {
+    "anchor": "huawei-mate-20-pro",
+    "records": [
+      "huawei-mate-20-pro-8gb-256gb-4g-lte",
+      "huawei-mate-20-pro-8gb-ram-256gb-8gb-256gb-4g-lte",
+      "huawei-mate-20-pro-aitoolbuzz-3555-8gb-128gb-4g-lte",
+      "huawei-mate-20-pro-allphones-3512-8gb-128gb-4g-lte",
+      "huawei-mate-20-pro-scrapegsma-4104"
+    ]
+  },
+  "mate-30": {
+    "anchor": "huawei-mate-30-beridzeg45-2088-6gb",
+    "records": [
+      "huawei-mate-30-8gb-128gb-4g-lte",
+      "huawei-mate-30-aitoolbuzz-3559-8gb-128gb-4g-lte",
+      "huawei-mate-30-allphones-3265-8gb-128gb-4g-lte",
+      "huawei-mate-30-scrapegsma-102"
+    ]
+  },
+  "mate-8": {
+    "anchor": "huawei-mate-8-beridzeg45-5826-3gb",
+    "records": [
+      "huawei-mate-8-4gb-128gb-4g-lte",
+      "huawei-mate-8-4gb-64gb-4g",
+      "huawei-mate-8-aitoolbuzz-3585-4gb-32gb-4g-lte",
+      "huawei-mate-8-allphones-3286-4gb-32gb-4g-lte",
+      "huawei-mate-8-scrapegsma-4179"
+    ]
+  },
+  "mate-9-pro": {
+    "anchor": "huawei-mate-9-pro-beridzeg45-6415-4gb",
+    "records": [
+      "huawei-mate-9-pro-6gb-128gb-4g-lte",
+      "huawei-mate-9-pro-aitoolbuzz-3588-6gb-64gb-4g-lte",
+      "huawei-mate-9-pro-allphones-3479-6gb-64gb-4g-lte",
+      "huawei-mate-9-pro-scrapegsma-4157"
+    ]
+  },
+  "meizu-e2-4gb-64gb-4g-lte": {
+    "anchor": "meizu-e2-beridzeg45-4677-2gb",
+    "records": [
+      "meizu-e2-4gb-64gb-4g-lte",
+      "meizu-e2-allphones-1611-4gb-16gb-4g-lte",
+      "meizu-e2-scrapegsma-5573"
+    ]
+  },
+  "mi-10-lite-5g": {
+    "anchor": "xiaomi-mi-10-lite-5g-beridzeg45-6510-6gb",
+    "records": [
+      "xiaomi-mi-10-lite-5g-allphones-8296-8gb-64gb-5g",
+      "xiaomi-mi-10-lite-5g-scrapegsma-812"
+    ]
+  },
+  "mi-10-youth-5g": {
+    "anchor": "xiaomi-mi-10-youth-5g-beridzeg45-3373-6gb",
+    "records": [
+      "xiaomi-mi-10-youth-5g-allphones-8297-8gb-64gb-5g",
+      "xiaomi-mi-10-youth-5g-scrapegsma-811"
+    ]
+  },
+  "mi-8": {
+    "anchor": "xiaomi-mi-8",
+    "records": [
+      "xiaomi-mi-8-8gb-256gb-4g-lte",
+      "xiaomi-mi-8-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "xiaomi-mi-8-aitoolbuzz-12774-8gb-64gb-4g-lte",
+      "xiaomi-mi-8-allphones-8249-8gb-64gb-4g-lte",
+      "xiaomi-mi-8-scrapegsma-10179"
+    ]
+  },
+  "mi-8-pro": {
+    "anchor": "xiaomi-mi-8-pro-beridzeg45-3195-6gb",
+    "records": [
+      "xiaomi-mi-8-pro-8gb-128gb-4g-lte",
+      "xiaomi-mi-8-pro-aitoolbuzz-12777-8gb-128gb-4g-lte",
+      "xiaomi-mi-8-pro-allphones-8260-8gb-128gb-4g-lte",
+      "xiaomi-mi-8-pro-scrapegsma-10168"
+    ]
+  },
+  "mi-9-explorer": {
+    "anchor": "xiaomi-mi-9-explorer-beridzeg45-812-8gb",
+    "records": [
+      "xiaomi-mi-9-explorer-12gb-256gb-4g-lte",
+      "xiaomi-mi-9-explorer-aitoolbuzz-12780-12gb-256gb-4g-lte",
+      "xiaomi-mi-9-explorer-allphones-8158-12gb-256gb-4g-lte",
+      "xiaomi-mi-9-explorer-scrapegsma-10159"
+    ]
+  },
+  "mi-a2-lite-redmi-6-pro": {
+    "anchor": "xiaomi-mi-a2-lite-beridzeg45-1908-3gb",
+    "records": [
+      "xiaomi-mi-a2-lite-aitoolbuzz-12790-4gb-32gb-4g-lte",
+      "xiaomi-mi-a2-lite-allphones-8256-4gb-32gb-4g-lte",
+      "xiaomi-mi-a2-lite-redmi-6-pro-4gb-64gb-4g-lte",
+      "xiaomi-mi-a2-lite-redmi-6-pro-scrapegsma-10172"
+    ]
+  },
+  "mi-a2-mi-6x": {
+    "anchor": "xiaomi-mi-a2-beridzeg45-167-4gb",
+    "records": [
+      "xiaomi-mi-a2-aitoolbuzz-12789-6gb-32gb-4g-lte",
+      "xiaomi-mi-a2-allphones-8257-6gb-32gb-4g-lte",
+      "xiaomi-mi-a2-mi-6x-6gb-128gb-4g-lte",
+      "xiaomi-mi-a2-mi-6x-scrapegsma-10171"
+    ]
+  },
+  "mi-cc9": {
+    "anchor": "xiaomi-mi-cc9-beridzeg45-3806-6gb",
+    "records": [
+      "xiaomi-mi-cc9-8gb-256gb-4g-lte",
+      "xiaomi-mi-cc9-aitoolbuzz-12792-8gb-64gb-4g-lte",
+      "xiaomi-mi-cc9-allphones-8170-8gb-64gb-4g-lte",
+      "xiaomi-mi-cc9-scrapegsma-845"
+    ]
+  },
+  "mi-max-3": {
+    "anchor": "xiaomi-mi-max-3-beridzeg45-2159-4gb",
+    "records": [
+      "xiaomi-mi-max-3-6gb-128gb-4g-lte",
+      "xiaomi-mi-max-3-aitoolbuzz-12797-6gb-64gb-4g-lte",
+      "xiaomi-mi-max-3-allphones-8255-6gb-64gb-4g-lte",
+      "xiaomi-mi-max-3-scrapegsma-10173"
+    ]
+  },
+  "micromax-in-1-6gb-ram-128gb-6gb-128gb-4g-lte": {
+    "anchor": "micromax-in-1-beridzeg45-806-4gb",
+    "records": [
+      "micromax-in-1-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "micromax-in-1-allphones-2009-6gb-64gb-4g-lte"
+    ]
+  },
+  "moto-e6-plus": {
+    "anchor": "motorola-moto-e6-plus-beridzeg45-521-2gb",
+    "records": [
+      "motorola-moto-e6-plus-4gb-64gb-4g",
+      "motorola-moto-e6-plus-4gb-64gb-4g-lte",
+      "motorola-moto-e6-plus-aitoolbuzz-6221-4gb-32gb-4g-lte",
+      "motorola-moto-e6-plus-allphones-5075-4gb-32gb-4g-lte",
+      "motorola-moto-e6-plus-scrapegsma-304"
+    ]
+  },
+  "moto-g4-plus": {
+    "anchor": "motorola-moto-g4-plus-beridzeg45-3713-2gb",
+    "records": [
+      "motorola-moto-g4-plus-4gb-64gb-4g-lte",
+      "motorola-moto-g4-plus-allphones-5048-4gb-16gb-4g-lte",
+      "motorola-moto-g4-plus-scrapegsma-5979"
+    ]
+  },
+  "moto-g5": {
+    "anchor": "motorola-moto-g5-beridzeg45-6204-2gb",
+    "records": [
+      "motorola-moto-g5",
+      "motorola-moto-g5-3gb-16gb-4g-lte",
+      "motorola-moto-g5-3gb-32gb-4g-lte",
+      "motorola-moto-g5-aitoolbuzz-6292-3gb-16gb-4g-lte",
+      "motorola-moto-g5-allphones-5055-3gb-16gb-4g-lte",
+      "motorola-moto-g5-scrapegsma-5972"
+    ]
+  },
+  "moto-g5-plus": {
+    "anchor": "motorola-moto-g5-plus-beridzeg45-5457-2gb",
+    "records": [
+      "motorola-moto-g5-plus",
+      "motorola-moto-g5-plus-4gb-32gb-4g-lte",
+      "motorola-moto-g5-plus-4gb-64gb-4g-lte",
+      "motorola-moto-g5-plus-aitoolbuzz-6293-4gb-32gb-4g-lte",
+      "motorola-moto-g5-plus-allphones-5056-4gb-32gb-4g-lte",
+      "motorola-moto-g5-plus-scrapegsma-5971"
+    ]
+  },
+  "moto-g5s": {
+    "anchor": "motorola-moto-g5s-beridzeg45-6716-3gb",
+    "records": [
+      "motorola-moto-g5s-4gb-32gb-4g-lte",
+      "motorola-moto-g5s-aitoolbuzz-6303-4gb-32gb-4g-lte",
+      "motorola-moto-g5s-allphones-4609-4gb-32gb-4g-lte",
+      "motorola-moto-g5s-scrapegsma-5962"
+    ]
+  },
+  "moto-g5s-plus": {
+    "anchor": "motorola-moto-g5s-plus-beridzeg45-5442-3gb",
+    "records": [
+      "motorola-moto-g5s-plus-4gb-64gb-4g-lte",
+      "motorola-moto-g5s-plus-aitoolbuzz-6304-4gb-32gb-4g-lte",
+      "motorola-moto-g5s-plus-allphones-4610-4gb-32gb-4g-lte",
+      "motorola-moto-g5s-plus-scrapegsma-5961"
+    ]
+  },
+  "moto-g6": {
+    "anchor": "motorola-moto-g6-beridzeg45-6565-3gb",
+    "records": [
+      "motorola-moto-g6-4gb-64gb-4g-lte",
+      "motorola-moto-g6-4gb-ram-64gb-4gb-64gb-4g-lte",
+      "motorola-moto-g6-aitoolbuzz-6305-4gb-32gb-4g-lte",
+      "motorola-moto-g6-allphones-4613-4gb-32gb-4g-lte",
+      "motorola-moto-g6-scrapegsma-5958"
+    ]
+  },
+  "moto-g6-plus": {
+    "anchor": "motorola-moto-g6-plus-beridzeg45-1850-3gb",
+    "records": [
+      "motorola-moto-g6-plus-6gb-128gb-4g-lte",
+      "motorola-moto-g6-plus-6gb-64gb-4g-lte",
+      "motorola-moto-g6-plus-aitoolbuzz-6307-6gb-32gb-4g-lte",
+      "motorola-moto-g6-plus-allphones-4614-6gb-32gb-4g-lte",
+      "motorola-moto-g6-plus-scrapegsma-5957"
+    ]
+  },
+  "moto-g7-power": {
+    "anchor": "motorola-moto-g7-power-beridzeg45-6791-3gb",
+    "records": [
+      "motorola-moto-g7-power-4gb-64gb-4g-lte",
+      "motorola-moto-g7-power-aitoolbuzz-6316-4gb-32gb-4g-lte",
+      "motorola-moto-g7-power-allphones-5067-4gb-32gb-4g-lte",
+      "motorola-moto-g7-power-scrapegsma-5944"
+    ]
+  },
+  "moto-g8-power": {
+    "anchor": "motorola-moto-g8-power-beridzeg45-6526-2gb",
+    "records": [
+      "motorola-moto-g8-power-4gb-64gb-4g",
+      "motorola-moto-g8-power-4gb-64gb-4g-lte",
+      "motorola-moto-g8-power-aitoolbuzz-6325-4gb-32gb-4g-lte",
+      "motorola-moto-g8-power-allphones-5082-4gb-32gb-4g-lte",
+      "motorola-moto-g8-power-scrapegsma-297"
+    ]
+  },
+  "moto-m": {
+    "anchor": "motorola-moto-m-beridzeg45-316-3gb",
+    "records": [
+      "motorola-moto-m-allphones-5054-4gb-32gb-4g-lte",
+      "motorola-moto-m-scrapegsma-5973"
+    ]
+  },
+  "moto-z2-force": {
+    "anchor": "motorola-moto-z2-force-beridzeg45-5887-4gb",
+    "records": [
+      "motorola-moto-z2-force-6gb-64gb-4g-lte",
+      "motorola-moto-z2-force-aitoolbuzz-6368-6gb-64gb-4g-lte",
+      "motorola-moto-z2-force-allphones-4608-6gb-64gb-4g-lte",
+      "motorola-moto-z2-force-scrapegsma-5963"
+    ]
+  },
+  "moto-z3": {
+    "anchor": "motorola-moto-z3-4gb-64gb-4g",
+    "records": [
+      "motorola-moto-z3-6gb-128gb-4g-lte",
+      "motorola-moto-z3-aitoolbuzz-6370-6gb-64gb-4g-lte",
+      "motorola-moto-z3-allphones-5063-6gb-64gb-4g-lte",
+      "motorola-moto-z3-scrapegsma-5948"
+    ]
+  },
+  "motorola-edge-20-lite-8gb-128gb-5g": {
+    "anchor": "motorola-edge-20-lite-beridzeg45-1963-6gb",
+    "records": [
+      "motorola-edge-20-lite-8gb-128gb-5g",
+      "motorola-edge-20-lite-aitoolbuzz-6111-8gb-128gb-5g",
+      "motorola-edge-20-lite-allphones-5109-8gb-128gb-5g"
+    ]
+  },
+  "motorola-edge-plus-uw-12gb-8gb-5g": {
+    "anchor": "motorola-edge-plus-5g-uw-beridzeg45-1129-8gb",
+    "records": [
+      "motorola-edge-plus-5g-uw-allphones-4579-12gb-128gb-5g",
+      "motorola-edge-plus-uw-12gb-8gb-5g"
+    ]
+  },
+  "motorola-edge-x30-12gb-8gb-5g": {
+    "anchor": "motorola-edge-x30-beridzeg45-3666-8gb",
+    "records": [
+      "motorola-edge-x30-12gb-8gb-5g",
+      "motorola-edge-x30-allphones-4575-12gb-128gb-5g"
+    ]
+  },
+  "motorola-moto-e32s-4gb-ram-64gb-4gb-64gb-4g-lte": {
+    "anchor": "motorola-moto-e32s-beridzeg45-2652-3gb",
+    "records": [
+      "motorola-moto-e32s-4gb-ram-64gb-4gb-64gb-4g-lte",
+      "motorola-moto-e32s-allphones-5127-4gb-32gb-4g-lte"
+    ]
+  },
+  "motorola-moto-e5-plus-3gb-32gb-4g": {
+    "anchor": "motorola-moto-e5-plus-beridzeg45-146-2gb",
+    "records": [
+      "motorola-moto-e5-plus-3gb-32gb-4g",
+      "motorola-moto-e5-plus-3gb-32gb-4g-lte",
+      "motorola-moto-e5-plus-aitoolbuzz-6218-3gb-16gb-4g-lte",
+      "motorola-moto-e5-plus-allphones-5058-3gb-16gb-4g-lte"
+    ]
+  },
+  "motorola-moto-e7-4gb-2gb-4g-lte": {
+    "anchor": "motorola-moto-e7-beridzeg45-533-2gb",
+    "records": [
+      "motorola-moto-e7-4gb-2gb-4g-lte",
+      "motorola-moto-e7-allphones-4600-4gb-32gb-4g-lte"
+    ]
+  },
+  "motorola-moto-e7-power-4gb-64gb-4g": {
+    "anchor": "motorola-moto-e7-power-beridzeg45-3963-2gb",
+    "records": [
+      "motorola-moto-e7-power-4gb-64gb-4g",
+      "motorola-moto-e7-power-aitoolbuzz-6226-4gb-32gb-4g-lte",
+      "motorola-moto-e7-power-allphones-5099-4gb-32gb-4g-lte"
+    ]
+  },
+  "motorola-moto-g41-allphones-4570-6gb-128gb-4g-lte": {
+    "anchor": "motorola-moto-g41-beridzeg45-811-4gb",
+    "records": [
+      "motorola-moto-g41-aitoolbuzz-6289-6gb-128gb-4g-lte",
+      "motorola-moto-g41-allphones-4570-6gb-128gb-4g-lte"
+    ]
+  },
+  "motorola-moto-g6-play-3gb-32gb-4g-lte": {
+    "anchor": "motorola-moto-g6-play-beridzeg45-3497-2gb",
+    "records": [
+      "motorola-moto-g6-play-3gb-32gb-4g-lte",
+      "motorola-moto-g6-play-aitoolbuzz-6306-3gb-16gb-4g-lte",
+      "motorola-moto-g6-play-allphones-4615-3gb-16gb-4g-lte"
+    ]
+  },
+  "motorola-moto-g60s-6gb-128gb-4g-lte": {
+    "anchor": "motorola-moto-g60s-beridzeg45-1614-4gb",
+    "records": [
+      "motorola-moto-g60s-6gb-128gb-4g-lte",
+      "motorola-moto-g60s-allphones-5112-6gb-128gb-4g-lte"
+    ]
+  },
+  "motorola-moto-g7-play-3gb-32gb-4g-lte": {
+    "anchor": "motorola-moto-g7-play-beridzeg45-5883-2gb",
+    "records": [
+      "motorola-moto-g7-play-3gb-32gb-4g-lte",
+      "motorola-moto-g7-play-aitoolbuzz-6314-3gb-32gb-4g-lte",
+      "motorola-moto-g7-play-allphones-5066-3gb-32gb-4g-lte"
+    ]
+  },
+  "motorola-moto-g9-plus-6gb-128gb-4g-lte": {
+    "anchor": "motorola-moto-g9-plus-beridzeg45-5260-4gb",
+    "records": [
+      "motorola-moto-g9-plus-6gb-128gb-4g-lte",
+      "motorola-moto-g9-plus-aitoolbuzz-6332-6gb-64gb-4g-lte",
+      "motorola-moto-g9-plus-allphones-4596-6gb-64gb-4g-lte"
+    ]
+  },
+  "motorola-moto-x30-pro-12gb-8gb-5g": {
+    "anchor": "motorola-moto-x30-pro-beridzeg45-1617-8gb",
+    "records": [
+      "motorola-moto-x30-pro-12gb-8gb-5g",
+      "motorola-moto-x30-pro-allphones-5134-12gb-128gb-5g"
+    ]
+  },
+  "motorola-razr-40-ultra-allphones-4559-12gb-256gb-5g": {
+    "anchor": "motorola-razr-40-ultra",
+    "records": [
+      "motorola-razr-40-ultra-aitoolbuzz-6434-12gb-256gb-5g",
+      "motorola-razr-40-ultra-allphones-4559-12gb-256gb-5g"
+    ]
+  },
+  "nokia-5-4-6gb-ram-64gb-6gb-64gb-4g-lte": {
+    "anchor": "nokia-5-4-beridzeg45-437-4gb",
+    "records": [
+      "nokia-5-4-6gb-ram-64gb-6gb-64gb-4g-lte",
+      "nokia-5-4-aitoolbuzz-6906-6gb-64gb-4g-lte",
+      "nokia-5-4-allphones-5718-6gb-64gb-4g-lte"
+    ]
+  },
+  "nokia-c12-pro-allphones-5750-4gb-64gb-4g-lte": {
+    "anchor": "nokia-c12-pro-beridzeg45-5198-2gb",
+    "records": [
+      "nokia-c12-pro-aitoolbuzz-7150-4gb-64gb-4g-lte",
+      "nokia-c12-pro-allphones-5750-4gb-64gb-4g-lte"
+    ]
+  },
+  "nokia-g-4gb-3gb-4g-lte": {
+    "anchor": "nokia-g-beridzeg45-4764-3gb",
+    "records": [
+      "nokia-g-4gb-3gb-4g-lte",
+      "nokia-g-allphones-5370-4gb-32gb-4g-lte"
+    ]
+  },
+  "nokia-g11-plus-4gb-64gb-4g-lte": {
+    "anchor": "nokia-g11-plus-beridzeg45-2992-3gb",
+    "records": [
+      "nokia-g11-plus-4gb-128gb-4g-lte",
+      "nokia-g11-plus-4gb-64gb-4g-lte",
+      "nokia-g11-plus-aitoolbuzz-7213-4gb-32gb-4g-lte",
+      "nokia-g11-plus-allphones-5190-4gb-32gb-4g-lte"
+    ]
+  },
+  "note-10": {
+    "anchor": "honor-note-10-beridzeg45-1179-6gb",
+    "records": [
+      "honor-note-10-8gb-128gb-4g-lte",
+      "honor-note-10-aitoolbuzz-2968-8gb-64gb-4g-lte",
+      "honor-note-10-allphones-2781-8gb-64gb-4g-lte",
+      "honor-note-10-scrapegsma-3743"
+    ]
+  },
+  "note-9": {
+    "anchor": "meizu-note-9-beridzeg45-6471-4gb",
+    "records": [
+      "meizu-note-9-6gb-128gb-4g-lte",
+      "meizu-note-9-aitoolbuzz-5594-6gb",
+      "meizu-note-9-allphones-2386-6gb-64gb-4g-lte",
+      "meizu-note-9-scrapegsma-5550"
+    ]
+  },
+  "nova-4": {
+    "anchor": "huawei-nova-4-beridzeg45-3854-6gb",
+    "records": [
+      "huawei-nova-4-8gb-128gb-4g",
+      "huawei-nova-4-8gb-128gb-4g-lte",
+      "huawei-nova-4-aitoolbuzz-3691-8gb-128gb-4g-lte",
+      "huawei-nova-4-allphones-3517-8gb-128gb-4g-lte",
+      "huawei-nova-4-scrapegsma-4097"
+    ]
+  },
+  "nova-4e": {
+    "anchor": "huawei-nova-4e-beridzeg45-2200-4gb",
+    "records": [
+      "huawei-nova-4e-6gb-128gb-4g-lte",
+      "huawei-nova-4e-aitoolbuzz-3692-6gb-128gb-4g-lte",
+      "huawei-nova-4e-scrapegsma-4085"
+    ]
+  },
+  "nova-5i-pro": {
+    "anchor": "huawei-nova-5i-pro-beridzeg45-5069-6gb",
+    "records": [
+      "huawei-nova-5i-pro-8gb-256gb-4g-lte",
+      "huawei-nova-5i-pro-aitoolbuzz-3696-8gb-128gb-4g-lte",
+      "huawei-nova-5i-pro-allphones-3264-8gb-128gb-4g-lte",
+      "huawei-nova-5i-pro-scrapegsma-104"
+    ]
+  },
+  "nova-5t": {
+    "anchor": "huawei-nova-5t-6gb-128gb-4g-lte",
+    "records": [
+      "huawei-nova-5t-8gb-128gb-4g",
+      "huawei-nova-5t-8gb-128gb-4g-lte",
+      "huawei-nova-5t-aitoolbuzz-3697-8gb-128gb-4g-lte",
+      "huawei-nova-5t-allphones-3262-8gb-128gb-4g-lte",
+      "huawei-nova-5t-scrapegsma-106"
+    ]
+  },
+  "nubia-m2-lite": {
+    "anchor": "zte-nubia-m2-lite-beridzeg45-1250-3gb",
+    "records": [
+      "zte-nubia-m2-lite-4gb-64gb-4g-lte",
+      "zte-nubia-m2-lite-aitoolbuzz-13595-4gb-32gb-4g-lte",
+      "zte-nubia-m2-lite-allphones-603-4gb-32gb-4g-lte",
+      "zte-nubia-m2-lite-scrapegsma-10465"
+    ]
+  },
+  "nubia-my-prague": {
+    "anchor": "zte-nubia-my-prague-beridzeg45-943-2gb",
+    "records": [
+      "zte-nubia-my-prague-3gb-32gb-4g-lte",
+      "zte-nubia-my-prague-allphones-449-3gb-16gb-4g-lte",
+      "zte-nubia-my-prague-scrapegsma-10515"
+    ]
+  },
+  "nubia-play": {
+    "anchor": "zte-nubia-play-beridzeg45-992-6gb",
+    "records": [
+      "zte-nubia-play-allphones-921-8gb-128gb-5g",
+      "zte-nubia-play-scrapegsma-860"
+    ]
+  },
+  "nubia-red-magic": {
+    "anchor": "zte-nubia-red-magic-beridzeg45-1912-6gb",
+    "records": [
+      "zte-nubia-red-magic-8gb-128gb-4g-lte",
+      "zte-nubia-red-magic-scrapegsma-10441"
+    ]
+  },
+  "nubia-red-magic-3": {
+    "anchor": "zte-nubia-red-magic-3-beridzeg45-2012-6gb",
+    "records": [
+      "zte-nubia-red-magic-3-12gb-256gb-4g-lte",
+      "zte-nubia-red-magic-3-scrapegsma-875"
+    ]
+  },
+  "nubia-red-magic-3s": {
+    "anchor": "zte-nubia-red-magic-3s-beridzeg45-5521-8gb",
+    "records": [
+      "zte-nubia-red-magic-3s-12gb-256gb-4g-lte",
+      "zte-nubia-red-magic-3s-scrapegsma-869"
+    ]
+  },
+  "nubia-red-magic-mars": {
+    "anchor": "zte-nubia-red-magic-mars-beridzeg45-6466-6gb",
+    "records": [
+      "zte-nubia-red-magic-mars-10gb-256gb-4g-lte",
+      "zte-nubia-red-magic-mars-scrapegsma-10437"
+    ]
+  },
+  "nubia-z11": {
+    "anchor": "zte-nubia-z11-beridzeg45-5809-4gb",
+    "records": [
+      "zte-nubia-z11",
+      "zte-nubia-z11-6gb-64gb-4g-lte",
+      "zte-nubia-z11-aitoolbuzz-13641-6gb-64gb-4g-lte",
+      "zte-nubia-z11-allphones-474-6gb-64gb-4g-lte",
+      "zte-nubia-z11-scrapegsma-10489"
+    ]
+  },
+  "nubia-z17": {
+    "anchor": "zte-nubia-z17-beridzeg45-5123-6gb",
+    "records": [
+      "zte-nubia-z17-8gb-128gb-4g-lte",
+      "zte-nubia-z17-aitoolbuzz-13645-8gb-64gb-4g-lte",
+      "zte-nubia-z17-allphones-601-8gb-64gb-4g-lte",
+      "zte-nubia-z17-scrapegsma-10467"
+    ]
+  },
+  "nubia-z17-mini": {
+    "anchor": "zte-nubia-z17-mini-beridzeg45-5406-4gb",
+    "records": [
+      "zte-nubia-z17-mini-allphones-598-6gb-64gb-4g-lte",
+      "zte-nubia-z17-mini-scrapegsma-10470"
+    ]
+  },
+  "nubia-z17s": {
+    "anchor": "zte-nubia-z17s-beridzeg45-3678-6gb",
+    "records": [
+      "zte-nubia-z17s-8gb-128gb-4g-lte",
+      "zte-nubia-z17s-aitoolbuzz-13649-8gb-64gb-4g-lte",
+      "zte-nubia-z17s-allphones-615-8gb-64gb-4g-lte",
+      "zte-nubia-z17s-scrapegsma-10453"
+    ]
+  },
+  "nubia-z18": {
+    "anchor": "zte-nubia-z18-beridzeg45-2939-6gb",
+    "records": [
+      "zte-nubia-z18-8gb-128gb-4g-lte",
+      "zte-nubia-z18-aitoolbuzz-13650-8gb-64gb-4g-lte",
+      "zte-nubia-z18-allphones-631-8gb-64gb-4g-lte",
+      "zte-nubia-z18-scrapegsma-10439"
+    ]
+  },
+  "nubia-z9": {
+    "anchor": "zte-nubia-z9-beridzeg45-3176-3gb",
+    "records": [
+      "zte-nubia-z9",
+      "zte-nubia-z9-4gb-64gb-4g-lte",
+      "zte-nubia-z9-aitoolbuzz-13669-4gb-32gb-4g-lte",
+      "zte-nubia-z9-allphones-38-4gb-32gb-4g-lte",
+      "zte-nubia-z9-scrapegsma-10529"
+    ]
+  },
+  "one-a9s": {
+    "anchor": "htc-one-a9s-beridzeg45-6279-2gb",
+    "records": [
+      "htc-one-a9s-3gb-32gb-4g-lte",
+      "htc-one-a9s-allphones-2907-3gb-16gb-4g-lte",
+      "htc-one-a9s-scrapegsma-3843"
+    ]
+  },
+  "one-p30-play": {
+    "anchor": "motorola-one-beridzeg45-669-3gb",
+    "records": [
+      "motorola-one-aitoolbuzz-6400-4gb-32gb-4g-lte",
+      "motorola-one-allphones-5065-4gb-32gb-4g-lte",
+      "motorola-one-p30-play-4gb-64gb-4g-lte",
+      "motorola-one-p30-play-scrapegsma-5946"
+    ]
+  },
+  "one-power-p30-note": {
+    "anchor": "motorola-one-power-beridzeg45-1958-3gb",
+    "records": [
+      "motorola-one-power-aitoolbuzz-6410-6gb-32gb-4g-lte",
+      "motorola-one-power-allphones-5064-6gb-32gb-4g-lte",
+      "motorola-one-power-p30-note-6gb-64gb-4g-lte",
+      "motorola-one-power-p30-note-scrapegsma-5947"
+    ]
+  },
+  "oneplus-11r-allphones-5772-18gb-128gb-5g": {
+    "anchor": "oneplus-11r",
+    "records": [
+      "oneplus-11r-aitoolbuzz-7383-18gb-128gb-5g",
+      "oneplus-11r-allphones-5772-18gb-128gb-5g"
+    ]
+  },
+  "oneplus-12-allphones-5783-24gb-256gb-5g": {
+    "anchor": "oneplus-12",
+    "records": [
+      "oneplus-12-aitoolbuzz-7384-24gb-256gb-5g",
+      "oneplus-12-allphones-5783-24gb-256gb-5g"
+    ]
+  },
+  "oneplus-13-16gb-ram-512gb-16gb-512gb-5g": {
+    "anchor": "oneplus-13-allphones-5843-24gb-256gb-5g",
+    "manufacturer": "https://www.oneplus.com/global/13/specs",
+    "records": [
+      "oneplus-13-16gb-ram-512gb-16gb-512gb-5g"
+    ]
+  },
+  "oneplus-15-12gb-256gb-5g": {
+    "anchor": "oneplus-15",
+    "manufacturer": "https://www.oneplus.com/us/15/specs",
+    "records": [
+      "oneplus-15-12gb-256gb-5g"
+    ]
+  },
+  "oneplus-7-pro-12gb-256gb-4g-lte": {
+    "anchor": "oneplus-7-pro",
+    "records": [
+      "oneplus-7-pro-12gb-256gb-4g-lte",
+      "oneplus-7-pro-aitoolbuzz-7399-12gb-128gb-4g-lte",
+      "oneplus-7-pro-allphones-5817-12gb-128gb-4g-lte"
+    ]
+  },
+  "oneplus-ace-2-pro-24gb-12gb-5g": {
+    "anchor": "oneplus-ace-2-pro-beridzeg45-6509-12gb",
+    "records": [
+      "oneplus-ace-2-pro-24gb-12gb-5g",
+      "oneplus-ace-2-pro-allphones-5779-24gb-256gb-5g"
+    ]
+  },
+  "oppo-a1-2018-4gb-64gb-4g-lte": {
+    "anchor": "oppo-a1-beridzeg45-3835-3gb",
+    "records": [
+      "oppo-a1-2018-4gb-64gb-4g-lte",
+      "oppo-a1-aitoolbuzz-7466-4gb-32gb-4g-lte",
+      "oppo-a1-allphones-6023-4gb-32gb-4g-lte"
+    ]
+  },
+  "oppo-a1-pro-12gb-8gb-5g": {
+    "anchor": "oppo-a1-pro-beridzeg45-6105-8gb",
+    "records": [
+      "oppo-a1-pro-12gb-8gb-5g",
+      "oppo-a1-pro-allphones-5900-12gb-128gb-5g"
+    ]
+  },
+  "oppo-a11-6gb-256gb-4g-lte": {
+    "anchor": "oppo-a11-beridzeg45-2930-4gb",
+    "records": [
+      "oppo-a11-6gb-256gb-4g-lte",
+      "oppo-a11-aitoolbuzz-7468-6gb-64gb-4g-lte",
+      "oppo-a11-allphones-6045-6gb-64gb-4g-lte"
+    ]
+  },
+  "oppo-a11s-8gb-4gb-4g-lte": {
+    "anchor": "oppo-a11s-beridzeg45-1380-4gb",
+    "records": [
+      "oppo-a11s-8gb-4gb-4g-lte",
+      "oppo-a11s-allphones-6108-8gb-64gb-4g-lte"
+    ]
+  },
+  "oppo-a16k-allphones-5915-8gb-32gb-4g-lte": {
+    "anchor": "oppo-a16k-beridzeg45-2903-2gb",
+    "records": [
+      "oppo-a16k-aitoolbuzz-7478-8gb-32gb-4g-lte",
+      "oppo-a16k-allphones-5915-8gb-32gb-4g-lte"
+    ]
+  },
+  "oppo-a1k-3gb-32gb-4g-lte": {
+    "anchor": "oppo-a1k-beridzeg45-7028-2gb",
+    "records": [
+      "oppo-a1k-3gb-32gb-4g-lte",
+      "oppo-a1k-aitoolbuzz-7483-3gb-32gb-4g-lte",
+      "oppo-a1k-allphones-5942-3gb-32gb-4g-lte"
+    ]
+  },
+  "oppo-a1x-8gb-128gb-5g": {
+    "anchor": "oppo-a1x-beridzeg45-1934-6gb",
+    "records": [
+      "oppo-a1x-8gb-128gb-5g",
+      "oppo-a1x-aitoolbuzz-7484-8gb-128gb-5g",
+      "oppo-a1x-allphones-6149-8gb-128gb-5g"
+    ]
+  },
+  "oppo-a32-allphones-5923-8gb-64gb-4g-lte": {
+    "anchor": "oppo-a32-beridzeg45-6895-4gb",
+    "records": [
+      "oppo-a32-aitoolbuzz-7496-8gb-64gb-4g-lte",
+      "oppo-a32-allphones-5923-8gb-64gb-4g-lte"
+    ]
+  },
+  "oppo-a36-8gb-256gb-4g-lte": {
+    "anchor": "oppo-a36-beridzeg45-4384-6gb",
+    "records": [
+      "oppo-a36-8gb-256gb-4g-lte",
+      "oppo-a36-aitoolbuzz-7500-8gb-128gb-4g-lte",
+      "oppo-a36-allphones-6109-8gb-128gb-4g-lte"
+    ]
+  },
+  "oppo-a53-5g-8gb-128gb-5g": {
+    "anchor": "oppo-a53-5g-beridzeg45-6363-4gb",
+    "records": [
+      "oppo-a53-5g-8gb-128gb-5g",
+      "oppo-a53-5g-aitoolbuzz-7518-8gb-128gb-5g",
+      "oppo-a53-5g-allphones-6075-8gb-128gb-5g"
+    ]
+  },
+  "oppo-a53s-5g-8gb-128gb-5g": {
+    "anchor": "oppo-a53s-5g-beridzeg45-1754-6gb",
+    "records": [
+      "oppo-a53s-5g-8gb-128gb-5g",
+      "oppo-a53s-5g-8gb-ram-128gb-8gb-128gb-5g",
+      "oppo-a53s-5g-aitoolbuzz-7520-8gb-128gb-5g",
+      "oppo-a53s-5g-allphones-6101-8gb-128gb-5g"
+    ]
+  },
+  "oppo-a55-5g-8gb-128gb-5g": {
+    "anchor": "oppo-a55-5g-beridzeg45-4076-4gb",
+    "records": [
+      "oppo-a55-5g-8gb-128gb-5g",
+      "oppo-a55-5g-aitoolbuzz-7525-8gb-128gb-5g",
+      "oppo-a55-5g-allphones-6081-8gb-128gb-5g"
+    ]
+  },
+  "oppo-a55s-8gb-128gb-5g": {
+    "anchor": "oppo-a55s-beridzeg45-1411-6gb",
+    "records": [
+      "oppo-a55s-8gb-128gb-5g",
+      "oppo-a55s-aitoolbuzz-7526-8gb-128gb-5g",
+      "oppo-a55s-allphones-6127-8gb-128gb-5g"
+    ]
+  },
+  "oppo-a58-china-8gb-256gb-5g": {
+    "anchor": "oppo-a58-beridzeg45-4895-6gb",
+    "records": [
+      "oppo-a58-aitoolbuzz-7534-8gb-128gb-5g",
+      "oppo-a58-allphones-5899-8gb-128gb-5g",
+      "oppo-a58-china-8gb-256gb-5g"
+    ]
+  },
+  "oppo-a74-allphones-6094-8gb-128gb-4g-lte": {
+    "anchor": "oppo-a74-beridzeg45-2715-4gb",
+    "records": [
+      "oppo-a74-aitoolbuzz-7548-8gb-128gb-4g-lte",
+      "oppo-a74-allphones-6094-8gb-128gb-4g-lte"
+    ]
+  },
+  "oppo-a83-4gb-64gb-4g-lte": {
+    "anchor": "oppo-a83-beridzeg45-1561-2gb",
+    "records": [
+      "oppo-a83-4gb-64gb-4g-lte",
+      "oppo-a83-aitoolbuzz-7563-4gb-16gb-4g-lte",
+      "oppo-a83-allphones-6021-4gb-16gb-4g-lte",
+      "oppo-a83-scrapegsma-6976"
+    ]
+  },
+  "oppo-a92-8gb-128gb-4g-lte": {
+    "anchor": "oppo-a92-beridzeg45-5405-6gb",
+    "records": [
+      "oppo-a92-8gb-128gb-4g-lte",
+      "oppo-a92-aitoolbuzz-7567-8gb-128gb-4g-lte",
+      "oppo-a92-allphones-6067-8gb-128gb-4g-lte"
+    ]
+  },
+  "oppo-f11-scrapegsma-6955": {
+    "anchor": "oppo-f11-beridzeg45-3982-4gb",
+    "records": [
+      "oppo-f11-6gb-128gb-4g-lte",
+      "oppo-f11-aitoolbuzz-7584-6gb-64gb-4g-lte",
+      "oppo-f11-allphones-5939-6gb-64gb-4g-lte",
+      "oppo-f11-scrapegsma-6955"
+    ]
+  },
+  "oppo-f17-8gb-ram-128gb-8gb-128gb-4g-lte": {
+    "anchor": "oppo-f17-beridzeg45-1747-4gb",
+    "records": [
+      "oppo-f17-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "oppo-f17-aitoolbuzz-7587-8gb-64gb-4g-lte",
+      "oppo-f17-allphones-5924-8gb-64gb-4g-lte"
+    ]
+  },
+  "oppo-f5-6gb-64gb-4g": {
+    "anchor": "oppo-f5-beridzeg45-4981-4gb",
+    "records": [
+      "oppo-f5-6gb-64gb-4g",
+      "oppo-f5-6gb-64gb-4g-lte",
+      "oppo-f5-aitoolbuzz-7605-6gb-32gb-4g-lte",
+      "oppo-f5-allphones-6018-6gb-32gb-4g-lte",
+      "oppo-f5-scrapegsma-6978"
+    ]
+  },
+  "oppo-f9-allphones-6033-6gb-64gb-4g-lte": {
+    "anchor": "oppo-f9-beridzeg45-1803-4gb",
+    "records": [
+      "oppo-f9-aitoolbuzz-7609-6gb-64gb-4g-lte",
+      "oppo-f9-allphones-6033-6gb-64gb-4g-lte"
+    ]
+  },
+  "oppo-k10-5g-8gb-128gb-5g": {
+    "anchor": "oppo-k10-5g-beridzeg45-3473-6gb",
+    "records": [
+      "oppo-k10-5g-8gb-128gb-5g",
+      "oppo-k10-5g-aitoolbuzz-7647-8gb-128gb-5g",
+      "oppo-k10-5g-allphones-6136-8gb-128gb-5g"
+    ]
+  },
+  "oppo-k10x-12gb-6gb-5g": {
+    "anchor": "oppo-k10x-beridzeg45-6251-6gb",
+    "records": [
+      "oppo-k10x-12gb-6gb-5g",
+      "oppo-k10x-allphones-5895-12gb-128gb-5g"
+    ]
+  },
+  "oppo-k3-8gb-256gb-4g-lte": {
+    "anchor": "oppo-k3-beridzeg45-5246-6gb",
+    "records": [
+      "oppo-k3-8gb-256gb-4g-lte",
+      "oppo-k3-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "oppo-k3-aitoolbuzz-7659-8gb-64gb-4g-lte",
+      "oppo-k3-allphones-5948-8gb-64gb-4g-lte"
+    ]
+  },
+  "oppo-k5-8gb-256gb-4g-lte": {
+    "anchor": "oppo-k5-beridzeg45-5244-6gb",
+    "records": [
+      "oppo-k5-8gb-256gb-4g-lte",
+      "oppo-k5-8gb-ram-256gb-8gb-256gb-4g-lte",
+      "oppo-k5-aitoolbuzz-7660-8gb-128gb-4g-lte",
+      "oppo-k5-allphones-6044-8gb-128gb-4g-lte"
+    ]
+  },
+  "oppo-k7x-8gb-256gb-5g": {
+    "anchor": "oppo-k7x-beridzeg45-1829-6gb",
+    "records": [
+      "oppo-k7x-8gb-256gb-5g",
+      "oppo-k7x-aitoolbuzz-7662-8gb-128gb-5g",
+      "oppo-k7x-allphones-6074-8gb-128gb-5g"
+    ]
+  },
+  "oppo-k9x-allphones-5921-12gb-128gb-5g": {
+    "anchor": "oppo-k9x-beridzeg45-6361-6gb",
+    "records": [
+      "oppo-k9x-aitoolbuzz-7666-12gb-128gb-5g",
+      "oppo-k9x-allphones-5921-12gb-128gb-5g"
+    ]
+  },
+  "oppo-r15-8gb-128gb-4g-lte": {
+    "anchor": "oppo-r15-beridzeg45-120-4gb",
+    "records": [
+      "oppo-r15-8gb-128gb-4g-lte",
+      "oppo-r15-aitoolbuzz-7693-8gb-128gb-4g-lte",
+      "oppo-r15-allphones-6024-8gb-128gb-4g-lte"
+    ]
+  },
+  "oppo-reno-10x-zoom-12gb-256gb-4g-lte": {
+    "anchor": "oppo-reno-10x-zoom-scrapegsma-6951",
+    "records": [
+      "oppo-reno-10x-zoom-12gb-256gb-4g-lte",
+      "oppo-reno-10x-zoom-aitoolbuzz-7717-12gb-128gb-4g-lte",
+      "oppo-reno-10x-zoom-allphones-5944-12gb-128gb-4g-lte"
+    ]
+  },
+  "oppo-reno11-china-12gb-512gb-5g": {
+    "anchor": "oppo-reno11-beridzeg45-5163-8gb",
+    "records": [
+      "oppo-reno11-aitoolbuzz-7728-12gb-256gb-5g",
+      "oppo-reno11-allphones-5866-12gb-256gb-5g",
+      "oppo-reno11-china-12gb-512gb-5g"
+    ]
+  },
+  "oppo-reno4-z-5g-allphones-5929-12gb-128gb-5g": {
+    "anchor": "oppo-reno4-z-5g-beridzeg45-5679-8gb",
+    "records": [
+      "oppo-reno4-z-5g-aitoolbuzz-7757-12gb-128gb-5g",
+      "oppo-reno4-z-5g-allphones-5929-12gb-128gb-5g"
+    ]
+  },
+  "oppo-reno5-pro-plus-12gb-256gb": {
+    "anchor": "oppo-reno5-pro-plus-5g-beridzeg45-5237-8gb",
+    "records": [
+      "oppo-reno5-pro-plus-12gb-256gb",
+      "oppo-reno5-pro-plus-12gb-8gb-5g",
+      "oppo-reno5-pro-plus-5g-allphones-6076-12gb-128gb-5g"
+    ]
+  },
+  "oppo-reno8-china-12gb-256gb-5g": {
+    "anchor": "oppo-reno8-beridzeg45-4816-8gb",
+    "records": [
+      "oppo-reno8-aitoolbuzz-7781-12gb-128gb-5g",
+      "oppo-reno8-allphones-6131-12gb-128gb-5g",
+      "oppo-reno8-china-12gb-256gb-5g"
+    ]
+  },
+  "oppo-reno8-lite-12gb-8gb-5g": {
+    "anchor": "oppo-reno8-lite-beridzeg45-5310-8gb",
+    "records": [
+      "oppo-reno8-lite-12gb-8gb-5g",
+      "oppo-reno8-lite-allphones-6137-12gb-128gb-5g"
+    ]
+  },
+  "p-smart": {
+    "anchor": "huawei-p-smart-beridzeg45-1596-3gb",
+    "records": [
+      "huawei-p-smart-4gb-64gb-4g-lte",
+      "huawei-p-smart-aitoolbuzz-3729-4gb-32gb-4g-lte",
+      "huawei-p-smart-allphones-3270-4gb-32gb-4g-lte",
+      "huawei-p-smart-scrapegsma-4129"
+    ]
+  },
+  "p10-plus": {
+    "anchor": "huawei-p10-plus-beridzeg45-3512-4gb",
+    "records": [
+      "huawei-p10-plus-6gb-128gb-4g-lte",
+      "huawei-p10-plus-6gb-64gb-4g-lte",
+      "huawei-p10-plus-aitoolbuzz-3739-6gb-64gb-4g-lte",
+      "huawei-p10-plus-allphones-3484-6gb-64gb-4g-lte",
+      "huawei-p10-plus-scrapegsma-4152"
+    ]
+  },
+  "p20-lite": {
+    "anchor": "huawei-p20-lite-beridzeg45-4711-3gb",
+    "records": [
+      "huawei-p20-lite-4gb-128gb-4g-lte",
+      "huawei-p20-lite-4gb-64gb-4g",
+      "huawei-p20-lite-4gb-64gb-4g-lte",
+      "huawei-p20-lite-aitoolbuzz-3741-4gb-32gb-4g-lte",
+      "huawei-p20-lite-allphones-3278-4gb-32gb-4g-lte",
+      "huawei-p20-lite-scrapegsma-4121"
+    ]
+  },
+  "p20-pro": {
+    "anchor": "huawei-p20-pro",
+    "records": [
+      "huawei-p20-pro-8gb-256gb-4g-lte",
+      "huawei-p20-pro-aitoolbuzz-3743-8gb-64gb-4g-lte",
+      "huawei-p20-pro-allphones-3280-8gb-64gb-4g-lte",
+      "huawei-p20-pro-scrapegsma-4119"
+    ]
+  },
+  "p30-pro-new-edition": {
+    "anchor": "huawei-p30-pro-new-edition-beridzeg45-1606-6gb",
+    "records": [
+      "huawei-p30-pro-new-edition-8gb-256gb-4g-lte",
+      "huawei-p30-pro-new-edition-aitoolbuzz-3746-8gb-128gb-4g-lte",
+      "huawei-p30-pro-new-edition-allphones-3237-8gb-128gb-4g-lte",
+      "huawei-p30-pro-new-edition-scrapegsma-67"
+    ]
+  },
+  "p40": {
+    "anchor": "huawei-p40-beridzeg45-6227-6gb",
+    "records": [
+      "huawei-p40-8gb-256gb-5g",
+      "huawei-p40-aitoolbuzz-3747-8gb-128gb-5g",
+      "huawei-p40-allphones-3553-8gb-128gb-5g"
+    ]
+  },
+  "p8-lite-2017": {
+    "anchor": "huawei-p8-lite",
+    "records": [
+      "huawei-p8-lite-2017-scrapegsma-4155",
+      "huawei-p8-lite-aitoolbuzz-3762-4gb-16gb-4g-lte",
+      "huawei-p8-lite-allphones-3481-4gb-16gb-4g-lte"
+    ]
+  },
+  "play": {
+    "anchor": "honor-play-beridzeg45-1169-4gb",
+    "records": [
+      "honor-play-6gb-128gb-4g-lte",
+      "honor-play-aitoolbuzz-2988-6gb-64gb-4g-lte",
+      "honor-play-allphones-2779-6gb-64gb-4g-lte",
+      "honor-play-scrapegsma-3745"
+    ]
+  },
+  "play-3": {
+    "anchor": "honor-play-3-beridzeg45-2944-4gb",
+    "records": [
+      "honor-play-3-6gb-128gb-4g-lte",
+      "honor-play-3-aitoolbuzz-2990-6gb-64gb-4g-lte",
+      "honor-play-3-allphones-2736-6gb-64gb-4g-lte",
+      "honor-play-3-scrapegsma-42"
+    ]
+  },
+  "play-3e": {
+    "anchor": "honor-play-3e-beridzeg45-3588-2gb",
+    "records": [
+      "honor-play-3e-3gb-64gb-4g-lte",
+      "honor-play-3e-3gb-ram-64gb-3gb-64gb-4g-lte",
+      "honor-play-3e-aitoolbuzz-2993-3gb-32gb-4g-lte",
+      "honor-play-3e-allphones-2737-3gb-32gb-4g-lte",
+      "honor-play-3e-scrapegsma-41"
+    ]
+  },
+  "play-4t-pro": {
+    "anchor": "honor-play-4t-pro-beridzeg45-1969-6gb",
+    "records": [
+      "honor-play-4t-pro-8gb-128gb-4g-lte",
+      "honor-play-4t-pro-aitoolbuzz-2997-8gb-128gb-4g-lte",
+      "honor-play-4t-pro-allphones-2799-8gb-128gb-4g-lte",
+      "honor-play-4t-pro-scrapegsma-29"
+    ]
+  },
+  "power-max-p600s": {
+    "anchor": "energizer-power-max-p600s-beridzeg45-317-3gb",
+    "records": [
+      "energizer-power-max-p600s-6gb-64gb-4g-lte",
+      "energizer-power-max-p600s-aitoolbuzz-2435-6gb-32gb-4g-lte",
+      "energizer-power-max-p600s-scrapegsma-3478"
+    ]
+  },
+  "r11": {
+    "anchor": "oppo-r11-beridzeg45-3052-4gb",
+    "records": [
+      "oppo-r11-6gb-128gb-4g-lte",
+      "oppo-r11-aitoolbuzz-7689-6gb-64gb-4g-lte",
+      "oppo-r11-allphones-6013-6gb-64gb-4g-lte",
+      "oppo-r11-scrapegsma-6984"
+    ]
+  },
+  "r7-plus": {
+    "anchor": "oppo-r7-plus-beridzeg45-4118-3gb",
+    "records": [
+      "oppo-r7-plus-4gb-64gb-4g-lte",
+      "oppo-r7-plus-allphones-6006-4gb-32gb-4g-lte",
+      "oppo-r7-plus-scrapegsma-7007"
+    ]
+  },
+  "realme-1": {
+    "anchor": "realme-1-beridzeg45-5452-3gb",
+    "records": [
+      "realme-1-6gb-128gb-4g-lte",
+      "realme-1-aitoolbuzz-8685-6gb-32gb-4g-lte",
+      "realme-1-allphones-6322-6gb-32gb-4g-lte",
+      "realme-1-scrapegsma-7775"
+    ]
+  },
+  "realme-10t-8gb-256gb-5g": {
+    "anchor": "realme-10t-beridzeg45-3885-4gb",
+    "records": [
+      "realme-10t-8gb-256gb-5g",
+      "realme-10t-aitoolbuzz-8691-8gb-128gb-5g",
+      "realme-10t-allphones-6284-8gb-128gb-5g"
+    ]
+  },
+  "realme-12-lite-8gb-6gb-4g-lte": {
+    "anchor": "realme-12-lite-beridzeg45-3125-6gb",
+    "records": [
+      "realme-12-lite-8gb-6gb-4g-lte",
+      "realme-12-lite-allphones-6222-8gb-128gb-4g-lte"
+    ]
+  },
+  "realme-2-4gb-64gb-4g": {
+    "anchor": "realme-2-beridzeg45-791-3gb",
+    "records": [
+      "realme-2-4gb-64gb-4g",
+      "realme-2-4gb-64gb-4g-lte",
+      "realme-2-aitoolbuzz-8718-4gb-32gb-4g-lte",
+      "realme-2-allphones-6323-4gb-32gb-4g-lte",
+      "realme-2-scrapegsma-7774"
+    ]
+  },
+  "realme-6s-6gb-128gb-4g": {
+    "anchor": "realme-6s-beridzeg45-3115-4gb",
+    "records": [
+      "realme-6s-6gb-128gb-4g",
+      "realme-6s-6gb-128gb-4g-lte",
+      "realme-6s-aitoolbuzz-8731-6gb-64gb-4g-lte",
+      "realme-6s-allphones-6354-6gb-64gb-4g-lte"
+    ]
+  },
+  "realme-8-pro-8gb-128gb-4g-lte": {
+    "anchor": "realme-8-pro-beridzeg45-2882-6gb",
+    "records": [
+      "realme-8-pro-8gb-128gb-4g-lte",
+      "realme-8-pro-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "realme-8-pro-aitoolbuzz-8740-8gb-128gb-4g-lte",
+      "realme-8-pro-allphones-6375-8gb-128gb-4g-lte"
+    ]
+  },
+  "realme-8s-5g-8gb-128gb-5g": {
+    "anchor": "realme-8s-5g-beridzeg45-451-6gb",
+    "records": [
+      "realme-8s-5g-8gb-128gb-5g",
+      "realme-8s-5g-aitoolbuzz-8742-8gb-128gb-5g",
+      "realme-8s-5g-allphones-6295-8gb-128gb-5g"
+    ]
+  },
+  "realme-c12-allphones-6308-4gb-32gb-4g-lte": {
+    "anchor": "realme-c12-beridzeg45-4173-3gb",
+    "records": [
+      "realme-c12-aitoolbuzz-8755-4gb-32gb-4g-lte",
+      "realme-c12-allphones-6308-4gb-32gb-4g-lte"
+    ]
+  },
+  "realme-c17-6gb-128gb-4g-lte": {
+    "anchor": "realme-c17-beridzeg45-193-4gb",
+    "records": [
+      "realme-c17-6gb-128gb-4g-lte",
+      "realme-c17-aitoolbuzz-8758-6gb-64gb-4g-lte",
+      "realme-c17-allphones-6315-6gb-64gb-4g-lte"
+    ]
+  },
+  "realme-c21-3gb-32gb-4g": {
+    "anchor": "realme-c21-aitoolbuzz-8763-4gb-32gb-4g-lte",
+    "records": [
+      "realme-c21-3gb-32gb-4g",
+      "realme-c21-3gb-32gb-4g-lte"
+    ]
+  },
+  "realme-c30-2gb-32gb-4g": {
+    "anchor": "realme-c30-4gb-64gb-4g-lte",
+    "records": [
+      "realme-c30-2gb-32gb-4g",
+      "realme-c30-2gb-32gb-4g-lte"
+    ]
+  },
+  "realme-c30s-4gb-ram-64gb-4gb-64gb-4g-lte": {
+    "anchor": "realme-c30s-beridzeg45-5003-2gb",
+    "records": [
+      "realme-c30s-4gb-ram-64gb-4gb-64gb-4g-lte",
+      "realme-c30s-aitoolbuzz-8772-4gb-32gb-4g-lte",
+      "realme-c30s-allphones-6272-4gb-32gb-4g-lte"
+    ]
+  },
+  "realme-c35-4gb-128gb-4g": {
+    "anchor": "realme-c35-6gb-128gb-4g-lte",
+    "records": [
+      "realme-c35-4gb-128gb-4g",
+      "realme-c35-4gb-ram-128gb-4gb-128gb-4g-lte"
+    ]
+  },
+  "realme-c67-8gb-6gb-4g-lte": {
+    "anchor": "realme-c67-4g-beridzeg45-3582-6gb",
+    "records": [
+      "realme-c67-4g-allphones-6438-8gb-128gb-4g-lte",
+      "realme-c67-8gb-6gb-4g-lte"
+    ]
+  },
+  "realme-gt-neo": {
+    "anchor": "realme-gt-neo-beridzeg45-5919-6gb",
+    "records": [
+      "realme-gt-neo-12gb-256gb-5g",
+      "realme-gt-neo-aitoolbuzz-8801-12gb-128gb-5g",
+      "realme-gt-neo-allphones-6377-12gb-128gb-5g"
+    ]
+  },
+  "realme-gt-neo-3t": {
+    "anchor": "realme-gt-neo-3t-beridzeg45-2269-6gb",
+    "records": [
+      "realme-gt-neo-3t-8gb-ram-128gb-8gb-128gb-5g",
+      "realme-gt-neo-3t-allphones-6413-8gb-128gb-5g"
+    ]
+  },
+  "realme-gt-neo-flash": {
+    "anchor": "realme-gt-neo-flash-beridzeg45-5001-8gb",
+    "records": [
+      "realme-gt-neo-flash-12gb-256gb-5g",
+      "realme-gt-neo-flash-aitoolbuzz-8807-12gb-256gb-5g",
+      "realme-gt-neo-flash-allphones-6384-12gb-256gb-5g"
+    ]
+  },
+  "realme-gt-neo2t-12gb-256gb-5g": {
+    "anchor": "realme-gt-neo2t-beridzeg45-4724-8gb",
+    "records": [
+      "realme-gt-neo2t-12gb-256gb-5g",
+      "realme-gt-neo2t-aitoolbuzz-8809-12gb-128gb-5g",
+      "realme-gt-neo2t-allphones-6386-12gb-128gb-5g"
+    ]
+  },
+  "realme-gt-neo5-se-16gb-8gb-5g": {
+    "anchor": "realme-gt-neo5-se-beridzeg45-4488-8gb",
+    "records": [
+      "realme-gt-neo5-se-16gb-8gb-5g",
+      "realme-gt-neo5-se-allphones-6285-16gb-256gb-5g"
+    ]
+  },
+  "realme-gt-neo6-16gb-12gb-5g": {
+    "anchor": "realme-gt-neo6-beridzeg45-1164-12gb",
+    "records": [
+      "realme-gt-neo6-16gb-12gb-5g",
+      "realme-gt-neo6-allphones-6226-16gb-256gb-5g"
+    ]
+  },
+  "realme-gt2-explorer-master-12gb-8gb-5g": {
+    "anchor": "realme-gt2-explorer-master-beridzeg45-6181-8gb",
+    "records": [
+      "realme-gt2-explorer-master-12gb-8gb-5g",
+      "realme-gt2-explorer-master-allphones-6416-12gb-256gb-5g"
+    ]
+  },
+  "realme-gt3-16gb-8gb-5g": {
+    "anchor": "realme-gt3-beridzeg45-576-8gb",
+    "records": [
+      "realme-gt3-16gb-8gb-5g",
+      "realme-gt3-allphones-6425-16gb-128gb-5g"
+    ]
+  },
+  "realme-narzo-10a-4gb-ram-64gb-4gb-64gb-4g-lte": {
+    "anchor": "realme-narzo-10a-beridzeg45-5148-3gb",
+    "records": [
+      "realme-narzo-10a-4gb-ram-64gb-4gb-64gb-4g-lte",
+      "realme-narzo-10a-aitoolbuzz-8825-4gb-32gb-4g-lte",
+      "realme-narzo-10a-allphones-6351-4gb-32gb-4g-lte"
+    ]
+  },
+  "realme-narzo-30-5g-6gb-128gb-5g": {
+    "anchor": "realme-narzo-30-5g-beridzeg45-3779-4gb",
+    "records": [
+      "realme-narzo-30-5g-6gb-128gb-5g",
+      "realme-narzo-30-5g-aitoolbuzz-8830-6gb-64gb-5g",
+      "realme-narzo-30-5g-allphones-6286-6gb-64gb-5g"
+    ]
+  },
+  "realme-narzo-30a-4gb-ram-64gb-4gb-64gb-4g-lte": {
+    "anchor": "realme-narzo-30a-beridzeg45-5722-3gb",
+    "records": [
+      "realme-narzo-30a-4gb-ram-64gb-4gb-64gb-4g-lte",
+      "realme-narzo-30a-aitoolbuzz-8832-4gb-32gb-4g-lte",
+      "realme-narzo-30a-allphones-6369-4gb-32gb-4g-lte"
+    ]
+  },
+  "realme-narzo-50-pro": {
+    "anchor": "realme-narzo-50-pro-beridzeg45-3759-6gb",
+    "records": [
+      "realme-narzo-50-pro-aitoolbuzz-8835-8gb-128gb-5g",
+      "realme-narzo-50-pro-allphones-6411-8gb-128gb-5g"
+    ]
+  },
+  "realme-narzo-50i-4gb-64gb-4g": {
+    "anchor": "realme-narzo-50i-beridzeg45-5221-2gb",
+    "records": [
+      "realme-narzo-50i-4gb-64gb-4g",
+      "realme-narzo-50i-aitoolbuzz-8838-4gb-32gb-4g-lte",
+      "realme-narzo-50i-allphones-6299-4gb-32gb-4g-lte"
+    ]
+  },
+  "realme-narzo-50i-prime-4gb-64gb-4g": {
+    "anchor": "realme-narzo-50i-prime-beridzeg45-2119-3gb",
+    "records": [
+      "realme-narzo-50i-prime-4gb-64gb-4g",
+      "realme-narzo-50i-prime-4gb-64gb-4g-lte",
+      "realme-narzo-50i-prime-aitoolbuzz-8839-4gb-32gb-4g-lte",
+      "realme-narzo-50i-prime-allphones-6415-4gb-32gb-4g-lte"
+    ]
+  },
+  "realme-narzo-n55-allphones-6417-8gb-64gb-4g-lte": {
+    "anchor": "realme-narzo-n55-beridzeg45-5228-4gb",
+    "records": [
+      "realme-narzo-n55-aitoolbuzz-8850-8gb-64gb-4g-lte",
+      "realme-narzo-n55-allphones-6417-8gb-64gb-4g-lte"
+    ]
+  },
+  "realme-q-8gb-128gb-4g-lte": {
+    "anchor": "realme-q-beridzeg45-5917-4gb",
+    "records": [
+      "realme-q-8gb-128gb-4g-lte",
+      "realme-q-aitoolbuzz-8873-8gb-64gb-4g-lte",
+      "realme-q-allphones-6335-8gb-64gb-4g-lte"
+    ]
+  },
+  "realme-q3-pro-5g-8gb-256gb-5g": {
+    "anchor": "realme-q3-pro-5g-beridzeg45-191-6gb",
+    "records": [
+      "realme-q3-pro-5g-8gb-256gb-5g",
+      "realme-q3-pro-5g-aitoolbuzz-8878-8gb-128gb-5g",
+      "realme-q3-pro-5g-allphones-6381-8gb-128gb-5g"
+    ]
+  },
+  "realme-q3i-5g-6gb-128gb-5g": {
+    "anchor": "realme-q3i-5g-beridzeg45-2108-4gb",
+    "records": [
+      "realme-q3i-5g-6gb-128gb-5g",
+      "realme-q3i-5g-aitoolbuzz-8880-6gb-128gb-5g",
+      "realme-q3i-5g-allphones-6380-6gb-128gb-5g"
+    ]
+  },
+  "realme-q5": {
+    "anchor": "realme-q5-beridzeg45-1416-6gb",
+    "records": [
+      "realme-q5-aitoolbuzz-8883-8gb-128gb-5g",
+      "realme-q5-allphones-6405-8gb-128gb-5g"
+    ]
+  },
+  "realme-v11-5g-6gb-128gb-5g": {
+    "anchor": "realme-v11-5g-beridzeg45-6849-4gb",
+    "records": [
+      "realme-v11-5g-6gb-128gb-5g",
+      "realme-v11-5g-aitoolbuzz-8889-6gb-128gb-5g",
+      "realme-v11-5g-allphones-6368-6gb-128gb-5g"
+    ]
+  },
+  "realme-v11s-5g-6gb-128gb-5g": {
+    "anchor": "realme-v11s-5g-beridzeg45-620-4gb",
+    "records": [
+      "realme-v11s-5g-6gb-128gb-5g",
+      "realme-v11s-5g-aitoolbuzz-8890-6gb-128gb-5g",
+      "realme-v11s-5g-allphones-6298-6gb-128gb-5g"
+    ]
+  },
+  "realme-v15-5g-8gb-128gb-5g": {
+    "anchor": "realme-v15-5g-beridzeg45-1042-6gb",
+    "records": [
+      "realme-v15-5g-8gb-128gb-5g",
+      "realme-v15-5g-aitoolbuzz-8892-8gb-128gb-5g",
+      "realme-v15-5g-allphones-6365-8gb-128gb-5g"
+    ]
+  },
+  "realme-v20-8gb-128gb-5g": {
+    "anchor": "realme-v20-beridzeg45-3501-4gb",
+    "records": [
+      "realme-v20-8gb-128gb-5g",
+      "realme-v20-aitoolbuzz-8893-8gb-64gb-5g",
+      "realme-v20-allphones-6277-8gb-64gb-5g"
+    ]
+  },
+  "realme-v23-12gb-256gb-5g": {
+    "anchor": "realme-v23-beridzeg45-6592-8gb",
+    "records": [
+      "realme-v23-12gb-256gb-5g",
+      "realme-v23-aitoolbuzz-8895-12gb-256gb-5g",
+      "realme-v23-allphones-6407-12gb-256gb-5g"
+    ]
+  },
+  "realme-v50s-8gb-256gb-5g": {
+    "anchor": "realme-v50s-beridzeg45-5719-6gb",
+    "records": [
+      "realme-v50s-8gb-256gb-5g",
+      "realme-v50s-aitoolbuzz-8901-8gb-128gb-5g",
+      "realme-v50s-allphones-6436-8gb-128gb-5g"
+    ]
+  },
+  "realme-x-8gb-256gb-4g-lte": {
+    "anchor": "realme-x-beridzeg45-7085-4gb",
+    "records": [
+      "realme-x-8gb-256gb-4g-lte",
+      "realme-x-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "realme-x-aitoolbuzz-8913-8gb-64gb-4g-lte",
+      "realme-x-allphones-6331-8gb-64gb-4g-lte"
+    ]
+  },
+  "realme-x2-8gb-256gb-4g-lte": {
+    "anchor": "realme-x2-beridzeg45-6562-4gb",
+    "records": [
+      "realme-x2-8gb-256gb-4g-lte",
+      "realme-x2-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "realme-x2-aitoolbuzz-8914-8gb-64gb-4g-lte",
+      "realme-x2-allphones-6337-8gb-64gb-4g-lte"
+    ]
+  },
+  "realme-x7-max-5g-12gb-256gb-5g": {
+    "anchor": "realme-x7-max-5g-beridzeg45-4740-8gb",
+    "records": [
+      "realme-x7-max-5g-12gb-256gb-5g",
+      "realme-x7-max-5g-aitoolbuzz-8925-12gb-128gb-5g",
+      "realme-x7-max-5g-allphones-6287-12gb-128gb-5g"
+    ]
+  },
+  "realme-x7-pro": {
+    "anchor": "realme-x7-pro-beridzeg45-3800-6gb",
+    "records": [
+      "realme-x7-pro-8gb-256gb-5g",
+      "realme-x7-pro-aitoolbuzz-8926-8gb-128gb-5g",
+      "realme-x7-pro-allphones-6311-8gb-128gb-5g"
+    ]
+  },
+  "realme-x7-pro-ultra-12gb-256gb-5g": {
+    "anchor": "realme-x7-pro-ultra-beridzeg45-5798-8gb",
+    "records": [
+      "realme-x7-pro-ultra-12gb-256gb-5g",
+      "realme-x7-pro-ultra-aitoolbuzz-8927-12gb-128gb-5g",
+      "realme-x7-pro-ultra-allphones-6378-12gb-128gb-5g"
+    ]
+  },
+  "redmi-10x-4g": {
+    "anchor": "xiaomi-redmi-10x-4g-beridzeg45-6778-4gb",
+    "records": [
+      "xiaomi-redmi-10x-4g-aitoolbuzz-12913-6gb-128gb-4g-lte",
+      "xiaomi-redmi-10x-4g-allphones-8145-6gb-128gb-4g-lte",
+      "xiaomi-redmi-10x-4g-scrapegsma-804"
+    ]
+  },
+  "redmi-10x-5g": {
+    "anchor": "xiaomi-redmi-10x-5g-beridzeg45-4284-6gb",
+    "records": [
+      "xiaomi-redmi-10x-5g-8gb-256gb-5g",
+      "xiaomi-redmi-10x-5g-8gb-ram-128gb-8gb-128gb-5g",
+      "xiaomi-redmi-10x-5g-aitoolbuzz-12914-8gb-64gb-5g",
+      "xiaomi-redmi-10x-5g-allphones-8146-8gb-64gb-5g",
+      "xiaomi-redmi-10x-5g-scrapegsma-803"
+    ]
+  },
+  "redmi-5": {
+    "anchor": "xiaomi-redmi-5-beridzeg45-5610-2gb",
+    "records": [
+      "xiaomi-redmi-5-4gb-64gb-4g-lte",
+      "xiaomi-redmi-5-aitoolbuzz-12948-4gb-16gb-4g-lte",
+      "xiaomi-redmi-5-allphones-8241-4gb-16gb-4g-lte",
+      "xiaomi-redmi-5-scrapegsma-10187"
+    ]
+  },
+  "redmi-5-plus-redmi-note-5": {
+    "anchor": "xiaomi-redmi-5-plus-beridzeg45-3308-3gb",
+    "records": [
+      "xiaomi-redmi-5-plus-aitoolbuzz-12949-4gb-32gb-4g-lte",
+      "xiaomi-redmi-5-plus-allphones-8242-4gb-32gb-4g-lte",
+      "xiaomi-redmi-5-plus-redmi-note-5-4gb-64gb-4g-lte",
+      "xiaomi-redmi-5-plus-redmi-note-5-scrapegsma-853"
+    ]
+  },
+  "redmi-6": {
+    "anchor": "xiaomi-redmi-6-beridzeg45-5763-3gb",
+    "records": [
+      "xiaomi-redmi-6-4gb-64gb-4g-lte",
+      "xiaomi-redmi-6-aitoolbuzz-12951-4gb-32gb-4g-lte",
+      "xiaomi-redmi-6-allphones-8252-4gb-32gb-4g-lte",
+      "xiaomi-redmi-6-scrapegsma-10176"
+    ]
+  },
+  "redmi-8a": {
+    "anchor": "xiaomi-redmi-8a-beridzeg45-1571-2gb",
+    "records": [
+      "xiaomi-redmi-8a-4gb-64gb-4g-lte",
+      "xiaomi-redmi-8a-aitoolbuzz-12956-4gb-32gb-4g-lte",
+      "xiaomi-redmi-8a-allphones-8276-4gb-32gb-4g-lte",
+      "xiaomi-redmi-8a-scrapegsma-834"
+    ]
+  },
+  "redmi-8a-dual": {
+    "anchor": "xiaomi-redmi-8a-dual-beridzeg45-1394-2gb",
+    "records": [
+      "xiaomi-redmi-8a-dual-3gb-64gb-4g-lte",
+      "xiaomi-redmi-8a-dual-3gb-ram-32gb-3gb-32gb-4g-lte",
+      "xiaomi-redmi-8a-dual-aitoolbuzz-12957-3gb-32gb-4g-lte",
+      "xiaomi-redmi-8a-dual-allphones-8285-3gb-32gb-4g-lte",
+      "xiaomi-redmi-8a-dual-scrapegsma-823"
+    ]
+  },
+  "redmi-8a-pro": {
+    "anchor": "xiaomi-redmi-8a-pro-beridzeg45-3584-2gb",
+    "records": [
+      "xiaomi-redmi-8a-pro-3gb-32gb-4g-lte",
+      "xiaomi-redmi-8a-pro-aitoolbuzz-12958-3gb-32gb-4g-lte",
+      "xiaomi-redmi-8a-pro-allphones-8286-3gb-32gb-4g-lte",
+      "xiaomi-redmi-8a-pro-scrapegsma-822"
+    ]
+  },
+  "redmi-k50": {
+    "anchor": "xiaomi-redmi-k50-beridzeg45-6026-8gb",
+    "records": [
+      "xiaomi-redmi-k50-12gb-512gb-5g",
+      "xiaomi-redmi-k50-aitoolbuzz-12998-12gb-128gb-5g",
+      "xiaomi-redmi-k50-allphones-8358-12gb-128gb-5g"
+    ]
+  },
+  "redmi-k50-gaming": {
+    "anchor": "xiaomi-redmi-k50-gaming-beridzeg45-2171-8gb",
+    "records": [
+      "xiaomi-redmi-k50-gaming-aitoolbuzz-12999-12gb-128gb-5g",
+      "xiaomi-redmi-k50-gaming-allphones-8113-12gb-128gb-5g"
+    ]
+  },
+  "redmi-k50-pro": {
+    "anchor": "xiaomi-redmi-k50-pro-beridzeg45-6556-8gb",
+    "records": [
+      "xiaomi-redmi-k50-pro-aitoolbuzz-13000-12gb-128gb-5g",
+      "xiaomi-redmi-k50-pro-allphones-8359-12gb-128gb-5g"
+    ]
+  },
+  "redmi-note-10-pro-max": {
+    "anchor": "xiaomi-redmi-note-10-pro-max-beridzeg45-5229-6gb",
+    "records": [
+      "xiaomi-redmi-note-10-pro-max-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "xiaomi-redmi-note-10-pro-max-aitoolbuzz-13020-8gb-64gb-4g-lte",
+      "xiaomi-redmi-note-10-pro-max-allphones-8324-8gb-64gb-4g-lte"
+    ]
+  },
+  "redmi-note-11se": {
+    "anchor": "xiaomi-redmi-note-11se-beridzeg45-1905-4gb",
+    "records": [
+      "xiaomi-redmi-note-11se-8gb-128gb-5g",
+      "xiaomi-redmi-note-11se-aitoolbuzz-13037-8gb-128gb-5g",
+      "xiaomi-redmi-note-11se-allphones-8372-8gb-128gb-5g"
+    ]
+  },
+  "redmi-note-11t-pro": {
+    "anchor": "xiaomi-redmi-note-11t-pro-beridzeg45-1725-6gb",
+    "records": [
+      "xiaomi-redmi-note-11t-pro-12gb-512gb-5g",
+      "xiaomi-redmi-note-11t-pro-aitoolbuzz-13039-12gb-128gb-5g",
+      "xiaomi-redmi-note-11t-pro-allphones-8373-12gb-128gb-5g"
+    ]
+  },
+  "redmi-note-3-mediatek": {
+    "anchor": "xiaomi-redmi-note-3-beridzeg45-730-2gb",
+    "records": [
+      "xiaomi-redmi-note-3-3gb-32gb-4g",
+      "xiaomi-redmi-note-3-allphones-8222-3gb-16gb-4g-lte",
+      "xiaomi-redmi-note-3-mediatek-3gb-32gb-4g-lte",
+      "xiaomi-redmi-note-3-mediatek-scrapegsma-10222"
+    ]
+  },
+  "redmi-note-4x": {
+    "anchor": "xiaomi-redmi-note-4x-beridzeg45-5537-3gb",
+    "records": [
+      "xiaomi-redmi-note-4x",
+      "xiaomi-redmi-note-4x-4gb-64gb-4g-lte",
+      "xiaomi-redmi-note-4x-aitoolbuzz-13078-4gb-16gb-4g-lte",
+      "xiaomi-redmi-note-4x-allphones-8184-4gb-16gb-4g-lte",
+      "xiaomi-redmi-note-4x-scrapegsma-10199"
+    ]
+  },
+  "redmi-note-5-ai-dual-camera": {
+    "anchor": "xiaomi-redmi-note-5-ai-dual-camera-beridzeg45-5931-3gb",
+    "records": [
+      "xiaomi-redmi-note-5-ai-dual-camera-6gb-64gb-4g-lte",
+      "xiaomi-redmi-note-5-ai-dual-camera-aitoolbuzz-13079-6gb-32gb-4g-lte",
+      "xiaomi-redmi-note-5-ai-dual-camera-allphones-8245-6gb-32gb-4g-lte",
+      "xiaomi-redmi-note-5-ai-dual-camera-scrapegsma-10183"
+    ]
+  },
+  "redmi-note-7-pro": {
+    "anchor": "xiaomi-redmi-note-7-pro-beridzeg45-3717-4gb",
+    "records": [
+      "xiaomi-redmi-note-7-pro-6gb-128gb-4g-lte",
+      "xiaomi-redmi-note-7-pro-6gb-ram-64gb-6gb-64gb-4g-lte",
+      "xiaomi-redmi-note-7-pro-aitoolbuzz-13083-6gb-64gb-4g-lte",
+      "xiaomi-redmi-note-7-pro-allphones-8160-6gb-64gb-4g-lte",
+      "xiaomi-redmi-note-7-pro-scrapegsma-10157"
+    ]
+  },
+  "redmi-note-7s": {
+    "anchor": "xiaomi-redmi-note-7s-beridzeg45-6259-3gb",
+    "records": [
+      "xiaomi-redmi-note-7s-4gb-64gb-4g-lte",
+      "xiaomi-redmi-note-7s-4gb-ram-64gb-4gb-64gb-4g-lte",
+      "xiaomi-redmi-note-7s-aitoolbuzz-13084-4gb-32gb-4g-lte",
+      "xiaomi-redmi-note-7s-allphones-8164-4gb-32gb-4g-lte",
+      "xiaomi-redmi-note-7s-scrapegsma-851"
+    ]
+  },
+  "redmi-note-8": {
+    "anchor": "xiaomi-redmi-note-8-beridzeg45-3120-3gb",
+    "records": [
+      "xiaomi-redmi-note-8-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "xiaomi-redmi-note-8-aitoolbuzz-13085-6gb-32gb-4g-lte",
+      "xiaomi-redmi-note-8-allphones-8169-6gb-32gb-4g-lte"
+    ]
+  },
+  "redmi-note-8-2021": {
+    "anchor": "xiaomi-redmi-note-8-2021-beridzeg45-4882-3gb",
+    "records": [
+      "xiaomi-redmi-note-8-2021-4gb-64gb-4g-lte",
+      "xiaomi-redmi-note-8-2021-aitoolbuzz-13086-4gb-64gb-4g-lte",
+      "xiaomi-redmi-note-8-2021-allphones-8329-4gb-64gb-4g-lte"
+    ]
+  },
+  "redmi-note-8t": {
+    "anchor": "xiaomi-redmi-note-8t-beridzeg45-4162-3gb",
+    "records": [
+      "xiaomi-redmi-note-8t-4gb-128gb-4g-lte",
+      "xiaomi-redmi-note-8t-aitoolbuzz-13088-4gb-32gb-4g-lte",
+      "xiaomi-redmi-note-8t-allphones-8281-4gb-32gb-4g-lte",
+      "xiaomi-redmi-note-8t-scrapegsma-827"
+    ]
+  },
+  "redmi-note-9-pro-max": {
+    "anchor": "xiaomi-redmi-note-9-pro-max-beridzeg45-2243-6gb",
+    "records": [
+      "xiaomi-redmi-note-9-pro-max-8gb-128gb-4g-lte",
+      "xiaomi-redmi-note-9-pro-max-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "xiaomi-redmi-note-9-pro-max-aitoolbuzz-13095-8gb-64gb-4g-lte",
+      "xiaomi-redmi-note-9-pro-max-allphones-8292-8gb-64gb-4g-lte",
+      "xiaomi-redmi-note-9-pro-max-scrapegsma-816"
+    ]
+  },
+  "redmi-s2-redmi-y2": {
+    "anchor": "xiaomi-redmi-s2-beridzeg45-1735-3gb",
+    "records": [
+      "xiaomi-redmi-s2-aitoolbuzz-13106-4gb-32gb-4g-lte",
+      "xiaomi-redmi-s2-allphones-8247-4gb-32gb-4g-lte",
+      "xiaomi-redmi-s2-redmi-y2-4gb-64gb-4g-lte",
+      "xiaomi-redmi-s2-redmi-y2-scrapegsma-10181"
+    ]
+  },
+  "redmi-y1-note-5a": {
+    "anchor": "xiaomi-redmi-y1-beridzeg45-261-3gb",
+    "records": [
+      "xiaomi-redmi-y1-aitoolbuzz-13120-4gb-32gb-4g-lte",
+      "xiaomi-redmi-y1-allphones-8239-4gb-32gb-4g-lte",
+      "xiaomi-redmi-y1-note-5a-4gb-64gb-4g-lte",
+      "xiaomi-redmi-y1-note-5a-scrapegsma-10189"
+    ]
+  },
+  "reno-ace": {
+    "anchor": "oppo-reno-ace-beridzeg45-909-8gb",
+    "records": [
+      "oppo-reno-ace-12gb-256gb-4g-lte",
+      "oppo-reno-ace-allphones-6043-12gb-128gb-4g-lte",
+      "oppo-reno-ace-scrapegsma-442"
+    ]
+  },
+  "reno3-5g": {
+    "anchor": "oppo-reno3-5g-beridzeg45-5777-8gb",
+    "records": [
+      "oppo-reno3-12gb-256gb",
+      "oppo-reno3-5g-12gb-128gb-5g",
+      "oppo-reno3-5g-aitoolbuzz-7746-12gb-128gb-5g",
+      "oppo-reno3-5g-allphones-6048-12gb-128gb-5g",
+      "oppo-reno3-5g-scrapegsma-439"
+    ]
+  },
+  "reno4-pro-5g": {
+    "anchor": "oppo-reno4-pro-5g-beridzeg45-2661-8gb",
+    "records": [
+      "oppo-reno4-pro-12gb-256gb",
+      "oppo-reno4-pro-5g-allphones-6069-12gb-128gb-5g",
+      "oppo-reno4-pro-5g-scrapegsma-425"
+    ]
+  },
+  "reno5-pro-5g": {
+    "anchor": "oppo-reno5-pro-5g-beridzeg45-3253-8gb",
+    "records": [
+      "oppo-reno5-pro-12gb-256gb",
+      "oppo-reno5-pro-5g-12gb-256gb-5g",
+      "oppo-reno5-pro-5g-aitoolbuzz-7763-12gb-128gb-5g",
+      "oppo-reno5-pro-5g-allphones-5937-12gb-128gb-5g"
+    ]
+  },
+  "reno6-pro-5g": {
+    "anchor": "oppo-reno6-pro-5g-beridzeg45-2149-8gb",
+    "records": [
+      "oppo-reno6-pro-12gb-256gb",
+      "oppo-reno6-pro-5g-aitoolbuzz-7769-12gb-128gb-5g",
+      "oppo-reno6-pro-5g-allphones-6104-12gb-128gb-5g"
+    ]
+  },
+  "reno7-pro-5g": {
+    "anchor": "oppo-reno7-pro-5g-beridzeg45-3213-8gb",
+    "records": [
+      "oppo-reno7-pro-12gb-256gb",
+      "oppo-reno7-pro-5g-allphones-5919-12gb-256gb-5g"
+    ]
+  },
+  "rx17-pro": {
+    "anchor": "oppo-rx17-pro-beridzeg45-4983-6gb",
+    "records": [
+      "oppo-rx17-pro-8gb-128gb-4g",
+      "oppo-rx17-pro-8gb-128gb-4g-lte",
+      "oppo-rx17-pro-aitoolbuzz-7794-8gb-128gb-4g-lte",
+      "oppo-rx17-pro-allphones-6035-8gb-128gb-4g-lte",
+      "oppo-rx17-pro-scrapegsma-6962"
+    ]
+  },
+  "s5": {
+    "anchor": "lenovo-s5-beridzeg45-1045-3gb",
+    "records": [
+      "lenovo-s5-4gb-128gb-4g-lte",
+      "lenovo-s5-4gb-64gb-4g-lte",
+      "lenovo-s5-aitoolbuzz-4678-4gb-32gb-4g-lte",
+      "lenovo-s5-allphones-3836-4gb-32gb-4g-lte",
+      "lenovo-s5-scrapegsma-4749"
+    ]
+  },
+  "samsung-galaxy-a04e-3gb-32gb-4g": {
+    "anchor": "samsung-galaxy-a04e-aitoolbuzz-9378-4gb-32gb-4g-lte",
+    "records": [
+      "samsung-galaxy-a04e-3gb-32gb-4g",
+      "samsung-galaxy-a04e-3gb-32gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-a10-4gb-32gb-4g-lte": {
+    "anchor": "samsung-galaxy-a10-beridzeg45-1122-2gb",
+    "records": [
+      "samsung-galaxy-a10-4gb-32gb-4g-lte",
+      "samsung-galaxy-a10-aitoolbuzz-9384-4gb-32gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-a24-4g-8gb-128gb-4g-lte": {
+    "anchor": "samsung-galaxy-a24-4g-beridzeg45-817-4gb",
+    "records": [
+      "samsung-galaxy-a24-4g-8gb-128gb-4g-lte",
+      "samsung-galaxy-a24-4g-aitoolbuzz-9410-8gb-128gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-a41-8gb-64gb-4g-lte": {
+    "anchor": "galaxy-a41",
+    "records": [
+      "samsung-galaxy-a41-8gb-64gb-4g-lte",
+      "samsung-galaxy-a41-aitoolbuzz-9427-8gb-64gb-4g-lte",
+      "samsung-galaxy-a41-allphones-6537-8gb-64gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-a56-12gb-256gb-5g": {
+    "anchor": "galaxy-a56",
+    "records": [
+      "samsung-galaxy-a56-12gb-256gb-5g",
+      "samsung-galaxy-a56-aitoolbuzz-9444-12gb-128gb-5g"
+    ]
+  },
+  "samsung-galaxy-a6-2018-4gb-64gb-4g-lte": {
+    "anchor": "samsung-galaxy-a6-beridzeg45-242-3gb",
+    "records": [
+      "samsung-galaxy-a6-2018-4gb-64gb-4g-lte",
+      "samsung-galaxy-a6-2018-scrapegsma-7881",
+      "samsung-galaxy-a6-aitoolbuzz-9445-4gb-32gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-f02s-4gb-64gb-4g-lte": {
+    "anchor": "samsung-galaxy-f02s-beridzeg45-4196-3gb",
+    "records": [
+      "samsung-galaxy-f02s-4gb-64gb-4g-lte",
+      "samsung-galaxy-f02s-aitoolbuzz-9520-4gb-32gb-4g-lte",
+      "samsung-galaxy-f02s-allphones-6524-4gb-32gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-f13-6gb-128gb-4g": {
+    "anchor": "samsung-galaxy-f13-4gb-64gb-4g-lte",
+    "records": [
+      "samsung-galaxy-f13-6gb-128gb-4g",
+      "samsung-galaxy-f13-6gb-128gb-4g-lte",
+      "samsung-galaxy-f13-aitoolbuzz-9525-6gb-64gb-4g-lte",
+      "samsung-galaxy-f13-allphones-6506-6gb-64gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-folder2-3gb-32gb-4g-lte": {
+    "anchor": "samsung-galaxy-folder2-beridzeg45-5830-2gb",
+    "records": [
+      "samsung-galaxy-folder2-3gb-32gb-4g-lte",
+      "samsung-galaxy-folder2-aitoolbuzz-9547-3gb-16gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-j7-nxt-3gb-32gb-4g-lte": {
+    "anchor": "samsung-galaxy-j7-nxt-beridzeg45-3098-2gb",
+    "records": [
+      "samsung-galaxy-j7-nxt-3gb-32gb-4g-lte",
+      "samsung-galaxy-j7-nxt-aitoolbuzz-9596-3gb-16gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-m02s-4gb-64gb-4g-lte": {
+    "anchor": "samsung-galaxy-m02s-beridzeg45-1520-3gb",
+    "records": [
+      "samsung-galaxy-m02s-4gb-64gb-4g-lte",
+      "samsung-galaxy-m02s-4gb-ram-64gb-4gb-64gb-4g-lte",
+      "samsung-galaxy-m02s-aitoolbuzz-9610-4gb-32gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-m12-india-6gb-128gb-4g-lte": {
+    "anchor": "samsung-galaxy-m12-beridzeg45-4135-4gb",
+    "records": [
+      "samsung-galaxy-m12-aitoolbuzz-9618-6gb-64gb-4g-lte",
+      "samsung-galaxy-m12-allphones-6516-6gb-64gb-4g-lte",
+      "samsung-galaxy-m12-india-6gb-128gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-m21-2021-6gb-128gb-4g-lte": {
+    "anchor": "samsung-galaxy-m21-2021-beridzeg45-4139-4gb",
+    "records": [
+      "samsung-galaxy-m21-2021-6gb-128gb-4g-lte",
+      "samsung-galaxy-m21-2021-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "samsung-galaxy-m21-2021-aitoolbuzz-9628-6gb-64gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-m31-8gb-128gb-4g": {
+    "anchor": "samsung-galaxy-m31-beridzeg45-3413-6gb",
+    "records": [
+      "samsung-galaxy-m31-8gb-128gb-4g",
+      "samsung-galaxy-m31-8gb-128gb-4g-lte",
+      "samsung-galaxy-m31-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "samsung-galaxy-m31-aitoolbuzz-9634-8gb-64gb-4g-lte",
+      "samsung-galaxy-m31-allphones-6534-8gb-64gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-m31s-8gb-128gb-4g-lte": {
+    "anchor": "samsung-galaxy-m31s-beridzeg45-3517-6gb",
+    "records": [
+      "samsung-galaxy-m31s-8gb-128gb-4g-lte",
+      "samsung-galaxy-m31s-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "samsung-galaxy-m31s-aitoolbuzz-9636-8gb-128gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-m32-5g-8gb-128gb-5g": {
+    "anchor": "samsung-galaxy-m32-5g-beridzeg45-1329-6gb",
+    "records": [
+      "samsung-galaxy-m32-5g-8gb-128gb-5g",
+      "samsung-galaxy-m32-5g-8gb-ram-128gb-8gb-128gb-5g",
+      "samsung-galaxy-m32-5g-aitoolbuzz-9638-8gb-128gb-5g"
+    ]
+  },
+  "samsung-galaxy-m42-5g-8gb-ram-128gb-8gb-128gb-5g": {
+    "anchor": "samsung-galaxy-m42-5g-beridzeg45-2067-6gb",
+    "records": [
+      "samsung-galaxy-m42-5g-8gb-ram-128gb-8gb-128gb-5g",
+      "samsung-galaxy-m42-5g-allphones-6528-8gb-128gb-5g"
+    ]
+  },
+  "samsung-galaxy-note20-ultra-12gb-256gb-4g": {
+    "anchor": "samsung-galaxy-note20-ultra-beridzeg45-3557-8gb",
+    "records": [
+      "samsung-galaxy-note20-ultra-12gb-256gb-4g",
+      "samsung-galaxy-note20-ultra-aitoolbuzz-9692-12gb-256gb-4g-lte"
+    ]
+  },
+  "samsung-galaxy-s10-scrapegsma-7837": {
+    "anchor": "galaxy-s10-plus",
+    "records": [
+      "samsung-galaxy-s10-plus-aitoolbuzz-9754-12gb-128gb-4g-lte",
+      "samsung-galaxy-s10-plus-allphones-6558-12gb-128gb-4g-lte",
+      "samsung-galaxy-s10-scrapegsma-7837"
+    ]
+  },
+  "samsung-galaxy-s10e-8gb-128gb-4g": {
+    "anchor": "galaxy-s10e",
+    "records": [
+      "samsung-galaxy-s10e-8gb-128gb-4g",
+      "samsung-galaxy-s10e-aitoolbuzz-9755-8gb-128gb-4g-lte",
+      "samsung-galaxy-s10e-allphones-6556-8gb-128gb-4g-lte",
+      "samsung-galaxy-s10e-scrapegsma-7839"
+    ]
+  },
+  "samsung-galaxy-s8-scrapegsma-7905": {
+    "anchor": "galaxy-s8-plus",
+    "records": [
+      "samsung-galaxy-s8-plus-aitoolbuzz-9817-6gb-64gb-4g-lte",
+      "samsung-galaxy-s8-scrapegsma-7905"
+    ]
+  },
+  "t1-5g": {
+    "anchor": "vivo-t1-5g-beridzeg45-5354-4gb",
+    "records": [
+      "vivo-t1-5g-8gb-ram-128gb-8gb-128gb-5g",
+      "vivo-t1-5g-aitoolbuzz-12079-8gb-128gb-5g",
+      "vivo-t1-5g-allphones-7625-8gb-128gb-5g"
+    ]
+  },
+  "tcl-10-plus-8gb-256gb-4g-lte": {
+    "anchor": "tcl-10-plus-beridzeg45-6617-6gb",
+    "records": [
+      "tcl-10-plus-8gb-256gb-4g-lte",
+      "tcl-10-plus-allphones-2450-8gb-64gb-4g-lte"
+    ]
+  },
+  "tcl-20e-4gb-128gb-4g-lte": {
+    "anchor": "tcl-20e-beridzeg45-4342-3gb",
+    "records": [
+      "tcl-20e-4gb-128gb-4g-lte",
+      "tcl-20e-aitoolbuzz-11179-4gb",
+      "tcl-20e-allphones-2470-4gb-64gb-4g-lte"
+    ]
+  },
+  "tcl-20s-6gb-256gb-4g-lte": {
+    "anchor": "tcl-20s-beridzeg45-4238-4gb",
+    "records": [
+      "tcl-20s-6gb-256gb-4g-lte",
+      "tcl-20s-aitoolbuzz-11182-6gb",
+      "tcl-20s-allphones-2462-6gb-128gb-4g-lte"
+    ]
+  },
+  "tecno-camon-18-allphones-1202-6gb-128gb-4g-lte": {
+    "anchor": "tecno-camon-18-beridzeg45-2904-4gb",
+    "records": [
+      "tecno-camon-18-aitoolbuzz-11265-6gb-128gb-4g-lte",
+      "tecno-camon-18-allphones-1202-6gb-128gb-4g-lte"
+    ]
+  },
+  "tecno-camon-i4-4gb-64gb-4g-lte": {
+    "anchor": "tecno-camon-i4-beridzeg45-1020-2gb",
+    "records": [
+      "tecno-camon-i4-4gb-64gb-4g-lte",
+      "tecno-camon-i4-aitoolbuzz-11293-4gb-32gb-4g-lte",
+      "tecno-camon-i4-allphones-760-4gb-32gb-4g-lte"
+    ]
+  },
+  "tecno-pova-2-6gb-ram-128gb-6gb-128gb-4g-lte": {
+    "anchor": "tecno-pova-2-beridzeg45-2105-4gb",
+    "records": [
+      "tecno-pova-2-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "tecno-pova-2-aitoolbuzz-11344-6gb-64gb-4g-lte",
+      "tecno-pova-2-allphones-1196-6gb-64gb-4g-lte"
+    ]
+  },
+  "tecno-pova-3-6gb-ram-128gb-6gb-128gb-4g-lte": {
+    "anchor": "tecno-pova-3-beridzeg45-5438-4gb",
+    "records": [
+      "tecno-pova-3-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "tecno-pova-3-aitoolbuzz-11345-6gb-64gb-4g-lte",
+      "tecno-pova-3-allphones-1220-6gb-64gb-4g-lte"
+    ]
+  },
+  "tecno-pova-allphones-792-6gb-64gb-4g-lte": {
+    "anchor": "tecno-pova-beridzeg45-3456-4gb",
+    "records": [
+      "tecno-pova-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "tecno-pova-allphones-792-6gb-64gb-4g-lte"
+    ]
+  },
+  "tecno-spark-5-pro-4gb-64gb-4g": {
+    "anchor": "tecno-spark-5-pro-beridzeg45-719-3gb",
+    "records": [
+      "tecno-spark-5-pro-4gb-64gb-4g",
+      "tecno-spark-5-pro-4gb-64gb-4g-lte",
+      "tecno-spark-5-pro-aitoolbuzz-11382-4gb-64gb-4g-lte",
+      "tecno-spark-5-pro-allphones-782-4gb-64gb-4g-lte"
+    ]
+  },
+  "tecno-spark-go-2024-4gb-64gb-4g": {
+    "anchor": "tecno-spark-go-2024-beridzeg45-911-3gb",
+    "records": [
+      "tecno-spark-go-2024-4gb-64gb-4g",
+      "tecno-spark-go-2024-4gb-ram-128gb-4gb-128gb-4g-lte",
+      "tecno-spark-go-2024-aitoolbuzz-11407-4gb-64gb-4g-lte",
+      "tecno-spark-go-2024-allphones-1829-4gb-64gb-4g-lte"
+    ]
+  },
+  "u1": {
+    "anchor": "realme-u1-beridzeg45-3096-3gb",
+    "records": [
+      "realme-u1-4gb-64gb-4g-lte",
+      "realme-u1-aitoolbuzz-8888-4gb-32gb-4g-lte",
+      "realme-u1-allphones-6326-4gb-32gb-4g-lte",
+      "realme-u1-scrapegsma-7771"
+    ]
+  },
+  "u11-life": {
+    "anchor": "htc-u11-life-beridzeg45-2080-3gb",
+    "records": [
+      "htc-u11-life-4gb-64gb-4g-lte",
+      "htc-u11-life-aitoolbuzz-3391-4gb-32gb-4g-lte",
+      "htc-u11-life-allphones-2916-4gb-32gb-4g-lte",
+      "htc-u11-life-scrapegsma-3833"
+    ]
+  },
+  "u11-plus": {
+    "anchor": "htc-u11-plus-beridzeg45-3898-4gb",
+    "records": [
+      "htc-u11-plus-6gb-4gb-4g-lte",
+      "htc-u11-plus-allphones-2917-6gb-64gb-4g-lte",
+      "htc-u11-scrapegsma-3832"
+    ]
+  },
+  "u12-life": {
+    "anchor": "htc-u12-life-beridzeg45-2701-4gb",
+    "records": [
+      "htc-u12-life-6gb-128gb-4g-lte",
+      "htc-u12-life-aitoolbuzz-3393-6gb-64gb-4g-lte",
+      "htc-u12-life-allphones-3163-6gb-64gb-4g-lte",
+      "htc-u12-life-scrapegsma-3827"
+    ]
+  },
+  "ulefone-armor-8-pro-8gb-128gb-4g-lte": {
+    "anchor": "ulefone-armor-8-pro-beridzeg45-1460-6gb",
+    "records": [
+      "ulefone-armor-8-pro-8gb-128gb-4g-lte",
+      "ulefone-armor-8-pro-aitoolbuzz-11580-8gb",
+      "ulefone-armor-8-pro-allphones-1259-8gb-128gb-4g-lte"
+    ]
+  },
+  "ulefone-note-14-4gb-64gb-4g-lte": {
+    "anchor": "ulefone-note-14-beridzeg45-6329-3gb",
+    "records": [
+      "ulefone-note-14-4gb-64gb-4g-lte",
+      "ulefone-note-14-allphones-1863-4gb-16gb-4g-lte"
+    ]
+  },
+  "view-10": {
+    "anchor": "honor-view-10-beridzeg45-160-4gb",
+    "records": [
+      "honor-view-10-6gb-128gb-4g-lte",
+      "honor-view-10-aitoolbuzz-3034-6gb-64gb-4g-lte",
+      "honor-view-10-allphones-2773-6gb-64gb-4g-lte",
+      "honor-view-10-scrapegsma-3752"
+    ]
+  },
+  "view-20": {
+    "anchor": "honor-view-20-beridzeg45-6058-6gb",
+    "records": [
+      "honor-view-20-8gb-256gb-4g",
+      "honor-view-20-8gb-256gb-4g-lte",
+      "honor-view-20-aitoolbuzz-3035-8gb-128gb-4g-lte",
+      "honor-view-20-allphones-2789-8gb-128gb-4g-lte",
+      "honor-view-20-scrapegsma-3735"
+    ]
+  },
+  "view3-pro": {
+    "anchor": "wiko-view3-pro-beridzeg45-930-4gb",
+    "records": [
+      "wiko-view3-pro-6gb-4gb-4g-lte",
+      "wiko-view3-pro-scrapegsma-796"
+    ]
+  },
+  "vivo-iqoo-10-16gb-8gb-5g": {
+    "anchor": "vivo-iqoo-10-beridzeg45-5800-8gb",
+    "records": [
+      "vivo-iqoo-10-16gb-8gb-5g",
+      "vivo-iqoo-10-allphones-7907-16gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-10-pro-12gb-8gb-5g": {
+    "anchor": "vivo-iqoo-10-pro-beridzeg45-6951-8gb",
+    "records": [
+      "vivo-iqoo-10-pro-12gb-8gb-5g",
+      "vivo-iqoo-10-pro-allphones-7908-12gb-256gb-5g"
+    ]
+  },
+  "vivo-iqoo-5-12gb-8gb-5g": {
+    "anchor": "vivo-iqoo-5-5g-beridzeg45-299-8gb",
+    "records": [
+      "vivo-iqoo-5-12gb-8gb-5g",
+      "vivo-iqoo-5-5g-allphones-7810-12gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-5-pro-12gb-8gb-5g": {
+    "anchor": "vivo-iqoo-5-pro-5g-beridzeg45-3035-8gb",
+    "records": [
+      "vivo-iqoo-5-pro-12gb-8gb-5g",
+      "vivo-iqoo-5-pro-5g-allphones-7811-12gb-256gb-5g"
+    ]
+  },
+  "vivo-iqoo-8-12gb-8gb-5g": {
+    "anchor": "vivo-iqoo-8-beridzeg45-1688-8gb",
+    "records": [
+      "vivo-iqoo-8-12gb-8gb-5g",
+      "vivo-iqoo-8-allphones-7646-12gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-8-pro-12gb-8gb-5g": {
+    "anchor": "vivo-iqoo-8-pro-beridzeg45-1319-8gb",
+    "records": [
+      "vivo-iqoo-8-pro-12gb-8gb-5g",
+      "vivo-iqoo-8-pro-allphones-7846-12gb-256gb-5g"
+    ]
+  },
+  "vivo-iqoo-9-pro-12gb-8gb-5g": {
+    "anchor": "vivo-iqoo-9-pro-beridzeg45-3813-8gb",
+    "records": [
+      "vivo-iqoo-9-pro-12gb-8gb-5g",
+      "vivo-iqoo-9-pro-allphones-7626-12gb-256gb-5g"
+    ]
+  },
+  "vivo-iqoo-neo5-s-12gb-8gb-5g": {
+    "anchor": "vivo-iqoo-neo5-s-beridzeg45-3271-8gb",
+    "records": [
+      "vivo-iqoo-neo5-s-12gb-8gb-5g",
+      "vivo-iqoo-neo5-s-allphones-7873-12gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-neo7-china-12gb-512gb-5g": {
+    "anchor": "vivo-iqoo-neo7-beridzeg45-6597-8gb",
+    "records": [
+      "vivo-iqoo-neo7-aitoolbuzz-11969-12gb-128gb-5g",
+      "vivo-iqoo-neo7-allphones-7915-12gb-128gb-5g",
+      "vivo-iqoo-neo7-china-12gb-512gb-5g"
+    ]
+  },
+  "vivo-iqoo-neo7-racing-16gb-8gb-5g": {
+    "anchor": "vivo-iqoo-neo7-racing-beridzeg45-295-8gb",
+    "records": [
+      "vivo-iqoo-neo7-racing-16gb-8gb-5g",
+      "vivo-iqoo-neo7-racing-allphones-7928-16gb-256gb-5g"
+    ]
+  },
+  "vivo-iqoo-u1-8gb-128gb-4g-lte": {
+    "anchor": "vivo-iqoo-u1-beridzeg45-5252-6gb",
+    "records": [
+      "vivo-iqoo-u1-8gb-128gb-4g-lte",
+      "vivo-iqoo-u1-aitoolbuzz-11984-8gb-64gb-4g-lte",
+      "vivo-iqoo-u1-allphones-7807-8gb-64gb-4g-lte"
+    ]
+  },
+  "vivo-iqoo-u1x-6gb-4gb-4g-lte": {
+    "anchor": "vivo-iqoo-u1x-beridzeg45-6726-4gb",
+    "records": [
+      "vivo-iqoo-u1x-6gb-4gb-4g-lte",
+      "vivo-iqoo-u1x-allphones-7659-6gb-64gb-4g-lte"
+    ]
+  },
+  "vivo-iqoo-u3-8gb-128gb-5g": {
+    "anchor": "vivo-iqoo-u3-beridzeg45-5274-6gb",
+    "records": [
+      "vivo-iqoo-u3-8gb-128gb-5g",
+      "vivo-iqoo-u3-aitoolbuzz-11986-8gb-64gb-5g",
+      "vivo-iqoo-u3-allphones-7818-8gb-64gb-5g"
+    ]
+  },
+  "vivo-iqoo-u3x-standard-6gb-4gb-4g-lte": {
+    "anchor": "vivo-iqoo-u3x-standard-beridzeg45-2843-4gb",
+    "records": [
+      "vivo-iqoo-u3x-standard-6gb-4gb-4g-lte",
+      "vivo-iqoo-u3x-standard-allphones-7845-6gb-128gb-4g-lte"
+    ]
+  },
+  "vivo-iqoo-u5-8gb-4gb-5g": {
+    "anchor": "vivo-iqoo-u5-beridzeg45-6303-4gb",
+    "records": [
+      "vivo-iqoo-u5-8gb-4gb-5g",
+      "vivo-iqoo-u5-allphones-7876-8gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-u5e-6gb-128gb-5g": {
+    "anchor": "vivo-iqoo-u5e-beridzeg45-3526-4gb",
+    "records": [
+      "vivo-iqoo-u5e-6gb-128gb-5g",
+      "vivo-iqoo-u5e-aitoolbuzz-11990-6gb-128gb-5g",
+      "vivo-iqoo-u5e-allphones-7904-6gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-z1-12gb-256gb-5g": {
+    "anchor": "vivo-iqoo-z1-beridzeg45-3139-6gb",
+    "records": [
+      "vivo-iqoo-z1-12gb-256gb-5g",
+      "vivo-iqoo-z1-aitoolbuzz-11995-12gb-128gb-5g",
+      "vivo-iqoo-z1-allphones-7797-12gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-z1x-8gb-6gb-5g": {
+    "anchor": "vivo-iqoo-z1x-beridzeg45-5176-6gb",
+    "records": [
+      "vivo-iqoo-z1x-8gb-6gb-5g",
+      "vivo-iqoo-z1x-allphones-7805-8gb-64gb-5g"
+    ]
+  },
+  "vivo-iqoo-z3-12gb-6gb-5g": {
+    "anchor": "vivo-iqoo-z3-beridzeg45-5504-6gb",
+    "records": [
+      "vivo-iqoo-z3-12gb-6gb-5g",
+      "vivo-iqoo-z3-allphones-7836-12gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-z5-12gb-8gb-5g": {
+    "anchor": "vivo-iqoo-z5-beridzeg45-4183-8gb",
+    "records": [
+      "vivo-iqoo-z5-12gb-8gb-5g",
+      "vivo-iqoo-z5-allphones-7853-12gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-z5x-8gb-256gb-5g": {
+    "anchor": "vivo-iqoo-z5x-beridzeg45-1049-6gb",
+    "records": [
+      "vivo-iqoo-z5x-8gb-256gb-5g",
+      "vivo-iqoo-z5x-aitoolbuzz-12004-8gb-128gb-5g",
+      "vivo-iqoo-z5x-allphones-7859-8gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-z6-8gb-4gb-5g": {
+    "anchor": "vivo-iqoo-z6-beridzeg45-6302-4gb",
+    "records": [
+      "vivo-iqoo-z6-8gb-4gb-5g",
+      "vivo-iqoo-z6-allphones-7878-8gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-z6x-8gb-256gb-5g": {
+    "anchor": "vivo-iqoo-z6x-beridzeg45-529-6gb",
+    "records": [
+      "vivo-iqoo-z6x-8gb-256gb-5g",
+      "vivo-iqoo-z6x-aitoolbuzz-12010-8gb-128gb-5g",
+      "vivo-iqoo-z6x-allphones-7607-8gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-z7x-12gb-6gb-5g": {
+    "anchor": "vivo-iqoo-z7x-beridzeg45-4686-6gb",
+    "records": [
+      "vivo-iqoo-z7x-12gb-6gb-5g",
+      "vivo-iqoo-z7x-allphones-7937-12gb-128gb-5g"
+    ]
+  },
+  "vivo-iqoo-z8x-12gb-8gb-5g": {
+    "anchor": "vivo-iqoo-z8x-beridzeg45-4922-8gb",
+    "records": [
+      "vivo-iqoo-z8x-12gb-8gb-5g",
+      "vivo-iqoo-z8x-allphones-7961-12gb-128gb-5g"
+    ]
+  },
+  "vivo-s10-12gb-256gb-5g": {
+    "anchor": "vivo-s10-beridzeg45-3831-8gb",
+    "records": [
+      "vivo-s10-12gb-256gb-5g",
+      "vivo-s10-aitoolbuzz-12046-12gb-128gb-5g",
+      "vivo-s10-allphones-7643-12gb-128gb-5g"
+    ]
+  },
+  "vivo-s10-pro-12gb-256gb-5g": {
+    "anchor": "vivo-s10-pro-beridzeg45-6749-8gb",
+    "records": [
+      "vivo-s10-pro-12gb-256gb-5g",
+      "vivo-s10-pro-aitoolbuzz-12047-12gb-128gb-5g",
+      "vivo-s10-pro-allphones-7644-12gb-128gb-5g"
+    ]
+  },
+  "vivo-s12-12gb-256gb-5g": {
+    "anchor": "vivo-s12-beridzeg45-2550-8gb",
+    "records": [
+      "vivo-s12-12gb-256gb-5g",
+      "vivo-s12-aitoolbuzz-12049-12gb-128gb-5g",
+      "vivo-s12-allphones-7874-12gb-128gb-5g"
+    ]
+  },
+  "vivo-s12-pro-12gb-256gb-5g": {
+    "anchor": "vivo-s12-pro-beridzeg45-2589-8gb",
+    "records": [
+      "vivo-s12-pro-12gb-256gb-5g",
+      "vivo-s12-pro-aitoolbuzz-12050-12gb-128gb-5g",
+      "vivo-s12-pro-allphones-7875-12gb-128gb-5g"
+    ]
+  },
+  "vivo-s15-pro-12gb-256gb-5g": {
+    "anchor": "vivo-s15-pro-beridzeg45-6688-8gb",
+    "records": [
+      "vivo-s15-pro-12gb-256gb-5g",
+      "vivo-s15-pro-aitoolbuzz-12052-12gb-256gb-5g",
+      "vivo-s15-pro-allphones-7897-12gb-256gb-5g"
+    ]
+  },
+  "vivo-s15e-12gb-256gb-5g": {
+    "anchor": "vivo-s15e-beridzeg45-3018-8gb",
+    "records": [
+      "vivo-s15e-12gb-256gb-5g",
+      "vivo-s15e-aitoolbuzz-12053-12gb-128gb-5g",
+      "vivo-s15e-allphones-7885-12gb-128gb-5g"
+    ]
+  },
+  "vivo-s16-pro-12gb-512gb-5g": {
+    "anchor": "vivo-s16-pro-beridzeg45-1315-8gb",
+    "records": [
+      "vivo-s16-pro-12gb-512gb-5g",
+      "vivo-s16-pro-aitoolbuzz-12055-12gb-256gb-5g",
+      "vivo-s16-pro-allphones-7927-12gb-256gb-5g"
+    ]
+  },
+  "vivo-s16e-12gb-256gb-5g": {
+    "anchor": "vivo-s16e-beridzeg45-4266-8gb",
+    "records": [
+      "vivo-s16e-12gb-256gb-5g",
+      "vivo-s16e-aitoolbuzz-12056-12gb-128gb-5g",
+      "vivo-s16e-allphones-7925-12gb-128gb-5g"
+    ]
+  },
+  "vivo-s17e-12gb-256gb-5g": {
+    "anchor": "vivo-s17e-beridzeg45-2747-8gb",
+    "records": [
+      "vivo-s17e-12gb-256gb-5g",
+      "vivo-s17e-aitoolbuzz-12059-12gb-128gb-5g",
+      "vivo-s17e-allphones-7590-12gb-128gb-5g"
+    ]
+  },
+  "vivo-s18e-12gb-512gb-5g": {
+    "anchor": "vivo-s18e-beridzeg45-4057-8gb",
+    "records": [
+      "vivo-s18e-12gb-512gb-5g",
+      "vivo-s18e-aitoolbuzz-12063-12gb-256gb-5g",
+      "vivo-s18e-allphones-7975-12gb-256gb-5g"
+    ]
+  },
+  "vivo-s19-pro-16gb-512gb-5g": {
+    "anchor": "vivo-s19-pro-beridzeg45-1984-8gb",
+    "records": [
+      "vivo-s19-pro-16gb-512gb-5g",
+      "vivo-s19-pro-aitoolbuzz-12065-16gb-256gb-5g",
+      "vivo-s19-pro-allphones-8003-16gb-256gb-5g"
+    ]
+  },
+  "vivo-s9-12gb-256gb-5g": {
+    "anchor": "vivo-s9-beridzeg45-117-8gb",
+    "records": [
+      "vivo-s9-12gb-256gb-5g",
+      "vivo-s9-aitoolbuzz-12074-12gb-128gb-5g",
+      "vivo-s9-allphones-7832-12gb-128gb-5g"
+    ]
+  },
+  "vivo-t1-12gb-8gb-5g": {
+    "anchor": "vivo-t1-beridzeg45-5085-8gb",
+    "records": [
+      "vivo-t1-12gb-8gb-5g",
+      "vivo-t1-allphones-7857-12gb-128gb-5g"
+    ]
+  },
+  "vivo-t1x-8gb-256gb-5g": {
+    "anchor": "vivo-t1x-beridzeg45-2795-6gb",
+    "records": [
+      "vivo-t1x-8gb-256gb-5g",
+      "vivo-t1x-aitoolbuzz-12081-8gb-128gb-5g",
+      "vivo-t1x-allphones-7858-8gb-128gb-5g"
+    ]
+  },
+  "vivo-t2x-8gb-256gb-5g": {
+    "anchor": "vivo-t2x-beridzeg45-5128-6gb",
+    "records": [
+      "vivo-t2x-8gb-256gb-5g",
+      "vivo-t2x-aitoolbuzz-12088-8gb-128gb-5g",
+      "vivo-t2x-allphones-7901-8gb-128gb-5g"
+    ]
+  },
+  "vivo-u10-6gb-64gb-4g-lte": {
+    "anchor": "vivo-u10-beridzeg45-1190-3gb",
+    "records": [
+      "vivo-u10-6gb-64gb-4g-lte",
+      "vivo-u10-aitoolbuzz-12097-6gb-32gb-4g-lte",
+      "vivo-u10-allphones-7670-6gb-32gb-4g-lte"
+    ]
+  },
+  "vivo-u20-8gb-128gb-4g-lte": {
+    "anchor": "vivo-u20-beridzeg45-5857-4gb",
+    "records": [
+      "vivo-u20-8gb-128gb-4g-lte",
+      "vivo-u20-aitoolbuzz-12098-8gb-64gb-4g-lte",
+      "vivo-u20-allphones-7677-8gb-64gb-4g-lte"
+    ]
+  },
+  "vivo-u3-6gb-64gb-4g-lte": {
+    "anchor": "vivo-u3-beridzeg45-4256-4gb",
+    "records": [
+      "vivo-u3-6gb-64gb-4g-lte",
+      "vivo-u3-6gb-ram-64gb-6gb-64gb-4g-lte",
+      "vivo-u3-aitoolbuzz-12099-6gb-64gb-4g-lte",
+      "vivo-u3-allphones-7671-6gb-64gb-4g-lte"
+    ]
+  },
+  "vivo-v23-pro-12gb-256gb-5g": {
+    "anchor": "vivo-v23-pro-beridzeg45-1629-8gb",
+    "records": [
+      "vivo-v23-pro-12gb-256gb-5g",
+      "vivo-v23-pro-aitoolbuzz-12123-12gb-128gb-5g",
+      "vivo-v23-pro-allphones-7620-12gb-128gb-5g"
+    ]
+  },
+  "vivo-v25-12gb-256gb-5g": {
+    "anchor": "vivo-v25-beridzeg45-4878-8gb",
+    "records": [
+      "vivo-v25-12gb-256gb-5g",
+      "vivo-v25-12gb-ram-256gb-12gb-256gb-5g",
+      "vivo-v25-aitoolbuzz-12126-12gb-128gb-5g",
+      "vivo-v25-allphones-7602-12gb-128gb-5g"
+    ]
+  },
+  "vivo-v25e-12gb-256gb-4g-lte": {
+    "anchor": "vivo-v25e-beridzeg45-5297-8gb",
+    "records": [
+      "vivo-v25e-12gb-256gb-4g-lte",
+      "vivo-v25e-aitoolbuzz-12128-12gb-128gb-4g-lte",
+      "vivo-v25e-allphones-7609-12gb-128gb-4g-lte"
+    ]
+  },
+  "vivo-v27-pro-12gb-ram-256gb-12gb-256gb-5g": {
+    "anchor": "vivo-v27-pro-beridzeg45-3454-8gb",
+    "records": [
+      "vivo-v27-pro-12gb-ram-256gb-12gb-256gb-5g",
+      "vivo-v27-pro-aitoolbuzz-12130-12gb-128gb-5g",
+      "vivo-v27-pro-allphones-7935-12gb-128gb-5g"
+    ]
+  },
+  "vivo-v27e-12gb-256gb-4g-lte": {
+    "anchor": "vivo-v27e-beridzeg45-3764-8gb",
+    "records": [
+      "vivo-v27e-12gb-256gb-4g-lte",
+      "vivo-v27e-aitoolbuzz-12131-12gb-128gb-4g-lte",
+      "vivo-v27e-allphones-7933-12gb-128gb-4g-lte"
+    ]
+  },
+  "vivo-v29-12gb-ram-256gb-12gb-256gb-5g": {
+    "anchor": "vivo-v29",
+    "records": [
+      "vivo-v29-12gb-ram-256gb-12gb-256gb-5g",
+      "vivo-v29-allphones-7953-12gb-128gb-5g"
+    ]
+  },
+  "vivo-v29-lite-allphones-7596-12gb-128gb-5g": {
+    "anchor": "vivo-v29-lite-beridzeg45-2151-8gb",
+    "records": [
+      "vivo-v29-lite-aitoolbuzz-12133-12gb-128gb-5g",
+      "vivo-v29-lite-allphones-7596-12gb-128gb-5g"
+    ]
+  },
+  "vivo-v30-lite-12gb-256gb-5g": {
+    "anchor": "vivo-v30-lite-beridzeg45-1116-8gb",
+    "records": [
+      "vivo-v30-lite-12gb-256gb-5g",
+      "vivo-v30-lite-aitoolbuzz-12139-12gb-256gb-5g",
+      "vivo-v30-lite-allphones-7568-12gb-256gb-5g"
+    ]
+  },
+  "vivo-x100-allphones-7971-16gb-256gb-5g": {
+    "anchor": "vivo-x100",
+    "records": [
+      "vivo-x100-aitoolbuzz-12180-16gb-256gb-5g",
+      "vivo-x100-allphones-7971-16gb-256gb-5g"
+    ]
+  },
+  "vivo-x100s-pro-allphones-7995-16gb-256gb-5g": {
+    "anchor": "vivo-x100s-pro-beridzeg45-1378-12gb",
+    "records": [
+      "vivo-x100s-pro-aitoolbuzz-12184-16gb-256gb-5g",
+      "vivo-x100s-pro-allphones-7995-16gb-256gb-5g"
+    ]
+  },
+  "vivo-x200-allphones-8014-16gb-256gb-5g": {
+    "anchor": "vivo-x200",
+    "records": [
+      "vivo-x200-aitoolbuzz-12188-16gb-256gb-5g",
+      "vivo-x200-allphones-8014-16gb-256gb-5g"
+    ]
+  },
+  "vivo-x60s-12gb-256gb-5g": {
+    "anchor": "vivo-x60s-beridzeg45-5684-8gb",
+    "records": [
+      "vivo-x60s-12gb-256gb-5g",
+      "vivo-x60s-aitoolbuzz-12221-12gb-128gb-5g",
+      "vivo-x60s-allphones-7635-12gb-128gb-5g"
+    ]
+  },
+  "vivo-x70-pro-16gb-8gb-5g": {
+    "anchor": "vivo-x70-pro-beridzeg45-2542-8gb",
+    "records": [
+      "vivo-x70-pro-16gb-8gb-5g",
+      "vivo-x70-pro-allphones-7850-16gb-128gb-5g"
+    ]
+  },
+  "vivo-x70-pro-plus-12gb-8gb-5g": {
+    "anchor": "vivo-x70-pro-plus-beridzeg45-4002-8gb",
+    "records": [
+      "vivo-x70-pro-plus-12gb-8gb-5g",
+      "vivo-x70-pro-plus-allphones-7851-12gb-256gb-5g"
+    ]
+  },
+  "vivo-x90s-12gb-512gb-5g": {
+    "anchor": "vivo-x90s-beridzeg45-4361-8gb",
+    "records": [
+      "vivo-x90s-12gb-512gb-5g",
+      "vivo-x90s-aitoolbuzz-12241-12gb-256gb-5g",
+      "vivo-x90s-allphones-7947-12gb-256gb-5g"
+    ]
+  },
+  "vivo-y01-3gb-32gb-4g-lte": {
+    "anchor": "vivo-y01-2gb-32gb-4g",
+    "records": [
+      "vivo-y01-3gb-32gb-4g-lte",
+      "vivo-y01-aitoolbuzz-12250-3gb-32gb-4g-lte",
+      "vivo-y01-allphones-7630-3gb-32gb-4g-lte"
+    ]
+  },
+  "vivo-y02s-3gb-32gb-4g": {
+    "anchor": "vivo-y02s-beridzeg45-1496-2gb",
+    "records": [
+      "vivo-y02s-3gb-32gb-4g",
+      "vivo-y02s-3gb-32gb-4g-lte",
+      "vivo-y02s-3gb-64gb-4g-lte",
+      "vivo-y02s-aitoolbuzz-12253-3gb-32gb-4g-lte",
+      "vivo-y02s-allphones-7599-3gb-32gb-4g-lte"
+    ]
+  },
+  "vivo-y100t-12gb-512gb-5g": {
+    "anchor": "vivo-y100t-beridzeg45-3749-8gb",
+    "records": [
+      "vivo-y100t-12gb-512gb-5g",
+      "vivo-y100t-aitoolbuzz-12263-12gb-256gb-5g",
+      "vivo-y100t-allphones-7575-12gb-256gb-5g"
+    ]
+  },
+  "vivo-y16-4gb-64gb-4g": {
+    "anchor": "vivo-y16-beridzeg45-732-2gb",
+    "records": [
+      "vivo-y16-4gb-128gb-4g-lte",
+      "vivo-y16-4gb-64gb-4g",
+      "vivo-y16-4gb-ram-64gb-4gb-64gb-4g-lte",
+      "vivo-y16-aitoolbuzz-12278-4gb-32gb-4g-lte",
+      "vivo-y16-allphones-7612-4gb-32gb-4g-lte"
+    ]
+  },
+  "vivo-y18-8gb-256gb-4g-lte": {
+    "anchor": "vivo-y18-beridzeg45-2989-4gb",
+    "records": [
+      "vivo-y18-8gb-256gb-4g-lte",
+      "vivo-y18-aitoolbuzz-12281-8gb-64gb-4g-lte",
+      "vivo-y18-allphones-7993-8gb-64gb-4g-lte"
+    ]
+  },
+  "vivo-y18-india-6gb-128gb-4g-lte": {
+    "anchor": "vivo-y18-beridzeg45-5848-4gb",
+    "records": [
+      "vivo-y18-aitoolbuzz-12282-6gb-64gb-4g-lte",
+      "vivo-y18-allphones-7992-6gb-64gb-4g-lte",
+      "vivo-y18-india-6gb-128gb-4g-lte"
+    ]
+  },
+  "vivo-y20-2021-6gb-64gb-4g-lte": {
+    "anchor": "vivo-y20-2021-beridzeg45-7034-4gb",
+    "records": [
+      "vivo-y20-2021-6gb-64gb-4g-lte",
+      "vivo-y20-2021-aitoolbuzz-12291-6gb-64gb-4g-lte",
+      "vivo-y20-2021-allphones-7823-6gb-64gb-4g-lte"
+    ]
+  },
+  "vivo-y20-allphones-7812-6gb-64gb-4g-lte": {
+    "anchor": "vivo-y20-beridzeg45-4948-3gb",
+    "records": [
+      "vivo-y20-aitoolbuzz-12290-6gb-64gb-4g-lte",
+      "vivo-y20-allphones-7812-6gb-64gb-4g-lte"
+    ]
+  },
+  "vivo-y200i-12gb-8gb-5g": {
+    "anchor": "vivo-y200i-beridzeg45-3205-8gb",
+    "records": [
+      "vivo-y200i-12gb-8gb-5g",
+      "vivo-y200i-allphones-7983-12gb-256gb-5g"
+    ]
+  },
+  "vivo-y200t-12gb-8gb-5g": {
+    "anchor": "vivo-y200t-beridzeg45-605-8gb",
+    "records": [
+      "vivo-y200t-12gb-8gb-5g",
+      "vivo-y200t-allphones-7997-12gb-128gb-5g"
+    ]
+  },
+  "vivo-y20s-8gb-4gb-4g-lte": {
+    "anchor": "vivo-y20s-beridzeg45-2209-4gb",
+    "records": [
+      "vivo-y20s-8gb-4gb-4g-lte",
+      "vivo-y20s-allphones-7654-8gb-128gb-4g-lte"
+    ]
+  },
+  "vivo-y21t-allphones-7877-6gb-128gb-4g-lte": {
+    "anchor": "vivo-y21t-beridzeg45-1184-4gb",
+    "records": [
+      "vivo-y21t-aitoolbuzz-12313-6gb-128gb-4g-lte",
+      "vivo-y21t-allphones-7877-6gb-128gb-4g-lte"
+    ]
+  },
+  "vivo-y28-4g-8gb-256gb-4g-lte": {
+    "anchor": "vivo-y28-4g-beridzeg45-599-4gb",
+    "records": [
+      "vivo-y28-4g-8gb-256gb-4g-lte",
+      "vivo-y28-4g-aitoolbuzz-12326-8gb-128gb-4g-lte",
+      "vivo-y28-4g-allphones-8007-8gb-128gb-4g-lte"
+    ]
+  },
+  "vivo-y30-standard-8gb-128gb-4g-lte": {
+    "anchor": "vivo-y30-standard-beridzeg45-4341-4gb",
+    "records": [
+      "vivo-y30-standard-8gb-128gb-4g-lte",
+      "vivo-y30-standard-aitoolbuzz-12337-8gb-64gb-4g-lte",
+      "vivo-y30-standard-allphones-7819-8gb-64gb-4g-lte"
+    ]
+  },
+  "vivo-y32-8gb-128gb-4g-lte": {
+    "anchor": "vivo-y32-beridzeg45-5806-4gb",
+    "records": [
+      "vivo-y32-8gb-128gb-4g-lte",
+      "vivo-y32-aitoolbuzz-12349-8gb-64gb-4g-lte",
+      "vivo-y32-allphones-7871-8gb-64gb-4g-lte"
+    ]
+  },
+  "vivo-y33s-5g-8gb-128gb-5g": {
+    "anchor": "vivo-y33s-5g-beridzeg45-5078-4gb",
+    "records": [
+      "vivo-y33s-5g-8gb-128gb-5g",
+      "vivo-y33s-5g-aitoolbuzz-12353-8gb-128gb-5g",
+      "vivo-y33s-5g-allphones-7629-8gb-128gb-5g"
+    ]
+  },
+  "vivo-y35-5g-8gb-128gb-5g": {
+    "anchor": "vivo-y35-5g-beridzeg45-6467-4gb",
+    "records": [
+      "vivo-y35-5g-8gb-128gb-5g",
+      "vivo-y35-5g-aitoolbuzz-12357-8gb-128gb-5g",
+      "vivo-y35-5g-allphones-7924-8gb-128gb-5g"
+    ]
+  },
+  "vivo-y3s-4gb-128gb-4g-lte": {
+    "anchor": "vivo-y3s-beridzeg45-627-3gb",
+    "records": [
+      "vivo-y3s-4gb-128gb-4g-lte",
+      "vivo-y3s-aitoolbuzz-12368-4gb-32gb-4g-lte",
+      "vivo-y3s-allphones-7658-4gb-32gb-4g-lte"
+    ]
+  },
+  "vivo-y51a-8gb-6gb-4g-lte": {
+    "anchor": "vivo-y51a-beridzeg45-2452-6gb",
+    "records": [
+      "vivo-y51a-8gb-6gb-4g-lte",
+      "vivo-y51a-allphones-7816-8gb-128gb-4g-lte"
+    ]
+  },
+  "vivo-y51s-8gb-128gb-5g": {
+    "anchor": "vivo-y51s-beridzeg45-4379-6gb",
+    "records": [
+      "vivo-y51s-8gb-128gb-5g",
+      "vivo-y51s-aitoolbuzz-12376-8gb-128gb-5g",
+      "vivo-y51s-allphones-7806-8gb-128gb-5g"
+    ]
+  },
+  "vivo-y52s-8gb-256gb-5g": {
+    "anchor": "vivo-y52s-beridzeg45-4590-6gb",
+    "records": [
+      "vivo-y52s-8gb-256gb-5g",
+      "vivo-y52s-aitoolbuzz-12378-8gb-128gb-5g",
+      "vivo-y52s-allphones-7817-8gb-128gb-5g"
+    ]
+  },
+  "vivo-y53s-8gb-6gb-4g-lte": {
+    "anchor": "vivo-y53s-4g-beridzeg45-4493-6gb",
+    "records": [
+      "vivo-y53s-4g-allphones-7640-8gb-128gb-4g-lte",
+      "vivo-y53s-8gb-6gb-4g-lte"
+    ]
+  },
+  "vivo-y55-5g-6gb-128gb-5g": {
+    "anchor": "vivo-y55-5g-beridzeg45-4380-4gb",
+    "records": [
+      "vivo-y55-5g-6gb-128gb-5g",
+      "vivo-y55-5g-aitoolbuzz-12387-6gb-128gb-5g",
+      "vivo-y55-5g-allphones-7622-6gb-128gb-5g"
+    ]
+  },
+  "vivo-y55s-2017-3gb-16gb-4g-lte": {
+    "anchor": "vivo-y55s-beridzeg45-1835-2gb",
+    "records": [
+      "vivo-y55s-2017-3gb-16gb-4g-lte",
+      "vivo-y55s-aitoolbuzz-12389-3gb-16gb-4g-lte",
+      "vivo-y55s-allphones-7728-3gb-16gb-4g-lte"
+    ]
+  },
+  "vivo-y70t-8gb-256gb-5g": {
+    "anchor": "vivo-y70t-beridzeg45-441-6gb",
+    "records": [
+      "vivo-y70t-8gb-256gb-5g",
+      "vivo-y70t-aitoolbuzz-12400-8gb-128gb-5g",
+      "vivo-y70t-allphones-7636-8gb-128gb-5g"
+    ]
+  },
+  "vivo-y71-4gb-32gb-4g-lte": {
+    "anchor": "vivo-y71-beridzeg45-5376-3gb",
+    "records": [
+      "vivo-y71-4gb-32gb-4g-lte",
+      "vivo-y71-4gb-ram-4gb-32gb-4g-lte",
+      "vivo-y71-aitoolbuzz-12401-4gb-16gb-4g-lte",
+      "vivo-y71-allphones-7680-4gb-16gb-4g-lte"
+    ]
+  },
+  "vivo-y72-5g-8gb-128gb-5g": {
+    "anchor": "vivo-y72-5g-beridzeg45-4285-6gb",
+    "records": [
+      "vivo-y72-5g-8gb-128gb-5g",
+      "vivo-y72-5g-aitoolbuzz-12404-8gb-128gb-5g",
+      "vivo-y72-5g-allphones-7835-8gb-128gb-5g"
+    ]
+  },
+  "vivo-y73s-8gb-128gb-5g": {
+    "anchor": "vivo-y73s-beridzeg45-2981-6gb",
+    "records": [
+      "vivo-y73s-8gb-128gb-5g",
+      "vivo-y73s-8gb-256gb-5g",
+      "vivo-y73s-aitoolbuzz-12408-8gb-128gb-5g",
+      "vivo-y73s-allphones-7653-8gb-128gb-5g"
+    ]
+  },
+  "vivo-y73t-12gb-256gb-5g": {
+    "anchor": "vivo-y73t-beridzeg45-622-8gb",
+    "records": [
+      "vivo-y73t-12gb-256gb-5g",
+      "vivo-y73t-aitoolbuzz-12409-12gb-128gb-5g",
+      "vivo-y73t-allphones-7914-12gb-128gb-5g"
+    ]
+  },
+  "vivo-y75s-12gb-256gb-5g": {
+    "anchor": "vivo-y75s-beridzeg45-3641-8gb",
+    "records": [
+      "vivo-y75s-12gb-256gb-5g",
+      "vivo-y75s-aitoolbuzz-12413-12gb-256gb-5g",
+      "vivo-y75s-allphones-7611-12gb-256gb-5g"
+    ]
+  },
+  "vivo-y76s-12gb-256gb-5g": {
+    "anchor": "vivo-y76s-beridzeg45-5417-8gb",
+    "records": [
+      "vivo-y76s-12gb-256gb-5g",
+      "vivo-y76s-aitoolbuzz-12415-12gb-128gb-5g",
+      "vivo-y76s-allphones-7862-12gb-128gb-5g"
+    ]
+  },
+  "vivo-y77e-8gb-256gb-5g": {
+    "anchor": "vivo-y77e-beridzeg45-3026-6gb",
+    "records": [
+      "vivo-y77e-8gb-256gb-5g",
+      "vivo-y77e-aitoolbuzz-12418-8gb-128gb-5g",
+      "vivo-y77e-allphones-7600-8gb-128gb-5g"
+    ]
+  },
+  "vivo-y78-plus-12gb-8gb-5g": {
+    "anchor": "vivo-y78-plus-beridzeg45-3826-8gb",
+    "records": [
+      "vivo-y78-plus-12gb-8gb-5g",
+      "vivo-y78-plus-allphones-7584-12gb-128gb-5g"
+    ]
+  },
+  "vivo-y78t-12gb-8gb-5g": {
+    "anchor": "vivo-y78t-beridzeg45-6125-8gb",
+    "records": [
+      "vivo-y78t-12gb-8gb-5g",
+      "vivo-y78t-allphones-7963-12gb-128gb-5g"
+    ]
+  },
+  "vivo-y81-4gb-32gb-4g-lte": {
+    "anchor": "vivo-y81-beridzeg45-1997-3gb",
+    "records": [
+      "vivo-y81-4gb-32gb-4g-lte",
+      "vivo-y81-aitoolbuzz-12425-4gb-32gb-4g-lte",
+      "vivo-y81-allphones-7683-4gb-32gb-4g-lte",
+      "vivo-y81-scrapegsma-9914"
+    ]
+  },
+  "vivo-y91i-india-3gb-32gb-4g-lte": {
+    "anchor": "vivo-y91i-beridzeg45-2424-2gb",
+    "records": [
+      "vivo-y91i-aitoolbuzz-12434-3gb-16gb-4g-lte",
+      "vivo-y91i-allphones-7751-3gb-16gb-4g-lte",
+      "vivo-y91i-india-3gb-32gb-4g-lte"
+    ]
+  },
+  "vivo-y93-3gb-32gb-4g": {
+    "anchor": "vivo-y93-beridzeg45-6933-4gb",
+    "records": [
+      "vivo-y93-3gb-32gb-4g",
+      "vivo-y93-3gb-ram-64gb-3gb-64gb-4g-lte"
+    ]
+  },
+  "vivo-z1i-8gb-128gb-4g-lte": {
+    "anchor": "vivo-z1i-beridzeg45-2758-4gb",
+    "records": [
+      "vivo-z1i-8gb-128gb-4g-lte",
+      "vivo-z1i-allphones-7689-8gb-128gb-4g-lte"
+    ]
+  },
+  "vivo-z1pro-allphones-7773-8gb-64gb-4g-lte": {
+    "anchor": "vivo-z1pro-beridzeg45-4496-4gb",
+    "records": [
+      "vivo-z1pro-aitoolbuzz-12444-8gb-64gb-4g-lte",
+      "vivo-z1pro-allphones-7773-8gb-64gb-4g-lte"
+    ]
+  },
+  "vivo-z5-8gb-256gb-4g-lte": {
+    "anchor": "vivo-z5-beridzeg45-1473-6gb",
+    "records": [
+      "vivo-z5-8gb-256gb-4g-lte",
+      "vivo-z5-aitoolbuzz-12449-8gb-64gb-4g-lte",
+      "vivo-z5-allphones-7775-8gb-64gb-4g-lte"
+    ]
+  },
+  "x50-pro": {
+    "anchor": "vivo-x50-pro-plus-beridzeg45-37-8gb",
+    "records": [
+      "vivo-x50-pro-plus-allphones-7802-12gb-128gb-5g",
+      "vivo-x50-pro-scrapegsma-742"
+    ]
+  },
+  "xiaomi-12s-12gb-8gb-5g": {
+    "anchor": "xiaomi-12s-beridzeg45-5762-8gb",
+    "records": [
+      "xiaomi-12s-12gb-8gb-5g",
+      "xiaomi-12s-allphones-8379-12gb-128gb-5g"
+    ]
+  },
+  "xiaomi-12s-pro-12gb-8gb-5g": {
+    "anchor": "xiaomi-12s-pro-beridzeg45-4295-8gb",
+    "records": [
+      "xiaomi-12s-pro-12gb-8gb-5g",
+      "xiaomi-12s-pro-allphones-8380-12gb-128gb-5g"
+    ]
+  },
+  "xiaomi-13-allphones-8400-12gb-128gb-5g": {
+    "anchor": "xiaomi-13",
+    "records": [
+      "xiaomi-13-aitoolbuzz-12701-12gb-128gb-5g",
+      "xiaomi-13-allphones-8400-12gb-128gb-5g"
+    ]
+  },
+  "xiaomi-mi-mix-3-6gb-128gb-4g-lte": {
+    "anchor": "mi-mix-3",
+    "records": [
+      "xiaomi-mi-mix-3-6gb-128gb-4g-lte",
+      "xiaomi-mi-mix-3-beridzeg45-2184-6gb"
+    ]
+  },
+  "xiaomi-mi-play-6gb-128gb-4g-lte": {
+    "anchor": "mi-play",
+    "records": [
+      "xiaomi-mi-play-6gb-128gb-4g-lte",
+      "xiaomi-mi-play-aitoolbuzz-12820-6gb-64gb-4g-lte",
+      "xiaomi-mi-play-allphones-8264-6gb-64gb-4g-lte"
+    ]
+  },
+  "xiaomi-mix-4-12gb-8gb-5g": {
+    "anchor": "xiaomi-mix-4-beridzeg45-3137-8gb",
+    "records": [
+      "xiaomi-mix-4-12gb-8gb-5g",
+      "xiaomi-mix-4-allphones-8334-12gb-128gb-5g"
+    ]
+  },
+  "xiaomi-poco-c3-4gb-64gb-4g": {
+    "anchor": "xiaomi-poco-c3-beridzeg45-4104-3gb",
+    "records": [
+      "xiaomi-poco-c3-4gb-64gb-4g",
+      "xiaomi-poco-c3-4gb-ram-64gb-4gb-64gb-4g-lte",
+      "xiaomi-poco-c3-aitoolbuzz-12841-4gb-32gb-4g-lte",
+      "xiaomi-poco-c3-allphones-8309-4gb-32gb-4g-lte"
+    ]
+  },
+  "xiaomi-poco-c31-4gb-64gb-4g": {
+    "anchor": "xiaomi-poco-c31-beridzeg45-3580-3gb",
+    "records": [
+      "xiaomi-poco-c31-4gb-64gb-4g",
+      "xiaomi-poco-c31-4gb-ram-64gb-4gb-64gb-4g-lte",
+      "xiaomi-poco-c31-aitoolbuzz-12842-4gb-32gb-4g-lte",
+      "xiaomi-poco-c31-allphones-8343-4gb-32gb-4g-lte"
+    ]
+  },
+  "xiaomi-poco-m2-pro-6gb-128gb-4g-lte": {
+    "anchor": "xiaomi-poco-m2-pro-beridzeg45-6910-4gb",
+    "records": [
+      "xiaomi-poco-m2-pro-6gb-128gb-4g-lte",
+      "xiaomi-poco-m2-pro-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "xiaomi-poco-m2-pro-aitoolbuzz-12864-6gb-64gb-4g-lte",
+      "xiaomi-poco-m2-pro-allphones-8152-6gb-64gb-4g-lte"
+    ]
+  },
+  "xiaomi-poco-m4-5g-india-6gb-128gb-5g": {
+    "anchor": "xiaomi-poco-m4-5g-beridzeg45-5878-4gb",
+    "records": [
+      "xiaomi-poco-m4-5g-aitoolbuzz-12870-6gb-64gb-5g",
+      "xiaomi-poco-m4-5g-allphones-8370-6gb-64gb-5g",
+      "xiaomi-poco-m4-5g-india-6gb-128gb-5g"
+    ]
+  },
+  "xiaomi-poco-m5-india-6gb-128gb-4g-lte": {
+    "anchor": "xiaomi-poco-m5-beridzeg45-5536-4gb",
+    "records": [
+      "xiaomi-poco-m5-aitoolbuzz-12874-6gb-64gb-4g-lte",
+      "xiaomi-poco-m5-allphones-8093-6gb-64gb-4g-lte",
+      "xiaomi-poco-m5-india-6gb-128gb-4g-lte"
+    ]
+  },
+  "xiaomi-poco-x6-allphones-8423-12gb-256gb-5g": {
+    "anchor": "poco-x6",
+    "records": [
+      "xiaomi-poco-x6-aitoolbuzz-12896-12gb-256gb-5g",
+      "xiaomi-poco-x6-allphones-8423-12gb-256gb-5g"
+    ]
+  },
+  "xiaomi-redmi-4a-3gb-32gb-4g-lte": {
+    "anchor": "redmi-4a",
+    "records": [
+      "xiaomi-redmi-4a-32gb-3gb-32gb-4g-lte",
+      "xiaomi-redmi-4a-3gb-32gb-4g-lte",
+      "xiaomi-redmi-4a-aitoolbuzz-12947-3gb-16gb-4g-lte",
+      "xiaomi-redmi-4a-allphones-8182-3gb-16gb-4g-lte"
+    ]
+  },
+  "xiaomi-redmi-9-activ-6gb-128gb-4g": {
+    "anchor": "xiaomi-redmi-9-activ-beridzeg45-3925-4gb",
+    "records": [
+      "xiaomi-redmi-9-activ-6gb-128gb-4g",
+      "xiaomi-redmi-9-activ-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "xiaomi-redmi-9-activ-aitoolbuzz-12961-6gb-64gb-4g-lte",
+      "xiaomi-redmi-9-activ-allphones-8342-6gb-64gb-4g-lte"
+    ]
+  },
+  "xiaomi-redmi-9-power-6gb-ram-128gb-6gb-128gb-4g-lte": {
+    "anchor": "xiaomi-redmi-9-power-beridzeg45-3163-4gb",
+    "records": [
+      "xiaomi-redmi-9-power-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "xiaomi-redmi-9-power-aitoolbuzz-12962-6gb-64gb-4g-lte",
+      "xiaomi-redmi-9-power-allphones-8315-6gb-64gb-4g-lte"
+    ]
+  },
+  "xiaomi-redmi-a1-2gb-32gb-4g": {
+    "anchor": "xiaomi-redmi-a1-3gb-32gb-4g",
+    "records": [
+      "xiaomi-redmi-a1-2gb-32gb-4g",
+      "xiaomi-redmi-a1-2gb-32gb-4g-lte"
+    ]
+  },
+  "xiaomi-redmi-k60-ultra-24gb-512gb-5g": {
+    "anchor": "xiaomi-redmi-k60-ultra-beridzeg45-854-12gb",
+    "records": [
+      "xiaomi-redmi-k60-ultra-24gb-512gb-5g",
+      "xiaomi-redmi-k60-ultra-aitoolbuzz-13005-24gb-256gb-5g",
+      "xiaomi-redmi-k60-ultra-allphones-8079-24gb-256gb-5g"
+    ]
+  },
+  "xiaomi-redmi-note-10-pro-allphones-8323-8gb-64gb-4g-lte": {
+    "anchor": "xiaomi-redmi-note-10-pro-beridzeg45-5781-6gb",
+    "records": [
+      "xiaomi-redmi-note-10-pro-aitoolbuzz-13019-8gb-64gb-4g-lte",
+      "xiaomi-redmi-note-10-pro-allphones-8323-8gb-64gb-4g-lte"
+    ]
+  },
+  "xiaomi-redmi-note-11e-pro-8gb-6gb-5g": {
+    "anchor": "xiaomi-redmi-note-11e-pro-beridzeg45-4485-6gb",
+    "records": [
+      "xiaomi-redmi-note-11e-pro-8gb-6gb-5g",
+      "xiaomi-redmi-note-11e-pro-allphones-8117-8gb-128gb-5g"
+    ]
+  },
+  "xiaomi-redmi-note-13-pro-16gb-8gb-5g": {
+    "anchor": "redmi-note-13-pro",
+    "records": [
+      "xiaomi-redmi-note-13-pro-16gb-8gb-5g",
+      "xiaomi-redmi-note-13-pro-allphones-8426-16gb-128gb-5g"
+    ]
+  },
+  "xiaomi-redmi-note-8-pro-scrapegsma-840": {
+    "anchor": "xiaomi-redmi-note-8-pro-beridzeg45-1353-4gb",
+    "records": [
+      "xiaomi-redmi-note-8-pro-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "xiaomi-redmi-note-8-pro-aitoolbuzz-13087-8gb-64gb-4g-lte",
+      "xiaomi-redmi-note-8-pro-allphones-8270-8gb-64gb-4g-lte",
+      "xiaomi-redmi-note-8-pro-scrapegsma-840"
+    ]
+  },
+  "xiaomi-redmi-note-9-4g-allphones-8312-8gb-128gb-4g-lte": {
+    "anchor": "xiaomi-redmi-note-9-4g-beridzeg45-2011-4gb",
+    "records": [
+      "xiaomi-redmi-note-9-4g-aitoolbuzz-13090-8gb-128gb-4g-lte",
+      "xiaomi-redmi-note-9-4g-allphones-8312-8gb-128gb-4g-lte"
+    ]
+  },
+  "xiaomi-redmi-note-9-5g-8gb-256gb-5g": {
+    "anchor": "xiaomi-redmi-note-9-5g-beridzeg45-3268-4gb",
+    "records": [
+      "xiaomi-redmi-note-9-5g-8gb-256gb-5g",
+      "xiaomi-redmi-note-9-5g-aitoolbuzz-13091-8gb-64gb-5g",
+      "xiaomi-redmi-note-9-5g-allphones-8313-8gb-64gb-5g"
+    ]
+  },
+  "xperia-xa1-plus": {
+    "anchor": "sony-xperia-xa1-plus-beridzeg45-4926-3gb",
+    "records": [
+      "sony-xperia-xa1-plus-4gb-32gb-4g-lte",
+      "sony-xperia-xa1-plus-allphones-7532-4gb-32gb-4g-lte",
+      "sony-xperia-xa1-plus-scrapegsma-9147"
+    ]
+  },
+  "xperia-xa2-plus": {
+    "anchor": "sony-xperia-xa2-plus-beridzeg45-2959-4gb",
+    "records": [
+      "sony-xperia-xa2-plus-6gb-64gb-4g-lte",
+      "sony-xperia-xa2-plus-aitoolbuzz-10817-6gb-32gb-4g-lte",
+      "sony-xperia-xa2-plus-allphones-7392-6gb-32gb-4g-lte",
+      "sony-xperia-xa2-plus-scrapegsma-9138"
+    ]
+  },
+  "xt": {
+    "anchor": "realme-xt-beridzeg45-4602-4gb",
+    "records": [
+      "realme-xt-8gb-128gb-4g-lte",
+      "realme-xt-8gb-ram-128gb-8gb-128gb-4g-lte",
+      "realme-xt-aitoolbuzz-8930-8gb-64gb-4g-lte",
+      "realme-xt-allphones-6336-8gb-64gb-4g-lte",
+      "realme-xt-scrapegsma-512"
+    ]
+  },
+  "y11-2019": {
+    "anchor": "vivo-y11-beridzeg45-2463-2gb",
+    "records": [
+      "vivo-y11-2019-3gb-32gb-4g-lte",
+      "vivo-y11-2019-scrapegsma-766",
+      "vivo-y11-aitoolbuzz-12265-3gb-32gb-4g-lte",
+      "vivo-y11-allphones-7672-3gb-32gb-4g-lte"
+    ]
+  },
+  "y12": {
+    "anchor": "vivo-y12-beridzeg45-1518-3gb",
+    "records": [
+      "vivo-y12-4gb-32gb-4g-lte",
+      "vivo-y12-4gb-64gb-4g-lte",
+      "vivo-y12-aitoolbuzz-12268-4gb-32gb-4g-lte",
+      "vivo-y12-allphones-7766-4gb-32gb-4g-lte",
+      "vivo-y12-scrapegsma-783"
+    ]
+  },
+  "y12s": {
+    "anchor": "vivo-y12s-beridzeg45-6357-3gb",
+    "records": [
+      "vivo-y12s-4gb-128gb",
+      "vivo-y12s-4gb-128gb-4g-lte",
+      "vivo-y12s-aitoolbuzz-12271-4gb-32gb-4g-lte",
+      "vivo-y12s-allphones-7814-4gb-32gb-4g-lte"
+    ]
+  },
+  "y200-gt": {
+    "anchor": "vivo-y200-gt-beridzeg45-1706-8gb",
+    "records": [
+      "vivo-y200-gt-12gb-128gb",
+      "vivo-y200-gt-allphones-7999-12gb-128gb-5g"
+    ]
+  },
+  "y3": {
+    "anchor": "y3-4gb-64gb",
+    "records": [
+      "vivo-y3-6gb-128gb-4g-lte",
+      "vivo-y3-6gb-ram-128gb-6gb-128gb-4g-lte",
+      "vivo-y3-aitoolbuzz-12331-6gb-128gb-4g-lte",
+      "vivo-y3-allphones-7668-6gb-128gb-4g-lte",
+      "vivo-y3-scrapegsma-768"
+    ]
+  },
+  "y33s": {
+    "anchor": "vivo-y33s-beridzeg45-6644-4gb",
+    "records": [
+      "vivo-y33s-8gb-128gb",
+      "vivo-y33s-8gb-128gb-4g",
+      "vivo-y33s-allphones-7848-8gb-64gb-4g-lte"
+    ]
+  },
+  "y6-prime-2018": {
+    "anchor": "huawei-y6-prime-beridzeg45-1160-2gb",
+    "records": [
+      "huawei-y6-prime-2018-3gb-32gb-4g-lte",
+      "huawei-y6-prime-2018-scrapegsma-4116",
+      "huawei-y6-prime-aitoolbuzz-3873-3gb-16gb-4g-lte",
+      "huawei-y6-prime-allphones-3283-3gb-16gb-4g-lte"
+    ]
+  },
+  "y70s": {
+    "anchor": "vivo-y70s-beridzeg45-3060-6gb",
+    "records": [
+      "vivo-y70s-8gb-256gb-5g",
+      "vivo-y70s-aitoolbuzz-12399-8gb-128gb-5g",
+      "vivo-y70s-allphones-7798-8gb-128gb-5g",
+      "vivo-y70s-scrapegsma-744"
+    ]
+  },
+  "y8p": {
+    "anchor": "huawei-y8p-beridzeg45-3363-4gb",
+    "records": [
+      "huawei-y8p-6gb-128gb-4g",
+      "huawei-y8p-6gb-128gb-4g-lte",
+      "huawei-y8p-aitoolbuzz-3891-6gb-128gb-4g-lte",
+      "huawei-y8p-allphones-3239-6gb-128gb-4g-lte",
+      "huawei-y8p-scrapegsma-65"
+    ]
+  },
+  "y91": {
+    "anchor": "vivo-y91-beridzeg45-144-2gb",
+    "records": [
+      "vivo-y91-3gb-32gb-4g-lte",
+      "vivo-y91-aitoolbuzz-12431-3gb-16gb-4g-lte",
+      "vivo-y91-allphones-7749-3gb-16gb-4g-lte",
+      "vivo-y91-scrapegsma-9898"
+    ]
+  },
+  "z1pro": {
+    "anchor": "vivo-z1pro-beridzeg45-4496-4gb",
+    "records": [
+      "vivo-z1pro-6gb-128gb-4g-lte",
+      "vivo-z1pro-scrapegsma-777"
+    ]
+  },
+  "z1x": {
+    "anchor": "vivo-z1x-beridzeg45-1124-6gb",
+    "records": [
+      "vivo-z1x-8gb-128gb-4g-lte",
+      "vivo-z1x-aitoolbuzz-12445-8gb-64gb-4g-lte",
+      "vivo-z1x-allphones-7664-8gb-64gb-4g-lte",
+      "vivo-z1x-scrapegsma-772"
+    ]
+  },
+  "z3": {
+    "anchor": "vivo-z3-beridzeg45-952-4gb",
+    "records": [
+      "vivo-z3-6gb-64gb",
+      "vivo-z3-allphones-7747-6gb-64gb-4g-lte"
+    ]
+  },
+  "z3x": {
+    "anchor": "vivo-z3x-beridzeg45-990-4gb",
+    "records": [
+      "vivo-z3x-6gb-64gb-4g-lte",
+      "vivo-z3x-aitoolbuzz-12448-6gb-64gb-4g-lte",
+      "vivo-z3x-allphones-7769-6gb-64gb-4g-lte",
+      "vivo-z3x-scrapegsma-781"
+    ]
+  },
+  "z5s": {
+    "anchor": "lenovo-z5s-beridzeg45-56-4gb",
+    "records": [
+      "lenovo-z5s-6gb-128gb-4g",
+      "lenovo-z5s-6gb-128gb-4g-lte",
+      "lenovo-z5s-aitoolbuzz-4778-6gb-64gb-4g-lte",
+      "lenovo-z5s-allphones-3847-6gb-64gb-4g-lte",
+      "lenovo-z5s-scrapegsma-4738"
+    ]
+  },
+  "z5x": {
+    "anchor": "vivo-z5x-beridzeg45-3483-4gb",
+    "records": [
+      "vivo-z5x-8gb-128gb-4g-lte",
+      "vivo-z5x-aitoolbuzz-12451-8gb-64gb-4g-lte",
+      "vivo-z5x-allphones-7771-8gb-64gb-4g-lte",
+      "vivo-z5x-scrapegsma-779"
+    ]
+  },
+  "z6-5g": {
+    "anchor": "vivo-z6-5g-beridzeg45-4459-6gb",
+    "records": [
+      "vivo-z6-5g-allphones-7788-8gb-128gb-5g",
+      "vivo-z6-5g-scrapegsma-754"
+    ]
+  },
+  "z6-pro-5g": {
+    "anchor": "lenovo-z6-pro-5g-beridzeg45-50-6gb",
+    "records": [
+      "lenovo-z6-pro-5g-12gb-512gb-5g",
+      "lenovo-z6-pro-5g-aitoolbuzz-4781-12gb-128gb-5g",
+      "lenovo-z6-pro-5g-allphones-3853-12gb-128gb-5g",
+      "lenovo-z6-pro-5g-scrapegsma-168"
+    ]
+  },
+  "z6-youth": {
+    "anchor": "lenovo-z6-youth-beridzeg45-6391-4gb",
+    "records": [
+      "lenovo-z6-youth-6gb-128gb-4g-lte",
+      "lenovo-z6-youth-aitoolbuzz-4782-6gb-64gb",
+      "lenovo-z6-youth-allphones-3852-6gb-64gb-4g-lte",
+      "lenovo-z6-youth-scrapegsma-169"
+    ]
+  },
+  "zenfone-2-laser-ze550kl": {
+    "anchor": "asus-zenfone-2-laser-ze550kl-beridzeg45-5639-2gb",
+    "records": [
+      "asus-zenfone-2-laser-ze550kl-3gb-32gb-4g-lte",
+      "asus-zenfone-2-laser-ze550kl-aitoolbuzz-1031-3gb-16gb-4g-lte",
+      "asus-zenfone-2-laser-ze550kl-allphones-1047-3gb-16gb-4g-lte",
+      "asus-zenfone-2-laser-ze550kl-scrapegsma-2524"
+    ]
+  },
+  "zenfone-2-laser-ze600kl": {
+    "anchor": "asus-zenfone-2-laser-ze600kl-beridzeg45-2740-2gb",
+    "records": [
+      "asus-zenfone-2-laser-ze600kl-3gb-32gb-4g-lte",
+      "asus-zenfone-2-laser-ze600kl-allphones-1048-3gb-16gb-4g-lte",
+      "asus-zenfone-2-laser-ze600kl-scrapegsma-2523"
+    ]
+  },
+  "zenfone-2-laser-ze601kl": {
+    "anchor": "asus-zenfone-2-laser-ze601kl-beridzeg45-957-2gb",
+    "records": [
+      "asus-zenfone-2-laser-ze601kl-3gb-32gb-4g",
+      "asus-zenfone-2-laser-ze601kl-3gb-32gb-4g-lte",
+      "asus-zenfone-2-laser-ze601kl-allphones-1536-3gb-16gb-4g-lte",
+      "asus-zenfone-2-laser-ze601kl-scrapegsma-2522"
+    ]
+  },
+  "zenfone-2-ze551ml": {
+    "anchor": "asus-zenfone-2-ze551ml-beridzeg45-2832-2gb",
+    "records": [
+      "asus-zenfone-2-ze551ml",
+      "asus-zenfone-2-ze551ml-4gb-128gb-4g-lte",
+      "asus-zenfone-2-ze551ml-aitoolbuzz-1037-4gb-16gb-4g-lte",
+      "asus-zenfone-2-ze551ml-allphones-1032-4gb-16gb-4g-lte",
+      "asus-zenfone-2-ze551ml-scrapegsma-2539"
+    ]
+  },
+  "zenfone-3-deluxe-zs570kl": {
+    "anchor": "asus-zenfone-3-deluxe-zs570kl-beridzeg45-4783-4gb",
+    "records": [
+      "asus-zenfone-3-deluxe-zs570kl",
+      "asus-zenfone-3-deluxe-zs570kl-6gb-256gb-4g-lte",
+      "asus-zenfone-3-deluxe-zs570kl-aitoolbuzz-1040-6gb-64gb-4g-lte",
+      "asus-zenfone-3-deluxe-zs570kl-allphones-1553-6gb-64gb-4g-lte"
+    ]
+  },
+  "zenfone-3-laser-zc551kl": {
+    "anchor": "asus-zenfone-3-laser-zc551kl-beridzeg45-1039-2gb",
+    "records": [
+      "asus-zenfone-3-laser-zc551kl-4gb-32gb-4g-lte",
+      "asus-zenfone-3-laser-zc551kl-aitoolbuzz-1041-4gb-16gb-4g-lte",
+      "asus-zenfone-3-laser-zc551kl-allphones-1558-4gb-16gb-4g-lte",
+      "asus-zenfone-3-laser-zc551kl-scrapegsma-2497"
+    ]
+  },
+  "zenfone-3-max-zc520tl": {
+    "anchor": "asus-zenfone-3-max-zc520tl-beridzeg45-1789-2gb",
+    "records": [
+      "asus-zenfone-3-max-zc520tl-3gb-32gb-4g",
+      "asus-zenfone-3-max-zc520tl-3gb-32gb-4g-lte",
+      "asus-zenfone-3-max-zc520tl-aitoolbuzz-1042-3gb-16gb-4g-lte",
+      "asus-zenfone-3-max-zc520tl-allphones-1559-3gb-16gb-4g-lte",
+      "asus-zenfone-3-max-zc520tl-scrapegsma-2496"
+    ]
+  },
+  "zenfone-3-max-zc553kl": {
+    "anchor": "asus-zenfone-3-max-zc553kl-beridzeg45-3066-2gb",
+    "records": [
+      "asus-zenfone-3-max-zc553kl",
+      "asus-zenfone-3-max-zc553kl-4gb-32gb-4g-lte",
+      "asus-zenfone-3-max-zc553kl-aitoolbuzz-1043-4gb-32gb-4g-lte",
+      "asus-zenfone-3-max-zc553kl-allphones-1563-4gb-32gb-4g-lte",
+      "asus-zenfone-3-max-zc553kl-scrapegsma-2491"
+    ]
+  },
+  "zenfone-3-ultra-zu680kl": {
+    "anchor": "asus-zenfone-3-ultra-zu680kl-beridzeg45-5710-3gb",
+    "records": [
+      "asus-zenfone-3-ultra-zu680kl",
+      "asus-zenfone-3-ultra-zu680kl-allphones-1554-4gb-32gb-4g-lte",
+      "asus-zenfone-3-ultra-zu680kl-scrapegsma-2501"
+    ]
+  },
+  "zenfone-3-ze520kl": {
+    "anchor": "asus-zenfone-3-ze520kl-beridzeg45-2522-3gb",
+    "records": [
+      "asus-zenfone-3-ze520kl-4gb-64gb-4g-lte",
+      "asus-zenfone-3-ze520kl-aitoolbuzz-1045-4gb-32gb-4g-lte",
+      "asus-zenfone-3-ze520kl-allphones-1557-4gb-32gb-4g-lte",
+      "asus-zenfone-3-ze520kl-scrapegsma-2498"
+    ]
+  },
+  "zenfone-3-ze552kl": {
+    "anchor": "asus-zenfone-3-ze552kl-beridzeg45-101-3gb",
+    "records": [
+      "asus-zenfone-3-ze552kl-4gb-64gb-4g-lte",
+      "asus-zenfone-3-ze552kl-aitoolbuzz-1046-4gb-32gb-4g-lte",
+      "asus-zenfone-3-ze552kl-allphones-1552-4gb-32gb-4g-lte",
+      "asus-zenfone-3-ze552kl-scrapegsma-2503"
+    ]
+  },
+  "zenfone-3-zoom-ze553kl": {
+    "anchor": "asus-zenfone-3-zoom-ze553kl-beridzeg45-6785-3gb",
+    "records": [
+      "asus-zenfone-3-zoom-ze553kl",
+      "asus-zenfone-3-zoom-ze553kl-4gb-128gb-4g-lte",
+      "asus-zenfone-3-zoom-ze553kl-aitoolbuzz-1047-4gb-32gb-4g-lte",
+      "asus-zenfone-3-zoom-ze553kl-allphones-1567-4gb-32gb-4g-lte",
+      "asus-zenfone-3-zoom-ze553kl-scrapegsma-2487"
+    ]
+  },
+  "zenfone-4-max-pro-zc554kl": {
+    "anchor": "asus-zenfone-4-max-pro-zc554kl-beridzeg45-1825-2gb",
+    "records": [
+      "asus-zenfone-4-max-pro-zc554kl-3gb-32gb-4g-lte",
+      "asus-zenfone-4-max-pro-zc554kl-aitoolbuzz-1052-3gb-32gb-4g-lte",
+      "asus-zenfone-4-max-pro-zc554kl-allphones-1577-3gb-32gb-4g-lte"
+    ]
+  },
+  "zenfone-4-selfie-pro-zd552kl": {
+    "anchor": "asus-zenfone-4-selfie-pro-zd552kl-beridzeg45-497-3gb",
+    "records": [
+      "asus-zenfone-4-selfie-pro-zd552kl-4gb-64gb-4g-lte",
+      "asus-zenfone-4-selfie-pro-zd552kl-aitoolbuzz-1057-4gb-64gb-4g-lte",
+      "asus-zenfone-4-selfie-pro-zd552kl-allphones-1580-4gb-64gb-4g-lte",
+      "asus-zenfone-4-selfie-pro-zd552kl-scrapegsma-2474"
+    ]
+  },
+  "zenfone-4-ze554kl": {
+    "anchor": "asus-zenfone-4-ze554kl-beridzeg45-6680-4gb",
+    "records": [
+      "asus-zenfone-4-ze554kl-6gb-64gb-4g-lte",
+      "asus-zenfone-4-ze554kl-aitoolbuzz-1060-6gb-64gb-4g-lte",
+      "asus-zenfone-4-ze554kl-allphones-2316-6gb-64gb-4g-lte"
+    ]
+  },
+  "zenfone-5-ze620kl": {
+    "anchor": "asus-zenfone-5-ze620kl-beridzeg45-6147-4gb",
+    "records": [
+      "asus-zenfone-5-ze620kl-6gb-64gb-4g-lte",
+      "asus-zenfone-5-ze620kl-aitoolbuzz-1066-6gb-64gb-4g-lte",
+      "asus-zenfone-5-ze620kl-allphones-2322-6gb-64gb-4g-lte",
+      "asus-zenfone-5-ze620kl-scrapegsma-2465"
+    ]
+  },
+  "zenfone-5z-zs620kl": {
+    "anchor": "asus-zenfone-5z-zs620kl-beridzeg45-2161-4gb",
+    "records": [
+      "asus-zenfone-5z-zs620kl-8gb-256gb-4g-lte",
+      "asus-zenfone-5z-zs620kl-aitoolbuzz-1067-8gb-64gb-4g-lte",
+      "asus-zenfone-5z-zs620kl-allphones-2323-8gb-64gb-4g-lte",
+      "asus-zenfone-5z-zs620kl-scrapegsma-2464"
+    ]
+  },
+  "zenfone-ar-zs571kl": {
+    "anchor": "asus-zenfone-ar-zs571kl-beridzeg45-4561-6gb",
+    "records": [
+      "asus-zenfone-ar-zs571kl",
+      "asus-zenfone-ar-zs571kl-8gb-256gb-4g-lte",
+      "asus-zenfone-ar-zs571kl-aitoolbuzz-1076-8gb-64gb-4g-lte",
+      "asus-zenfone-ar-zs571kl-allphones-1568-8gb-64gb-4g-lte",
+      "asus-zenfone-ar-zs571kl-scrapegsma-2486"
+    ]
+  },
+  "zenfone-max-m1-zb555kl": {
+    "anchor": "asus-zenfone-max-zb555kl-beridzeg45-1957-2gb",
+    "records": [
+      "asus-zenfone-max-m1-zb555kl-3gb-32gb-4g-lte",
+      "asus-zenfone-max-zb555kl-aitoolbuzz-1091-3gb-16gb-4g-lte",
+      "asus-zenfone-max-zb555kl-allphones-2320-3gb-16gb-4g-lte"
+    ]
+  },
+  "zenfone-max-plus-m1-zb570tl": {
+    "anchor": "asus-zenfone-max-plus-zb570tl-beridzeg45-2605-2gb",
+    "records": [
+      "asus-zenfone-max-plus-m1-zb570tl-4gb-64gb-4g-lte",
+      "asus-zenfone-max-plus-m1-zb570tl-scrapegsma-2468",
+      "asus-zenfone-max-plus-zb570tl-aitoolbuzz-1094-4gb-16gb-4g-lte",
+      "asus-zenfone-max-plus-zb570tl-allphones-2319-4gb-16gb-4g-lte"
+    ]
+  },
+  "zenfone-max-pro-m1-zb601kl-zb602k": {
+    "anchor": "asus-zenfone-max-pro-zb601kl-zb602k-beridzeg45-2046-3gb",
+    "records": [
+      "asus-zenfone-max-pro-m1-zb601kl-zb602k-6gb-128gb-4g-lte",
+      "asus-zenfone-max-pro-m1-zb601kl-zb602k-scrapegsma-2463",
+      "asus-zenfone-max-pro-zb601kl-zb602k-aitoolbuzz-1096-6gb-32gb-4g-lte",
+      "asus-zenfone-max-pro-zb601kl-zb602k-allphones-2324-6gb-32gb-4g-lte"
+    ]
+  },
+  "zenfone-max-shot-zb634kl": {
+    "anchor": "asus-zenfone-max-shot-zb634kl-beridzeg45-527-3gb",
+    "records": [
+      "asus-zenfone-max-shot-zb634kl-4gb-64gb-4g-lte",
+      "asus-zenfone-max-shot-zb634kl-aitoolbuzz-1098-4gb-32gb-4g-lte",
+      "asus-zenfone-max-shot-zb634kl-allphones-2331-4gb-32gb-4g-lte",
+      "asus-zenfone-max-shot-zb634kl-scrapegsma-2456"
+    ]
+  },
+  "zenfone-pegasus-3": {
+    "anchor": "asus-zenfone-pegasus-3-beridzeg45-177-2gb",
+    "records": [
+      "asus-zenfone-pegasus-3-3gb-32gb-4g-lte",
+      "asus-zenfone-pegasus-3-aitoolbuzz-1101-3gb-16gb-4g-lte",
+      "asus-zenfone-pegasus-3-allphones-1556-3gb-16gb-4g-lte",
+      "asus-zenfone-pegasus-3-scrapegsma-2499"
+    ]
+  },
+  "zenfone-selfie-zd551kl": {
+    "anchor": "asus-zenfone-selfie-zd551kl-beridzeg45-5253-2gb",
+    "records": [
+      "asus-zenfone-selfie-zd551kl",
+      "asus-zenfone-selfie-zd551kl-3gb-16gb-4g",
+      "asus-zenfone-selfie-zd551kl-3gb-32gb-4g-lte",
+      "asus-zenfone-selfie-zd551kl-allphones-1035-3gb-16gb-4g-lte",
+      "asus-zenfone-selfie-zd551kl-scrapegsma-2536"
+    ]
+  },
+  "zenfone-zoom-zx550": {
+    "anchor": "asus-zenfone-zoom-zx550-beridzeg45-5251-2gb",
+    "records": [
+      "asus-zenfone-zoom-zx550",
+      "asus-zenfone-zoom-zx550-4gb-128gb-4g-lte",
+      "asus-zenfone-zoom-zx550-aitoolbuzz-1105-4gb-16gb-4g-lte",
+      "asus-zenfone-zoom-zx550-allphones-1028-4gb-16gb-4g-lte",
+      "asus-zenfone-zoom-zx550-scrapegsma-2543"
+    ]
+  },
+  "zte-axon-10-pro-5g-12gb-256gb-5g": {
+    "anchor": "zte-axon-10-pro-5g-beridzeg45-2634-6gb",
+    "records": [
+      "zte-axon-10-pro-5g-12gb-256gb-5g",
+      "zte-axon-10-pro-5g-aitoolbuzz-13368-12gb-128gb-5g",
+      "zte-axon-10-pro-5g-allphones-637-12gb-128gb-5g"
+    ]
+  },
+  "zte-axon-30-pro-8gb-6gb-5g": {
+    "anchor": "zte-axon-30-pro-5g-beridzeg45-520-6gb",
+    "records": [
+      "zte-axon-30-pro-5g-allphones-947-8gb-128gb-5g",
+      "zte-axon-30-pro-8gb-6gb-5g"
+    ]
+  },
+  "zte-axon-30-ultra-18gb-8gb-5g": {
+    "anchor": "zte-axon-30-ultra-5g-beridzeg45-5349-8gb",
+    "records": [
+      "zte-axon-30-ultra-18gb-8gb-5g",
+      "zte-axon-30-ultra-5g-allphones-948-18gb-128gb-5g"
+    ]
+  },
+  "zte-axon-40-ultra-space-edition-18gb-12gb-5g": {
+    "anchor": "zte-axon-40-ultra-space-edition-beridzeg45-5106-12gb",
+    "records": [
+      "zte-axon-40-ultra-space-edition-18gb-12gb-5g",
+      "zte-axon-40-ultra-space-edition-allphones-1473-18gb-512gb-5g"
+    ]
+  },
+  "zte-blade-a72-5g-6gb-128gb-5g": {
+    "anchor": "zte-blade-a72-5g-beridzeg45-4197-4gb",
+    "records": [
+      "zte-blade-a72-5g-6gb-128gb-5g",
+      "zte-blade-a72-5g-aitoolbuzz-13442-6gb-64gb-5g",
+      "zte-blade-a72-5g-allphones-1465-6gb-64gb-5g"
+    ]
+  },
+  "zte-blade-v40-design-6gb-128gb-4g": {
+    "anchor": "zte-blade-v40-design-beridzeg45-6199-4gb",
+    "records": [
+      "zte-blade-v40-design-6gb-128gb-4g",
+      "zte-blade-v40-design-6gb-128gb-4g-lte",
+      "zte-blade-v40-design-aitoolbuzz-13486-6gb-128gb-4g-lte",
+      "zte-blade-v40-design-allphones-1479-6gb-128gb-4g-lte"
+    ]
+  },
+  "zte-nubia-z30-pro-16gb-8gb-5g": {
+    "anchor": "zte-nubia-z30-pro-beridzeg45-4020-8gb",
+    "records": [
+      "zte-nubia-z30-pro-16gb-8gb-5g",
+      "zte-nubia-z30-pro-allphones-1439-16gb-256gb-5g"
+    ]
+  },
+  "zte-nubia-z40-pro-16gb-8gb-5g": {
+    "anchor": "zte-nubia-z40-pro-beridzeg45-6855-8gb",
+    "records": [
+      "zte-nubia-z40-pro-16gb-8gb-5g",
+      "zte-nubia-z40-pro-allphones-1459-16gb-128gb-5g"
+    ]
+  },
+  "zte-nubia-z40s-pro-18gb-8gb-5g": {
+    "anchor": "zte-nubia-z40s-pro-beridzeg45-4944-8gb",
+    "records": [
+      "zte-nubia-z40s-pro-18gb-8gb-5g",
+      "zte-nubia-z40s-pro-allphones-1469-18gb-128gb-5g"
+    ]
+  },
+  "zuk-z2": {
+    "anchor": "lenovo-zuk-z2-beridzeg45-619-3gb",
+    "records": [
+      "lenovo-zuk-z2",
+      "lenovo-zuk-z2-4gb-64gb-4g-lte",
+      "lenovo-zuk-z2-aitoolbuzz-4786-4gb-32gb-4g-lte",
+      "lenovo-zuk-z2-allphones-3822-4gb-32gb-4g-lte",
+      "lenovo-zuk-z2-scrapegsma-4778"
+    ]
+  },
+  "zuk-z2-pro": {
+    "anchor": "lenovo-zuk-z2-pro-beridzeg45-3539-4gb",
+    "records": [
+      "lenovo-zuk-z2-pro-6gb-128gb-4g-lte",
+      "lenovo-zuk-z2-pro-aitoolbuzz-4787-6gb-64gb-4g-lte",
+      "lenovo-zuk-z2-pro-allphones-3820-6gb-64gb-4g-lte",
+      "lenovo-zuk-z2-pro-scrapegsma-4780"
+    ]
+  }
+}

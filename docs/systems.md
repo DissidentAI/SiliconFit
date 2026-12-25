@@ -8,14 +8,14 @@ For multiword searches containing digits, a phrase such as `iPhone 16` is matche
 
 [Data from TechAPI](https://github.com/GetTechAPI/TechAPI), [release data-2026.12.20](https://github.com/GetTechAPI/TechAPI/tree/f0e2f7b929b072947b2dbc60798a2178ab6bba63/data), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). SiliconFit filters, normalizes, joins, deduplicates and corrects these data. The adapted hardware data remain under [the same license](../src/data/techapi/LICENSE.md), including when exported in SQLite. Preserve attribution and license information, indicate changes and use the same license for distributed adaptations of these data. The application code is Apache-2.0.
 
-This snapshot contains **20,728 reference records**. The counts include variants and legacy products. The upstream API can change after this snapshot. A record's source URL opens its live TechAPI JSON, which contains the upstream citations.
+This snapshot contains **21,350 reference records**. The counts include variants and legacy products. The upstream API can change after this snapshot. A record's source URL opens its live TechAPI JSON, which contains the upstream citations.
 
 | Collection | Included | Distinct vendors | Checked by TechAPI | Useful coverage |
 | --- | ---: | ---: | ---: | --- |
 | CPUs | 6,437 | 20 | 6,130 | 5,186 core counts, 4,918 thread counts |
-| GPUs | 2,864 | 11 | 2,150 | 1,310 dedicated memory sizes, 1,242 bandwidths |
+| GPUs | 2,864 | 11 | 2,150 | 1,320 dedicated memory sizes, 1,262 bandwidths |
 | SoCs | 1,449 | 19 | 724 | 672 core counts, 1,108 GPU names |
-| Smartphones | 7,686 | 86 | 3,675 | 7,686 SoC and RAM pairs, 6,223 core counts |
+| Smartphones | 8,308 | 86 | 3,675 | 8,308 SoC and RAM pairs, 6,785 core counts |
 | Laptops | 1,843 | 25 | 177 | 1,843 CPU and RAM pairs, 1,788 GPU names |
 | Tablets | 449 | 39 | 56 | 449 SoC and RAM pairs, 439 GPU names |
 
@@ -31,10 +31,23 @@ The source's entire CPU, GPU and SoC collections are included. Coverage has gaps
 - **CPU and SoC.** Physical cores and threads stay distinct. SoC core counts come from an explicit count or the sum of reported performance and efficiency core counts when both exist. Mobile records join to SoCs using exact upstream identifiers. A SoC name can cover multiple enabled core counts. Apple A-series GPU labels omit ambiguous core counts.
 - **Portables.** Laptop rows need a CPU and at least 2 GiB RAM. Tablet and phone rows require a 2015 or later release, 2–64 GiB RAM, an explicit SoC reference and a recognized Android, iOS or iPadOS family. OS labels reflect source listings and may differ from a current installation. The importer skips long carrier descriptions, contradictory release years and selected misclassifications. It collapses storage-only differences where recognizable, prioritizes checked records and retains distinct RAM and SoC options. Cross-source errors and near duplicates can remain.
 
+## Phone memory variants
+
+A checked record can cover just one RAM option. The importer also retains **622 additional variants across 616 product names and 31 vendors**. Each matches a checked Android record by normalized product name and exact upstream SoC ID, with release dates at most one year apart. Distinct source listings must agree on the additional RAM size unless the manufacturer documents it. Each extra variant keeps its upstream unchecked flag.
+
+The [variant evidence](../src/data/techapi/variants.json) is keyed by the selected TechAPI smartphone slug. Its `anchor` is the corresponding checked configuration. The `records` array identifies one upstream listing per named source dataset for that variant. To inspect a record, substitute its slug in `https://gettechapi.github.io/TechAPI/v1/smartphones/<slug>/index.json` and check the `variant.source_dataset` field. Named datasets can draw from the same original publication. Multiple listings improve coverage but cannot prove accuracy.
+
+Of these additional profiles, 619 have at least two named datasets and four have manufacturer references, with one profile meeting both conditions. See [OnePlus 12](https://www.oneplus.com/ca_en/12/specs), [OnePlus 13](https://www.oneplus.com/global/13/specs), [OnePlus 15](https://www.oneplus.com/us/15/specs) and [ASUS ROG Phone 9 Pro](https://rog.asus.com/phones/rog-phone-9-pro/spec/). The chosen profile represents a memory option. Availability can vary by country, carrier and storage tier.
+
 ## Supplemental manufacturer references
 
 The importer uses the following manufacturer specifications for selected bandwidth fields. Rates on boards with the same base name can differ. Check the form factor.
 
+- [AMD Instinct MI250 and MI250X](https://instinct.docs.amd.com/projects/system-acceptance/en/latest/gpus/mi250.html) expose two graphics compute dies (GCDs) through ROCm. Each entry marked `(1 GCD)` models a single visible device, 64 GiB and 1,600 GB/s. The full module has two devices. Configure them separately. The importer omits the module-wide FP32 rate.
+- [Intel Arc Pro B65](https://www.intel.com/content/www/us/en/products/sku/245796/intel-arc-pro-b65-graphics/specifications.html) and [B70](https://www.intel.com/content/www/us/en/products/sku/245797/intel-arc-pro-b70-graphics/specifications.html) use 32 GB GDDR6 with 608 GB/s. Intel also specifies peak bandwidth for [Data Center GPU Max 1100](https://www.intel.com/content/www/us/en/products/sku/232876/intel-data-center-gpu-max-1100/specifications.html) and [1550](https://www.intel.com/content/www/us/en/products/sku/232873/intel-data-center-gpu-max-1550/specifications.html).
+- [NVIDIA professional laptop GPUs](https://www.nvidia.com/en-us/products/workstations/professional-laptops/compare/) document the mobile RTX 500 through 5000 Ada memory configurations and RTX PRO 500 and 1000 Blackwell peak bandwidths. Desktop and server editions can have different specifications.
+- [RTX PRO 5000 Blackwell](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000/) comes in 48 and 72 GB configurations. The directory currently lists the 72 GB configuration. [RTX PRO 6000 Workstation](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000/) and [Max-Q](https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-6000-max-q/) have 1,792 GB/s, while the [Server Edition](https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition/) specifies 1,597 GB/s.
+- Other bandwidth sources include the [NVIDIA V100S datasheet](https://images.nvidia.com/content/technologies/volta/pdf/volta-v100-datasheet.pdf), [AMD Radeon Pro VII guide](https://www.amd.com/content/dam/amd/en/documents/partner-hub/radeon-pro/amd-radeon-pro-w6000-series-sales-guide.pdf) and [AMD Instinct MI100](https://www.amd.com/en/products/accelerators/instinct/mi100.html).
 - [NVIDIA GeForce RTX 50 series](https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/) lists the desktop RTX 5080 at 960 GB/s. The laptop entry stays separate.
 - [AMD Radeon specifications](https://www.amd.com/en/products/specifications/graphics.html) and the [RX 9000 guide](https://www.amd.com/content/dam/amd/en/documents/partner-hub/radeon/radeon-rx-9000-series-quick-reference-guide-non-competitive.pdf) give 640 GB/s for the desktop RX 9070 and 9070 XT, and 320 GB/s for the RX 9060 XT 16 GB.
 - [A100 datasheet](https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf), [H100 specifications](https://www.nvidia.com/en-au/data-center/h100/) and [H200 specifications](https://www.nvidia.com/en-us/data-center/h200/) supply variant-specific rates. The generic H100 entries omit ambiguous bandwidth.

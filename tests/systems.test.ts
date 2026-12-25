@@ -6,6 +6,7 @@ import { configure } from '../src/scenario.ts'
 import { example, profile } from '../src/profile.ts'
 import { models, predict } from '../src/engine/index.ts'
 import sources from '../src/data/techapi/sources.json'
+import variantSources from '../src/data/techapi/variants.json'
 
 function get(name: string) {
   const item = parts.find((part) => part.name === name)
@@ -26,13 +27,13 @@ test('hardware snapshot is versioned, unique, source linked and large enough to 
     cpu: 6000,
     gpu: 2700,
     soc: 1400,
-    phone: 7000,
+    phone: 8000,
     system: 2000,
   })) {
     assert.ok(parts.filter((part) => part.kind === kind).length >= minimum, kind)
   }
   assert.ok(new Set(parts.filter((p) => p.kind === 'phone').map((p) => p.vendor)).size >= 75)
-  assert.ok(parts.filter((p) => p.kind === 'gpu' && p.bandwidth).length >= 1200)
+  assert.ok(parts.filter((p) => p.kind === 'gpu' && p.bandwidth).length >= 1250)
 })
 
 test('validate every offline part and hold out unsafe labels and inconsistent memory', () => {
@@ -127,5 +128,63 @@ test('every reference record builds a valid scenario and mobile profiles withhol
       assert.equal(estimate.basis, 'unknown')
       assert.ok(hardware.gpus.every((g) => g.vramGB === null))
     }
+  }
+})
+
+test('manufacturer updates distinguish memory variants, form factors and ROCm devices', () => {
+  for (const model of ['B65', 'B70']) {
+    const card = get('Intel Arc Pro ' + model)
+    assert.deepEqual([card.memoryType, card.vram, card.bandwidth], ['GDDR6', 32, 608])
+  }
+  const server = get('NVIDIA RTX PRO 6000 Blackwell Server')
+  assert.equal(server.segment, 'datacenter')
+  assert.equal(server.bandwidth, 1597)
+  assert.equal(get('NVIDIA RTX PRO 6000 Blackwell Max-Q').bandwidth, 1792)
+  assert.equal(get('NVIDIA RTX PRO 500 Blackwell Mobile').bandwidth, 288)
+  assert.equal(get('NVIDIA RTX 5000 Ada Mobile').vram, 16)
+  assert.equal(get('NVIDIA RTX 5000 Ada Generation').vram, 32)
+  for (const name of ['AMD Instinct MI250', 'AMD Instinct MI250X', 'AMD Radeon Instinct MI250']) {
+    const device = get(name + ' (1 GCD)')
+    assert.equal(device.vram, 64)
+    assert.equal(device.bandwidth, 1600)
+    assert.equal(device.tflops, undefined)
+    assert.equal(configure(example, device).gpus[0].vramGB, 64)
+  }
+})
+
+test('additional phone RAM variants retain an upstream reference and variant-specific evidence', () => {
+  const phones = parts.filter((p) => p.kind === 'phone')
+  const bySlug = new Map(phones.map((p) => [p.source.split('/').at(-2), p]))
+  const proofs: Record<string, { anchor: string; records: string[]; manufacturer?: string }> =
+    variantSources
+  assert.ok(Object.keys(proofs).length >= 600)
+  for (const [slug, proof] of Object.entries(proofs)) {
+    const extra = bySlug.get(slug)
+    const anchor = bySlug.get(proof.anchor)
+    assert.ok(extra && anchor, slug)
+    assert.equal(extra.verified, false, slug)
+    assert.equal(anchor.verified, true, slug)
+    assert.equal(extra.name, anchor.name, slug)
+    assert.equal(extra.vendor, anchor.vendor, slug)
+    assert.equal(extra.cpu, anchor.cpu, slug)
+    assert.equal(extra.os, 'Android')
+    assert.notEqual(extra.ram, anchor.ram, slug)
+    assert.ok(extra.year && anchor.year && Math.abs(extra.year - anchor.year) <= 1, slug)
+    if (proof.manufacturer) {
+      assert.match(proof.manufacturer, /^https:\/\/(www\.oneplus\.com|rog\.asus\.com)\//)
+    } else {
+      assert.ok(new Set(proof.records).size >= 2, slug)
+    }
+    for (const record of proof.records) assert.match(record, /^[a-z0-9-]+$/)
+  }
+  for (const [name, ram] of [
+    ['OnePlus 12', 12],
+    ['OnePlus 13', 16],
+    ['OnePlus 15', 12],
+    ['ASUS ROG Phone 9 Pro', 24],
+  ] as const) {
+    const part = phones.find((p) => p.name === name && p.ram === ram)
+    assert.ok(part, name)
+    assert.ok(proofs[part.source.split('/').at(-2)!].manufacturer)
   }
 })

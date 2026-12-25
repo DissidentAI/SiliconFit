@@ -31,6 +31,34 @@ CORRECTIONS = {
     "h200": 4800, "h200-gpu-accelerator": 4800, "h200-nvl": 4800,
     "h200-sxm-141-gb": 4800, "a100-pcie-40-gb": 1555, "a100-pcie-80-gb": 1935,
     "a100-sxm4-40-gb": 1555, "a100-sxm4-80-gb": 2039,
+    "data-center-gpu-max-1100": 1228.8, "data-center-gpu-max-1550": 3276.8,
+    "rtx-pro-5000-72-gb-blackwell": 1344, "rtx-pro-6000-blackwell": 1792,
+    "rtx-pro-6000-blackwell-max-q": 1792, "rtx-pro-6000-blackwell-server": 1597,
+    "rtx-pro-500-blackwell-mobile": 288, "rtx-pro-1000-blackwell-mobile": 384,
+    "tesla-v100s-pcie-32-gb": 1134, "radeon-pro-vii": 1024,
+    "radeon-instinct-mi100": 1200, "amd-instinct-mi100": 1200,
+}
+# Memory per addressable GPU. Never give an individual ROCm device the
+# aggregate capacity of the two compute dies in the MI250 package.
+PER_DIE = {"instinct-mi250x", "amd-instinct-mi250", "radeon-instinct-mi250"}
+MEMORY = {
+    **{slug: (64, "HBM2e", 1600) for slug in PER_DIE},
+    "arc-pro-b65": (32, "GDDR6", 608), "arc-pro-b70": (32, "GDDR6", 608),
+    "rtx-500-ada-mobile": (4, "GDDR6", 128),
+    "rtx-1000-ada-mobile": (6, "GDDR6", 192),
+    "rtx-2000-ada-mobile": (8, "GDDR6", 256),
+    "rtx-3000-ada-mobile": (8, "GDDR6", 256),
+    "rtx-3500-ada-mobile": (12, "GDDR6", 432),
+    "rtx-4000-ada-mobile": (12, "GDDR6", 432),
+    "rtx-5000-ada-mobile": (16, "GDDR6", 576),
+}
+# Manufacturer-confirmed alternatives. Never infer a chipset for variants
+# which do not have one in the source data.
+PHONE_SPECS = {
+    ("oneplus 12", "snapdragon-8-gen-3", 12): "https://www.oneplus.com/ca_en/12/specs",
+    ("oneplus 13", "snapdragon-8-elite", 16): "https://www.oneplus.com/global/13/specs",
+    ("oneplus 15", "snapdragon-8-elite-gen-5", 12): "https://www.oneplus.com/us/15/specs",
+    ("asus rog phone 9 pro", "snapdragon-8-elite", 24): "https://rog.asus.com/phones/rog-phone-9-pro/spec/",
 }
 # Peak unified memory bandwidth (GB/s) for the SoC configuration in the record.
 # Avoid applying the maximum to laptops that may use a lower-bandwidth bin.
@@ -83,7 +111,10 @@ def make_line(kind, row, name, *details):
 
 
 def gpu(row):
-    vram, tech = row["memory_gb"], row["memory_type"]
+    vram, tech, bandwidth = MEMORY.get(row["slug"], (
+        row["memory_gb"], row["memory_type"],
+        CORRECTIONS.get(row["slug"], row["memory_bandwidth_gbps"]),
+    ))
     # Unknown layout, shared DRAM, aggregate boards, APUs and inconsistent labels
     # must not grant a dedicated memory budget.
     size = re.search(r"\b(\d+)\s*GB\b", row["name"], re.I)
@@ -93,13 +124,20 @@ def gpu(row):
         or (size and int(size[1]) != vram)
         or re.search(r"MI300A|Superchip|Subsystem|Jetson|\bX2\b|\bDuo\b|\bAPU\b", row["name"], re.I)
     )
-    bandwidth = CORRECTIONS.get(row["slug"], row["memory_bandwidth_gbps"])
     if row["slug"] in {"h100", "h100-gpu-accelerator"}:
         # Generic entries can describe different board variants.
         bandwidth = None
+    segment = row["segment"]
+    if row["slug"] == "rtx-pro-6000-blackwell-server":
+        segment = "datacenter"
+    elif row["slug"] == "rtx-pro-6000-blackwell-max-q":
+        segment = "workstation"
+    elif re.fullmatch("rtx-pro-[0-9]+-blackwell-mobile", row["slug"]):
+        segment = "laptop"
     return (
         None if uncertain else vram, None if uncertain else bandwidth,
-        row["fp32_tflops"] or None, tech, row["architecture"], row["segment"],
+        None if row["slug"] in PER_DIE else row["fp32_tflops"] or None,
+        tech, row["architecture"], segment,
     )
 
 
@@ -128,10 +166,11 @@ def operating_system(row):
     return None
 
 
-def mobile(rows, socs, category):
+def mobile(rows, socs, category, evidence):
     # Keep one reference per distinct configuration and prefer the upstream
     # source-checked variants over conflicting unverified alternatives.
     candidates = {}
+    alternatives = {}
     for row in rows:
         ram, soc = row["ram_gb"], (row["soc"] or {}).get("slug")
         os = operating_system(row)
@@ -163,6 +202,9 @@ def mobile(rows, socs, category):
             if re.search(r"Pixel (?:[6-9]|1\d)", name):
                 name = name.removesuffix(" 5G")
         key = name.casefold()
+        if (category == "smartphones" and not row["verified"] and os == "Android"
+                and vendor not in {"Google", "Apple"} and ram in {2, 3, 4, 6, 8, 10, 12, 16, 18, 24, 32}):
+            alternatives.setdefault((key, soc, ram), []).append((row, name))
         if key not in candidates or row["verified"] > candidates[key][0]:
             candidates[key] = (row["verified"], {})
         checked, variants = candidates[key]
@@ -174,6 +216,38 @@ def mobile(rows, socs, category):
     for _, group in candidates.values():
         for (soc, ram), (row, name) in group.items():
             yield make_line(category, row, name, ram, operating_system(row), soc)
+    # A checked phone configuration need not be the only RAM option. Add
+    # alternatives with the same name and SoC only where corroborated. Preserve
+    # the unchecked status and link the evidence for subsequent manual review.
+    for spec, options in alternatives.items():
+        key, soc, ram = spec
+        checked, variants = candidates[key]
+        if not checked or (soc, ram) in variants:
+            continue
+        anchors = [entry for (chip, _), entry in variants.items() if chip == soc]
+        if not anchors:
+            continue
+        sources = {}
+        eligible = []
+        for row, name in sorted(options, key=lambda o: (len(o[0]["slug"]), o[0]["slug"])):
+            match = next((a for a in anchors if abs(year(row) - year(a[0])) <= 1), None)
+            if match is None:
+                continue
+            eligible.append((row, match))
+            label = (row["variant"] or {}).get("source_dataset")
+            if isinstance(label, str) and label.strip():
+                require(re.fullmatch("[a-z0-9-]+", row["slug"]), "Invalid evidence slug")
+                sources.setdefault(label.strip().casefold(), row["slug"])
+        official = PHONE_SPECS.get(spec)
+        if not eligible or (len(sources) < 2 and not official):
+            continue
+        row, (anchor, name) = eligible[0]
+        evidence[row["slug"]] = {
+            "anchor": anchor["slug"],
+            "records": sorted(sources.values()),
+            **({"manufacturer": official} if official else {}),
+        }
+        yield make_line(category, row, name, ram, operating_system(row), soc)
 
 
 def laptops(rows, cpus):
@@ -207,6 +281,8 @@ def build(read):
         sources[kind] = {row["slug"]: row for row in raw["results"]}
         require(len(sources[kind]) == raw["count"], "Duplicate upstream slug")
     output = []
+    evidence = {}
+    require((CORRECTIONS.keys() | MEMORY.keys()) <= sources["gpus"].keys(), "Missing GPU override target")
     for kind in ["socs", "cpus", "gpus"]:
         for row in sources[kind].values():
             if kind == "cpus":
@@ -216,9 +292,12 @@ def build(read):
                 details = gpu(row)
             else:
                 details = chip(row)
-            output.append(make_line(kind, row, brand_name(row)[1], *details))
+            name = brand_name(row)[1]
+            if kind == "gpus" and row["slug"] in PER_DIE:
+                name += " (1 GCD)"
+            output.append(make_line(kind, row, name, *details))
     output.extend(laptops(sources["laptops"].values(), sources["cpus"]))
-    output.extend(mobile(sources["tablets"].values(), sources["socs"], "tablets"))
+    output.extend(mobile(sources["tablets"].values(), sources["socs"], "tablets", evidence))
     # The full smartphone data is distributed in one bulk file per brand.
     index = read("smartphones/search.json")
     require(index["fields"][:7] == ["slug", "name", "brand", "year", "base_model_slug", "soc", "ram_gb"],
@@ -232,10 +311,10 @@ def build(read):
         require(re.fullmatch("[a-z0-9-]+", brand), "Invalid brand")
         bulk = read(f"smartphones/all/{brand}.json")
         require(len(bulk["results"]) == counts[brand], "Incomplete phone catalog for " + brand)
-        output.extend(mobile(bulk["results"], sources["socs"], "smartphones"))
+        output.extend(mobile(bulk["results"], sources["socs"], "smartphones", evidence))
     totals = Counter(line.partition("|")[0] for line in output)
-    for kind, minimum in {"cpus": 6000, "gpus": 2700, "socs": 1400, "smartphones": 4500,
-                          "laptops": 1200, "tablets": 200}.items():
+    for kind, minimum in {"cpus": 6000, "gpus": 2700, "socs": 1400, "smartphones": 8000,
+                          "laptops": 1750, "tablets": 400}.items():
         require(totals[kind] >= minimum, "Unexpected drop in " + kind)
     require(len({tuple(line.split("|")[:2]) for line in output}) == len(output), "Duplicate record")
     # Sort consistently, placing chip references before mobile devices.
@@ -243,7 +322,7 @@ def build(read):
         kind, _, vendor, name, year, checked, *_ = line.split("|")
         return (kind != "socs", kind, -int(checked), -int(year or 0), vendor, len(name), name)
     print(version, totals, "total", len(output))
-    return version, sorted(output, key=sort_key)
+    return version, sorted(output, key=sort_key), evidence
 
 
 def encode(version, rows):
@@ -299,11 +378,12 @@ def main():
         hashes[path] = hashlib.sha256(raw).hexdigest()
         return json.loads(raw)
 
-    version, rows = build(read)
+    version, rows, evidence = build(read)
     if not args.cache:
         require(version == json.loads(fetch("index.json"))["data_version"], "Upstream changed, retry")
     files = encode(version, rows)
     files["sources.json"] = json.dumps(hashes, indent=2, sort_keys=True) + "\n"
+    files["variants.json"] = json.dumps(evidence, indent=2, sort_keys=True) + "\n"
     obsolete = {path.name for path in DESTINATION.glob("parts-*.json")} - set(files)
     if args.check:
         require(not obsolete, "Stale parts")

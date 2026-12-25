@@ -1,4 +1,5 @@
 [
+"laptops|acer-aspire-lite-15-al15-52h-abhinavflac-853|Acer|Acer Aspire Lite 15 AL15-52H|2022|0|12|Windows|Intel Core i5-12450H|Intel UHD Graphics|8|12",
 "laptops|acer-aspire-3-a324-51-un-343si-00q-abhinavflac-848|Acer|Acer Aspire 3 A324-51 UN.343SI.00Q|2022|0|16|Windows|Intel Core i5-1235U|Intel Integrated Graphics|10|12",
 "laptops|acer-travelmate-tmp214-54-business-abhinavflac-904|Acer|Acer TravelMate TMP214-54 Business|2022|0|8|Windows|Intel Core i7-1255U|Intel Iris Xe Graphics|10|12",
 "laptops|acer-nitro-v-anv15-41-nh-qpfsi-006-abhinavflac-746|Acer|Acer Nitro V ANV15-41 NH.QPFSI.006 Gaming|2022|0|16|Windows|AMD Ryzen 5 6600H|NVIDIA GeForce RTX 3050|6|12",
@@ -1813,7 +1814,5 @@
 "smartphones|honor-play-20-standard-edition|HONOR|Honor Play 20 Standard Edition|2021|1|4|Android|tiger-t610",
 "smartphones|htc-wildfire-e3-beridzeg45-8-4gb|HTC|HTC Wildfire E3|2021|1|4|Android|helio-p22",
 "smartphones|htc-wildfire-e2-plus-beridzeg45-7098-4gb|HTC|HTC Wildfire E2 Plus|2021|1|4|Android|tiger-t610",
-"smartphones|huawei-p40-4g-beridzeg45-1424-4gb|Huawei|Huawei P40 4G|2021|1|4|Android|kirin-990-4g",
-"smartphones|nova-9|Huawei|Huawei nova 9|2021|1|8|Android|snapdragon-778g",
-"smartphones|mate-x2|Huawei|Huawei Mate X2|2021|1|8|Android|kirin-9000"
+"smartphones|huawei-p40-4g-beridzeg45-1424-4gb|Huawei|Huawei P40 4G|2021|1|4|Android|kirin-990-4g"
 ]

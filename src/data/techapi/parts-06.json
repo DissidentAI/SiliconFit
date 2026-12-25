@@ -1,4 +1,6 @@
 [
+"smartphones|nova-9|Huawei|Huawei nova 9|2021|1|8|Android|snapdragon-778g",
+"smartphones|mate-x2|Huawei|Huawei Mate X2|2021|1|8|Android|kirin-9000",
 "smartphones|huawei-p50-pro|Huawei|Huawei P50 Pro|2021|1|8|Android|kirin-9000",
 "smartphones|huawei-nova-8i-aitoolbuzz-3714-8gb-128gb-4g-lte|Huawei|Huawei nova 8i|2021|1|8|Android|snapdragon-662",
 "smartphones|huawei-nova-y60-4gb-64gb-4g-lte|Huawei|Huawei nova Y60|2021|1|4|Android|helio-p35",
@@ -2134,7 +2136,5 @@
 "smartphones|oppo-f1s-beridzeg45-684-3gb|OPPO|Oppo F1s|2016|1|3|Android|mediatek-helio-p10-mt6755",
 "smartphones|oppo-r9s-beridzeg45-6575-4gb|OPPO|Oppo R9s|2016|1|4|Android|snapdragon-625",
 "smartphones|oppo-f1-plus-beridzeg45-6298-4gb|OPPO|Oppo F1 Plus|2016|1|4|Android|mediatek-helio-p10-mt6755",
-"smartphones|oppo-r9-plus-beridzeg45-6621-4gb|OPPO|Oppo R9 Plus|2016|1|4|Android|qualcomm-msm8976-snapdragon-652",
-"smartphones|oppo-r9s-plus-beridzeg45-6049-6gb|OPPO|Oppo R9s Plus|2016|1|6|Android|qualcomm-msm8976-pro-snapdragon-653",
-"smartphones|oppo-a59-beridzeg45-5720-3gb|OPPO|Oppo A59 (2016)|2016|1|3|Android|mediatek-mt6750"
+"smartphones|oppo-r9-plus-beridzeg45-6621-4gb|OPPO|Oppo R9 Plus|2016|1|4|Android|qualcomm-msm8976-snapdragon-652"
 ]
