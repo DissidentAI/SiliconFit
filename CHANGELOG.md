@@ -1,5 +1,10 @@
 # Changelog
 
+## Additional web research · 2026-12-25
+
+- Match Android CPU results within each randomized session. Expose both primary and follow-up comparisons.
+- Withhold all large-model timings on each GPU product and audit transfer from two small Qwen runs. Publish errors, baselines and abstentions for both depths.
+
 ## 1.0.0-rc.3 · 2026-12-25
 
 - Run voluntary browser inference on an exact local or downloaded Stories260K fixture, check all generated IDs against llama.cpp, distinguish fallback adapters and export timings locally.

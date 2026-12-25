@@ -182,3 +182,14 @@ test('published RC2 probes retain five anonymous configurations, even with unkno
   assert.equal(rows.filter(highDispersion).length, 1)
   assert.equal(rows.find(highDispersion)?.cpu, 'Apple M')
 })
+
+test('release candidate 3 retains all five packaged CPU reports and warns on high dispersion', () => {
+  const rows = selectRecords(qa, '', { tag: 'v1.0.0-rc.3' })
+  assert.equal(rows.length, 5)
+  assert.equal(new Set(rows.map((r) => r.os + ' ' + r.arch)).size, 5)
+  assert(rows.every((r) => r.repeats === 5 && r.backend === 'CPU' && r.gpuLayers === 0))
+  assert.deepEqual(
+    rows.filter(highDispersion).map((r) => [r.os, r.arch]),
+    [['macOS', 'arm64']],
+  )
+})

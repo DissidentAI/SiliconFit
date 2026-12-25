@@ -98,3 +98,25 @@ test('Neykosa matches prefill, decode and standard deviation by depth. TinyEdge 
   assert.equal(new Set(tiny.map((r) => r.quant)).size, 5)
   assert.equal(tiny.find((r) => r.quant === 'Q4_K_M')?.tps, 17.69)
 })
+
+import { pairedCPU } from '../src/data/paired.ts'
+test('within-session CPU comparisons cannot borrow a result from another day or setting', () => {
+  const matches = rows.filter((r) => pairedCPU(r))
+  assert.equal(matches.length, 54)
+  assert.equal(matches.filter((r) => pairedCPU(r)!.ratio > 1).length, 19)
+  const row = matches[0]
+  const cpu = rows.find((r) => r.backend === 'CPU' && pairedCPU(row, [row, r]))!
+  assert(cpu)
+  assert.equal(pairedCPU(row, [row, cpu, cpu]), null)
+  assert.equal(pairedCPU(row, [row, row, cpu]), null)
+  for (const change of [
+    { trial: 7 },
+    { threads: 99 },
+    { quant: 'Q8' },
+    { protocol: 'config-fixed' },
+    { date: null },
+    { engine: 'unknown' },
+  ]) {
+    assert.equal(pairedCPU(row, [row, { ...cpu, ...change }]), null)
+  }
+})

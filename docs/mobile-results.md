@@ -33,3 +33,9 @@ Each row references one object in `sources`. A null value marks an unknown or in
 ## Reproduction
 
 From the repository root, run `python3 scripts/mobile-results.py --check`. The standard-library importer reads eight small, pinned CSV and JSONL tables, checks SHA-256, validates source-specific inclusion rules and compares the regenerated data with the checked-in snapshot. Omit `--check` to write the file after reviewing a source change. Run `node --import tsx --test tests/mobile-results.test.ts` to check it offline. No model files or device access are needed.
+
+## Same-session comparison
+
+For randomized Qwen3-1.7B tests, expanding a Vulkan or OpenCL row shows the matching CPU rate when unambiguous. This comparison matches the device label, SoC, build, model, quantization, thread count, prompt length, session and date. It uses a different layer placement request. The ratio divides the requested-backend result by the CPU result. Filtering the view does not alter the matched reference. JSON exports still include only the rows selected by the filters.
+
+The [prespecified analysis](../research/gpu/transfer-protocol.md) required unique settings and retained only nine pairs. Repeated sessions made most settings ambiguous. In a [follow-up analysis](../research/gpu/transfer.md#post-hoc-sensitivity-analysis-by-session) with explicit session and date matching, only 19 of 54 requests beat their CPU reference. Individual devices differ markedly. These pairs overlap with the first nine and repeated observations are dependent. The source does not prove actual GPU residency. No mobile acceleration recommendation is inferred.

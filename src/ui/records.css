@@ -265,3 +265,24 @@ details.record {
     overflow-wrap: anywhere;
   }
 }
+.paired {
+  margin: 0.8rem 0;
+  background: var(--rail);
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  font-size: 0.93em;
+}
+.paired p {
+  margin: 0.35rem 0;
+}
+.paired .between {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.paired small {
+  color: var(--sub);
+}
+.auditRow {
+  border-top: 1px solid var(--line);
+  padding: 0.5rem 0;
+}

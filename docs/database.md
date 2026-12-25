@@ -1,6 +1,6 @@
 # Public SQLite snapshot
 
-Run `npm ci` and `npm run database` on Node 22.13 or newer to create `build/SiliconFit.sqlite`. The generator uses Node's bundled SQLite module. Some Node versions label this module experimental. It reads the same public files as the offline HTML and CLI. It never scans the host, network or private benchmark history. SQLite 3.37 or newer supports STRICT tables. The second release candidate uses schema 2. The [current Pages export](https://dissidentai.github.io/SiliconFit/data/SiliconFit.sqlite) uses schema 3. Check `PRAGMA user_version` and the [matching SHA-256](https://dissidentai.github.io/SiliconFit/data/SHA256SUMS).
+Run `npm ci` and `npm run database` on Node 22.13 or newer to create `build/SiliconFit.sqlite`. The generator uses Node's bundled SQLite module. Some Node versions label this module experimental. It reads the same public files as the offline HTML and CLI. It never scans the host, network or private benchmark history. SQLite 3.37 or newer supports STRICT tables. The second release candidate uses schema 2. The third uses schema 3. The [current Pages export](https://dissidentai.github.io/SiliconFit/data/SiliconFit.sqlite) uses schema 3. Check `PRAGMA user_version` and the [matching SHA-256](https://dissidentai.github.io/SiliconFit/data/SHA256SUMS).
 
 | Table | Contents |
 | --- | --- |

@@ -28,6 +28,8 @@ jobs:
       - name: Replay published CPU and GPU studies offline
         run: |
           node --import tsx research/gpu/score.ts --check
+          python3 -B research/gpu/transfer.py --check
+          python3 -B -m unittest discover -s tests -p "test_transfer.py"
           python3 -B research/transfer/score.py
           python3 -B research/transfer/pair_score.py
       - run: python3 -B -m unittest discover -s tests -p 'test_probe.py'

@@ -1,3 +1,4 @@
+import { pairedCPU, transferAudit } from '../data/paired.ts'
 import { useState } from 'react'
 import { ChevronDown, Download } from 'lucide-react'
 import { useFit, download, github } from './state.ts'
@@ -129,6 +130,7 @@ export function PhoneResults() {
         </button>
       </div>
       {rows.slice(0, limit).map((r) => {
+        const paired = pairedCPU(r)
         const source = mobile.sources.find((s) => s.id === r.source)!
         return (
           <details key={mobile.rows.indexOf(r)} className="record">
@@ -153,6 +155,22 @@ export function PhoneResults() {
               </span>
               <ChevronDown />
             </summary>
+            {paired && (
+              <div className="paired">
+                <strong>
+                  {t('Same session on CPU', 'Même session sur CPU')} · {rate(paired.tps)} tok/s
+                </strong>
+                <p>
+                  {r.backend} / CPU · {rate(Number(paired.ratio.toFixed(2)))} ×
+                </p>
+                <small>
+                  {t(
+                    'Same phone, quantization and thread count. Backend requests only.',
+                    'Même téléphone, quantification et nombre de threads. Moteurs demandés uniquement.',
+                  )}
+                </small>
+              </div>
+            )}
             <div className="recordDetail">
               <Metrics
                 items={[
@@ -214,6 +232,7 @@ function DepthCheck({ curve }: { curve: Curve }) {
   const points = curve.points
   const maximum = Math.max(...points.map((p) => p.tps))
   const original = holdout(curve)
+  const transfer = transferAudit(curve)
   const result = original
     ? forecast(
         points.find((p) => p.depth === 0)!,
@@ -272,6 +291,40 @@ function DepthCheck({ curve }: { curve: Curve }) {
             · {fmt(Number(original.error.toFixed(2)))} %
           </small>
         </div>
+      )}
+      {transfer.length > 0 && (
+        <section className="paired">
+          <strong>
+            {t(
+              'Predicting a large model from two smaller ones',
+              'Prédiction à partir de deux petits modèles',
+            )}
+          </strong>
+          <p>
+            {t(
+              'This test used only Qwen3.5 4B and 9B on this GPU, plus the target model on other cards. It is separate from the depth slider.',
+              'Ce test utilise uniquement Qwen3.5 4B et 9B sur ce GPU, et le modèle cible sur d’autres cartes. Il est indépendant du curseur de profondeur.',
+            )}
+          </p>
+          {transfer.map((row) => (
+            <div className="auditRow" key={row.depth}>
+              <small>
+                {t('Depth', 'Profondeur')} {row.depth} · {row.peers} {t('other GPUs', 'autres GPU')}
+              </small>
+              <div className="between">
+                <span>
+                  {t('Estimated', 'Estimation')} · {fmt(row.estimate)} tok/s
+                </span>
+                <strong>
+                  {t('Measured', 'Mesure')} · {fmt(row.actual)} tok/s
+                </strong>
+              </div>
+            </div>
+          ))}
+          <Link href={github + '/blob/main/research/gpu/transfer.md'}>
+            {t('See all errors and baselines', 'Voir les erreurs et méthodes de référence')}
+          </Link>
+        </section>
       )}
       <div className="recordDetail">
         <Metrics
@@ -395,8 +448,8 @@ export function DepthResults() {
       )}
       <p>
         {t(
-          'Filtered and grouped by matching settings. No transfer to other machines.',
-          'Mesures filtrées et regroupées par réglages identiques. Aucune transposition à d’autres machines.',
+          'Estimates apply only to the archived configurations.',
+          'Les estimations concernent uniquement les configurations archivées.',
         )}{' '}
         <Link href={github + '/tree/main/research/gpu'}>
           {t('Validation and limits', 'Validation et limites')}

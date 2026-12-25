@@ -65,3 +65,18 @@ test('matched CUDA workloads preserve CPU offload and the withheld rate cannot a
     }
   }
 })
+import { transferAudit } from '../src/data/paired.ts'
+test('UI transfer audit reports only matched single GPU profiles, separate from interpolation', () => {
+  const evaluated = profiles.flatMap(transferAudit)
+  assert.equal(evaluated.length, 88)
+  for (const depth of [0, 4096]) {
+    const rows = evaluated.filter((r) => r.depth === depth)
+    assert.equal(rows.length, 44)
+    assert(rows.every((r) => r.peers >= 3))
+    const error = rows.reduce((s, r) => s + 100 * Math.abs(r.estimate / r.actual - 1), 0) / rows.length
+    assert(Math.abs(error - (depth === 0 ? 4.71 : 5.91)) < 0.01)
+  }
+  const r = profiles.find((r) => transferAudit(r).length)!
+  for (const change of [{ count: 2 }, { cpuExperts: 2 }, { gguf: 'unknown' }, { gpu: 'unknown' }])
+    assert.deepEqual(transferAudit({ ...r, ...change }), [])
+})

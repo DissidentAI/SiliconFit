@@ -141,3 +141,23 @@ test('phone reports preserve requested backend and export filtered measurements'
   await expect(page.locator('.record[open]')).toContainText('iPhone 17 Pro')
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320)
 })
+test('GPU holdout and paired phone comparisons are labelled and fit a small screen', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 760 })
+  await page.goto('/#leaderboard/cuda')
+  await page.getByRole('combobox', { name: 'Model', exact: true }).selectOption('Mistral Small 3.2 24B')
+  await page.getByRole('combobox', { name: 'GPU', exact: true }).selectOption('1 × RTX 3090')
+  await page.getByRole('combobox', { name: 'Quantization', exact: true }).selectOption('Q4_K_M')
+  await page.locator('.record summary').filter({ hasText: 'Threadripper 3960X' }).click()
+  await expect(page.locator('.paired')).toContainText('51.56 tok/s')
+  await expect(page.locator('.paired')).toContainText('53.15 tok/s')
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320)
+  await page.goto('/#leaderboard/mobile')
+  await page.getByRole('combobox', { name: 'Requested backend' }).selectOption('Vulkan')
+  await page.getByRole('searchbox').fill('Galaxy S24 Q4_K_M')
+  await page.locator('.record summary').first().click()
+  await expect(page.locator('.record[open] .paired')).toContainText('Same session on CPU')
+  await expect(page.locator('.record[open] .paired')).toContainText('Vulkan / CPU')
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320)
+})

@@ -21,3 +21,11 @@ node --import tsx research/gpu/score.ts --check
 node --import tsx --test tests/depth.test.ts
 python3 -B scripts/cuda-results.py --check
 ```
+
+## Can a small-model test predict a different model?
+
+A [second design](transfer-protocol.md) uses Qwen3.5 4B and 9B as calibration inputs on the target GPU. It withholds **every** large-model rate on that GPU product. It rescales the same large workload from three or more other GPU products and takes the median. The [results](transfer.md) show all 44 predictions and 18 exclusions per depth across eight GPU labels. At depth zero the two-anchor mean absolute percentage error was 4.71%, against 5.39% with the 9B measurement alone and 46.57% without scaling. Worst error was higher with both anchors (17.33% versus 16.08%). At depth 4,096 the mean errors were 5.91%, 6.78% and 44.89%, respectively.
+
+Coverage is selective. The evaluated models span approximately 20B to 35B total parameters. No matching cohort supported 120B. The 70B case required two GPUs and is outside this design. This study does not validate extrapolating to different engines or weights unseen by all peers. The web directory shows these estimates only next to the archived measurements. They do not affect the simulator.
+
+Run `python3 -B research/gpu/transfer.py --check` to verify both published tables. The independent test `python3 -B -m unittest discover -s tests -p 'test_transfer.py'` changes every large-model rate on the target GPU product by a factor of 100 and requires every prediction on that product to stay identical.

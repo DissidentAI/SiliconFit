@@ -33,6 +33,13 @@ RELEASES = {
         "probe-ubuntu-24.04.json": "64563d70e5f7c2ddec3a3e16eb14402317b5eedad53e3cb97b38815e2f0dec44",
         "probe-windows-2025.json": "1ee745458da1c5ef7554d3f3956a7bcf865be5e10043a215379b5a1f541d5aa3",
     },
+    "v1.0.0-rc.3": {
+        "probe-macos-15-intel.json": "c43725eb8048e93abb530749fbc439775a981197d14b829e9704b15b26b36b84",
+        "probe-macos-15.json": "c44fa3092e405132b49d493f4f3a572eabad9c71ba2dae86e84d023a2de0ddd6",
+        "probe-ubuntu-24.04-arm.json": "03fcd1cde71e4ad94bc40a82f5a2243d7e601050595bd9fbb2e9933f47520d4f",
+        "probe-ubuntu-24.04.json": "cc98e7092760bab895691b9bdc11487cdb72cc7680267c8741bb20e0b2ca0461",
+        "probe-windows-2025.json": "20a714e136f2470a5354cd9eadddcbf0d0f58f7d69f43b9c3eb16d73d4945c8e",
+    },
 }
 FAMILIES = ("Apple M", "AMD EPYC", "AMD Ryzen", "Intel Xeon", "Intel Core",
             "Arm Neoverse", "Ampere Altra", None)

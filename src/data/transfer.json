@@ -1,0 +1,618 @@
+{
+  "RTX 3090|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|0": {
+    "actual": 53.15,
+    "estimate": 51.56,
+    "peers": 7,
+    "single": 52.58,
+    "unscaled": 58.64
+  },
+  "RTX 3090|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|4096": {
+    "actual": 51.07,
+    "estimate": 49.2,
+    "peers": 7,
+    "single": 50.25,
+    "unscaled": 56.04
+  },
+  "RTX 3090|unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf|0": {
+    "actual": 206.29,
+    "estimate": 194.71,
+    "peers": 3,
+    "single": 192.5,
+    "unscaled": 346.25
+  },
+  "RTX 3090|unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf|4096": {
+    "actual": 188.55,
+    "estimate": 164.82,
+    "peers": 3,
+    "single": 162.95,
+    "unscaled": 287.5
+  },
+  "RTX 3090|unsloth/Qwen3.6-27B-GGUF/Qwen3.6-27B-Q4_K_M.gguf|0": {
+    "actual": 42.18,
+    "estimate": 42.8,
+    "peers": 3,
+    "single": 42.31,
+    "unscaled": 76.11
+  },
+  "RTX 3090|unsloth/Qwen3.6-27B-GGUF/Qwen3.6-27B-Q4_K_M.gguf|4096": {
+    "actual": 41.69,
+    "estimate": 41.62,
+    "peers": 3,
+    "single": 41.15,
+    "unscaled": 74.02
+  },
+  "RTX 3090|unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf|0": {
+    "actual": 158.97,
+    "estimate": 146.24,
+    "peers": 3,
+    "single": 144.58,
+    "unscaled": 256.87
+  },
+  "RTX 3090|unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf|4096": {
+    "actual": 157.6,
+    "estimate": 137.07,
+    "peers": 3,
+    "single": 134.99,
+    "unscaled": 242.63
+  },
+  "RTX 3090|unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf|0": {
+    "actual": 140.26,
+    "estimate": 130.12,
+    "peers": 3,
+    "single": 128.14,
+    "unscaled": 229.63
+  },
+  "RTX 3090|unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf|4096": {
+    "actual": 132.74,
+    "estimate": 121.68,
+    "peers": 3,
+    "single": 119.83,
+    "unscaled": 214.44
+  },
+  "RTX 3090|unsloth/gemma-4-31B-it-GGUF/gemma-4-31B-it-Q4_K_M.gguf|0": {
+    "actual": 38.78,
+    "estimate": 39.01,
+    "peers": 3,
+    "single": 38.57,
+    "unscaled": 69.38
+  },
+  "RTX 3090|unsloth/gemma-4-31B-it-GGUF/gemma-4-31B-it-Q4_K_M.gguf|4096": {
+    "actual": 36.8,
+    "estimate": 36.85,
+    "peers": 3,
+    "single": 36.43,
+    "unscaled": 65.53
+  },
+  "RTX 3090|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|0": {
+    "actual": 214.34,
+    "estimate": 227.79,
+    "peers": 7,
+    "single": 229.47,
+    "unscaled": 253.49
+  },
+  "RTX 3090|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|4096": {
+    "actual": 208.37,
+    "estimate": 209.53,
+    "peers": 7,
+    "single": 210.82,
+    "unscaled": 234.1
+  },
+  "RTX 3090|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|0": {
+    "actual": 204.22,
+    "estimate": 213.77,
+    "peers": 7,
+    "single": 216.81,
+    "unscaled": 238.83
+  },
+  "RTX 3090|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|4096": {
+    "actual": 198.28,
+    "estimate": 199.33,
+    "peers": 7,
+    "single": 200.8,
+    "unscaled": 221.8
+  },
+  "RTX 4060 Ti|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|0": {
+    "actual": 19.08,
+    "estimate": 22.39,
+    "peers": 7,
+    "single": 21.01,
+    "unscaled": 58.64
+  },
+  "RTX 4060 Ti|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|4096": {
+    "actual": 18.18,
+    "estimate": 21.39,
+    "peers": 7,
+    "single": 20.04,
+    "unscaled": 56.04
+  },
+  "RTX 4060 Ti|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|0": {
+    "actual": 103.72,
+    "estimate": 96.77,
+    "peers": 7,
+    "single": 89.93,
+    "unscaled": 253.49
+  },
+  "RTX 4060 Ti|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|4096": {
+    "actual": 98.32,
+    "estimate": 89.26,
+    "peers": 7,
+    "single": 83.05,
+    "unscaled": 234.1
+  },
+  "RTX 4060 Ti|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|0": {
+    "actual": 94.43,
+    "estimate": 91.03,
+    "peers": 7,
+    "single": 84.73,
+    "unscaled": 238.83
+  },
+  "RTX 4060 Ti|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|4096": {
+    "actual": 89.8,
+    "estimate": 84.68,
+    "peers": 7,
+    "single": 78.69,
+    "unscaled": 221.8
+  },
+  "RTX 4090|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|0": {
+    "actual": 61.56,
+    "estimate": 62.67,
+    "peers": 7,
+    "single": 60.97,
+    "unscaled": 53.15
+  },
+  "RTX 4090|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|4096": {
+    "actual": 58.74,
+    "estimate": 59.89,
+    "peers": 7,
+    "single": 58.27,
+    "unscaled": 51.07
+  },
+  "RTX 4090|unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf|0": {
+    "actual": 265.96,
+    "estimate": 232.48,
+    "peers": 3,
+    "single": 223.2,
+    "unscaled": 346.25
+  },
+  "RTX 4090|unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf|4096": {
+    "actual": 223.5,
+    "estimate": 196.79,
+    "peers": 3,
+    "single": 188.94,
+    "unscaled": 287.5
+  },
+  "RTX 4090|unsloth/Qwen3.6-27B-GGUF/Qwen3.6-27B-Q4_K_M.gguf|0": {
+    "actual": 48.38,
+    "estimate": 51.1,
+    "peers": 3,
+    "single": 49.06,
+    "unscaled": 76.11
+  },
+  "RTX 4090|unsloth/Qwen3.6-27B-GGUF/Qwen3.6-27B-Q4_K_M.gguf|4096": {
+    "actual": 47.71,
+    "estimate": 49.78,
+    "peers": 3,
+    "single": 48.34,
+    "unscaled": 74.02
+  },
+  "RTX 4090|unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf|0": {
+    "actual": 190.49,
+    "estimate": 174.6,
+    "peers": 3,
+    "single": 167.64,
+    "unscaled": 256.87
+  },
+  "RTX 4090|unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf|4096": {
+    "actual": 187.06,
+    "estimate": 163.66,
+    "peers": 3,
+    "single": 156.52,
+    "unscaled": 242.63
+  },
+  "RTX 4090|unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf|0": {
+    "actual": 169.27,
+    "estimate": 155.36,
+    "peers": 3,
+    "single": 148.58,
+    "unscaled": 229.63
+  },
+  "RTX 4090|unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf|4096": {
+    "actual": 160.61,
+    "estimate": 145.28,
+    "peers": 3,
+    "single": 138.94,
+    "unscaled": 214.44
+  },
+  "RTX 4090|unsloth/gemma-4-31B-it-GGUF/gemma-4-31B-it-Q4_K_M.gguf|0": {
+    "actual": 44.42,
+    "estimate": 46.58,
+    "peers": 3,
+    "single": 44.96,
+    "unscaled": 69.38
+  },
+  "RTX 4090|unsloth/gemma-4-31B-it-GGUF/gemma-4-31B-it-Q4_K_M.gguf|4096": {
+    "actual": 41.83,
+    "estimate": 44.0,
+    "peers": 3,
+    "single": 42.67,
+    "unscaled": 65.53
+  },
+  "RTX 4090|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|0": {
+    "actual": 277.95,
+    "estimate": 270.89,
+    "peers": 7,
+    "single": 263.56,
+    "unscaled": 236.89
+  },
+  "RTX 4090|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|4096": {
+    "actual": 263.1,
+    "estimate": 249.87,
+    "peers": 7,
+    "single": 243.4,
+    "unscaled": 217.64
+  },
+  "RTX 4090|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|0": {
+    "actual": 258.4,
+    "estimate": 254.82,
+    "peers": 7,
+    "single": 248.32,
+    "unscaled": 223.82
+  },
+  "RTX 4090|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|4096": {
+    "actual": 245.77,
+    "estimate": 237.03,
+    "peers": 7,
+    "single": 230.61,
+    "unscaled": 207.3
+  },
+  "RTX 5060 Ti|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|0": {
+    "actual": 27.88,
+    "estimate": 30.82,
+    "peers": 7,
+    "single": 30.45,
+    "unscaled": 58.64
+  },
+  "RTX 5060 Ti|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|4096": {
+    "actual": 26.52,
+    "estimate": 29.45,
+    "peers": 7,
+    "single": 29.06,
+    "unscaled": 56.04
+  },
+  "RTX 5060 Ti|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|0": {
+    "actual": 134.09,
+    "estimate": 133.21,
+    "peers": 7,
+    "single": 130.38,
+    "unscaled": 253.49
+  },
+  "RTX 5060 Ti|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|4096": {
+    "actual": 124.98,
+    "estimate": 122.87,
+    "peers": 7,
+    "single": 120.4,
+    "unscaled": 234.1
+  },
+  "RTX 5060 Ti|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|0": {
+    "actual": 125.31,
+    "estimate": 125.51,
+    "peers": 7,
+    "single": 122.84,
+    "unscaled": 238.83
+  },
+  "RTX 5060 Ti|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|4096": {
+    "actual": 117.31,
+    "estimate": 116.56,
+    "peers": 7,
+    "single": 114.08,
+    "unscaled": 221.8
+  },
+  "RTX 5070 Ti|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|0": {
+    "actual": 52.85,
+    "estimate": 54.58,
+    "peers": 7,
+    "single": 54.81,
+    "unscaled": 58.64
+  },
+  "RTX 5070 Ti|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|4096": {
+    "actual": 50.3,
+    "estimate": 52.16,
+    "peers": 7,
+    "single": 52.3,
+    "unscaled": 56.04
+  },
+  "RTX 5070 Ti|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|0": {
+    "actual": 236.89,
+    "estimate": 235.96,
+    "peers": 7,
+    "single": 234.67,
+    "unscaled": 253.49
+  },
+  "RTX 5070 Ti|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|4096": {
+    "actual": 217.64,
+    "estimate": 217.91,
+    "peers": 7,
+    "single": 216.72,
+    "unscaled": 234.1
+  },
+  "RTX 5070 Ti|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|0": {
+    "actual": 223.82,
+    "estimate": 221.95,
+    "peers": 7,
+    "single": 221.09,
+    "unscaled": 238.83
+  },
+  "RTX 5070 Ti|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|4096": {
+    "actual": 207.3,
+    "estimate": 206.46,
+    "peers": 7,
+    "single": 205.33,
+    "unscaled": 221.8
+  },
+  "RTX 5080|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|0": {
+    "actual": 58.64,
+    "estimate": 57.61,
+    "peers": 7,
+    "single": 59.21,
+    "unscaled": 53.15
+  },
+  "RTX 5080|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|4096": {
+    "actual": 56.04,
+    "estimate": 54.97,
+    "peers": 7,
+    "single": 56.49,
+    "unscaled": 51.07
+  },
+  "RTX 5080|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|0": {
+    "actual": 253.49,
+    "estimate": 254.49,
+    "peers": 7,
+    "single": 255.89,
+    "unscaled": 236.89
+  },
+  "RTX 5080|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|4096": {
+    "actual": 234.1,
+    "estimate": 233.81,
+    "peers": 7,
+    "single": 235.1,
+    "unscaled": 217.64
+  },
+  "RTX 5080|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|0": {
+    "actual": 238.83,
+    "estimate": 238.45,
+    "peers": 7,
+    "single": 241.77,
+    "unscaled": 223.82
+  },
+  "RTX 5080|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|4096": {
+    "actual": 221.8,
+    "estimate": 222.7,
+    "peers": 7,
+    "single": 223.93,
+    "unscaled": 207.3
+  },
+  "RTX 5090|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|0": {
+    "actual": 101.14,
+    "estimate": 91.69,
+    "peers": 7,
+    "single": 94.96,
+    "unscaled": 53.15
+  },
+  "RTX 5090|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|4096": {
+    "actual": 96.2,
+    "estimate": 87.49,
+    "peers": 7,
+    "single": 90.75,
+    "unscaled": 51.07
+  },
+  "RTX 5090|unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf|0": {
+    "actual": 346.27,
+    "estimate": 366.86,
+    "peers": 3,
+    "single": 372.53,
+    "unscaled": 265.96
+  },
+  "RTX 5090|unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf|4096": {
+    "actual": 287.5,
+    "estimate": 332.9,
+    "peers": 3,
+    "single": 340.5,
+    "unscaled": 223.5
+  },
+  "RTX 5090|unsloth/Qwen3.6-27B-GGUF/Qwen3.6-27B-Q4_K_M.gguf|0": {
+    "actual": 77.61,
+    "estimate": 75.01,
+    "peers": 3,
+    "single": 76.17,
+    "unscaled": 48.38
+  },
+  "RTX 5090|unsloth/Qwen3.6-27B-GGUF/Qwen3.6-27B-Q4_K_M.gguf|4096": {
+    "actual": 75.78,
+    "estimate": 74.02,
+    "peers": 3,
+    "single": 74.31,
+    "unscaled": 47.71
+  },
+  "RTX 5090|unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf|0": {
+    "actual": 256.87,
+    "estimate": 282.71,
+    "peers": 3,
+    "single": 287.08,
+    "unscaled": 190.49
+  },
+  "RTX 5090|unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf|4096": {
+    "actual": 243.77,
+    "estimate": 278.62,
+    "peers": 3,
+    "single": 284.6,
+    "unscaled": 187.06
+  },
+  "RTX 5090|unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf|0": {
+    "actual": 231.41,
+    "estimate": 249.43,
+    "peers": 3,
+    "single": 253.29,
+    "unscaled": 169.27
+  },
+  "RTX 5090|unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf|4096": {
+    "actual": 216.39,
+    "estimate": 236.06,
+    "peers": 3,
+    "single": 239.71,
+    "unscaled": 160.61
+  },
+  "RTX 5090|unsloth/gemma-4-31B-it-GGUF/gemma-4-31B-it-Q4_K_M.gguf|0": {
+    "actual": 71.3,
+    "estimate": 68.97,
+    "peers": 3,
+    "single": 69.65,
+    "unscaled": 44.42
+  },
+  "RTX 5090|unsloth/gemma-4-31B-it-GGUF/gemma-4-31B-it-Q4_K_M.gguf|4096": {
+    "actual": 67.18,
+    "estimate": 65.44,
+    "peers": 3,
+    "single": 65.79,
+    "unscaled": 41.83
+  },
+  "RTX 5090|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|0": {
+    "actual": 393.3,
+    "estimate": 405.09,
+    "peers": 7,
+    "single": 414.38,
+    "unscaled": 236.89
+  },
+  "RTX 5090|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|4096": {
+    "actual": 354.98,
+    "estimate": 372.63,
+    "peers": 7,
+    "single": 380.71,
+    "unscaled": 217.64
+  },
+  "RTX 5090|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|0": {
+    "actual": 374.72,
+    "estimate": 380.16,
+    "peers": 7,
+    "single": 391.52,
+    "unscaled": 223.82
+  },
+  "RTX 5090|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|4096": {
+    "actual": 339.33,
+    "estimate": 354.49,
+    "peers": 7,
+    "single": 362.62,
+    "unscaled": 207.3
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|0": {
+    "actual": 97.84,
+    "estimate": 91.69,
+    "peers": 7,
+    "single": 94.58,
+    "unscaled": 53.15
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF/Mistral-Small-3.2-24B-Instruct-2506-Q4_K_M.gguf|4096": {
+    "actual": 93.28,
+    "estimate": 87.49,
+    "peers": 7,
+    "single": 90.39,
+    "unscaled": 51.07
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf|0": {
+    "actual": 346.25,
+    "estimate": 366.86,
+    "peers": 3,
+    "single": 371.06,
+    "unscaled": 265.96
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/Qwen3-Coder-30B-A3B-Instruct-Q4_K_M.gguf|4096": {
+    "actual": 293.11,
+    "estimate": 332.9,
+    "peers": 3,
+    "single": 339.15,
+    "unscaled": 223.5
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/Qwen3.6-27B-GGUF/Qwen3.6-27B-Q4_K_M.gguf|0": {
+    "actual": 76.11,
+    "estimate": 75.01,
+    "peers": 3,
+    "single": 75.87,
+    "unscaled": 48.38
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/Qwen3.6-27B-GGUF/Qwen3.6-27B-Q4_K_M.gguf|4096": {
+    "actual": 74.02,
+    "estimate": 74.14,
+    "peers": 3,
+    "single": 74.99,
+    "unscaled": 47.71
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf|0": {
+    "actual": 260.07,
+    "estimate": 282.71,
+    "peers": 3,
+    "single": 285.95,
+    "unscaled": 190.49
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf|4096": {
+    "actual": 242.63,
+    "estimate": 278.62,
+    "peers": 3,
+    "single": 283.48,
+    "unscaled": 187.06
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf|0": {
+    "actual": 229.63,
+    "estimate": 249.43,
+    "peers": 3,
+    "single": 252.29,
+    "unscaled": 169.27
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-UD-Q4_K_M.gguf|4096": {
+    "actual": 214.44,
+    "estimate": 236.06,
+    "peers": 3,
+    "single": 238.76,
+    "unscaled": 160.61
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/gemma-4-31B-it-GGUF/gemma-4-31B-it-Q4_K_M.gguf|0": {
+    "actual": 69.38,
+    "estimate": 68.96,
+    "peers": 3,
+    "single": 69.76,
+    "unscaled": 44.42
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/gemma-4-31B-it-GGUF/gemma-4-31B-it-Q4_K_M.gguf|4096": {
+    "actual": 65.53,
+    "estimate": 65.44,
+    "peers": 3,
+    "single": 66.19,
+    "unscaled": 41.83
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|0": {
+    "actual": 395.98,
+    "estimate": 405.09,
+    "peers": 7,
+    "single": 412.75,
+    "unscaled": 236.89
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q4_K_M.gguf|4096": {
+    "actual": 359.91,
+    "estimate": 372.63,
+    "peers": 7,
+    "single": 379.21,
+    "unscaled": 217.64
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|0": {
+    "actual": 375.71,
+    "estimate": 380.16,
+    "peers": 7,
+    "single": 389.98,
+    "unscaled": 223.82
+  },
+  "RTX PRO 6000 Blackwell Workstation Edition|unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-Q8_0.gguf|4096": {
+    "actual": 342.79,
+    "estimate": 354.49,
+    "peers": 7,
+    "single": 361.19,
+    "unscaled": 207.3
+  }
+}
