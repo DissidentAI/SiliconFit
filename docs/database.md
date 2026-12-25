@@ -1,6 +1,6 @@
 # Public SQLite snapshot
 
-Run `npm ci` and `npm run database` on Node 22.13 or newer to create `build/SiliconFit.sqlite`. The generator uses Node's bundled SQLite module. Some Node versions label this module experimental. It reads the same public files as the offline HTML and CLI. It never scans the host, network or private benchmark history. SQLite 3.37 or newer supports STRICT tables. The second release candidate and the [current Pages export](https://dissidentai.github.io/SiliconFit/data/SiliconFit.sqlite) use schema 2 with an additional table. Check `PRAGMA user_version` and the [matching SHA-256](https://dissidentai.github.io/SiliconFit/data/SHA256SUMS).
+Run `npm ci` and `npm run database` on Node 22.13 or newer to create `build/SiliconFit.sqlite`. The generator uses Node's bundled SQLite module. Some Node versions label this module experimental. It reads the same public files as the offline HTML and CLI. It never scans the host, network or private benchmark history. SQLite 3.37 or newer supports STRICT tables. The second release candidate uses schema 2. The [current Pages export](https://dissidentai.github.io/SiliconFit/data/SiliconFit.sqlite) uses schema 3. Check `PRAGMA user_version` and the [matching SHA-256](https://dissidentai.github.io/SiliconFit/data/SHA256SUMS).
 
 | Table | Contents |
 | --- | --- |
@@ -10,9 +10,17 @@ Run `npm ci` and `npm run database` on Node 22.13 or newer to create `build/Sili
 | predictions | Full digest, configuration and geometry for supported variants. These are inputs to the engine. |
 | measurements | [Anonymized measurements](records.md) separated by collection and protocol. Full technical information in JSON details |
 | gpu_summaries | Added in version 2. [Grouped external GPU reports](records.md#accelerator-groups) with median tok/s and optional MAD. Model, quantization and workload are in the matching provenance row. |
+| phone_runs | Version 3. [Phone measurements by protocol](mobile-results.md) with requested backend. See JSON details for reporting window and settings. |
+| cuda_profiles | Version 3. [Local LLM Advisor configurations](../research/gpu/README.md). Details include the GGUF filename, driver and thread count. |
+| cuda_depths | Version 3. Mean throughput and standard deviation for prompt and decode at a measured cache depth. No estimates stored. |
 | provenance | Collection sources, attribution, dates or revisions and reuse terms |
 
 ```sql
+SELECT model, gpu, gpu_count, depth, decode_tps, decode_sd
+FROM cuda_profiles JOIN cuda_depths ON id=profile_id
+WHERE model='Llama 3.3 70B' ORDER BY depth;
+SELECT protocol, os, requested_backend, count(*) FROM phone_runs
+GROUP BY protocol, os, requested_backend;
 SELECT kind, count(*) FROM hardware GROUP BY kind;
 SELECT name, cpu, gpu, ram_gib, upstream_checked, source
 FROM hardware WHERE kind='phone' AND name LIKE '%Pixel 9%';

@@ -2,6 +2,8 @@
 
 ## Before a stable release
 
+The [CUDA holdout](research/gpu/README.md) covers a new cache depth within known configurations. The [mobile directory](docs/mobile-results.md) covers published benchmarks. Neither establishes performance on a new physical device. Prioritize verified hardware execution, including matched CPU and GPU traces and sustained thermal tests on Android and iOS.
+
 1. Extend the verified Linux Ollama install and cancellation checks to physical Windows, Apple Silicon and multiple GPU systems. Test restart and interrupted transfers. Verify backend identity and model versions before admitting additional calibration groups. Validate calibration on new machines, unseen models and long prompts. Address large ROCm midpoint errors with an independent evaluation after any tuning.
 2. Improve onboarding for machines with unknown bandwidth, make energy and quality uncertainty easier to compare, add measured prompt-depth sweeps and monitor actual memory pressure.
 3. Publish a first moderated Open Data snapshot only when reviewed measurements exist. Add Parquet verification and stronger privacy review. Validate installers on clean hosts, then plan certificates and notarization subject to funding.

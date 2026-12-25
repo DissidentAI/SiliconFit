@@ -1,5 +1,11 @@
 # Changelog
 
+## Data and browser tools · 2026-12-25
+
+- Expand to 369 pinned model variants and 21,350 hardware profiles, including 8,308 phone configurations.
+- Publish SQLite schema 3 with separate tables for 290 phone measurements and 634 CUDA measurements. Add source attribution and filters to the bilingual offline interface.
+- Replay [a held-out cache depth](research/gpu/README.md) using two observed endpoints on the same model and machine. Avoid extrapolation after a failed long-depth stress test.
+
 ## Web and open research · 2026-12-25
 
 - Add all five [verified release probes](docs/rc-validation.md) with the available anonymous hardware fields. Flag high variability in CPU measurements and handle missing browser bit width conservatively.

@@ -141,6 +141,7 @@ function preference(key: string, fallback: string) {
 }
 const route = () => {
   const s = location.hash.slice(1)
+  if (s.startsWith('leaderboard/')) return 'leaderboard'
   return [
     'overview',
     'discover',

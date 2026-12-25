@@ -1,5 +1,8 @@
 import { GpuGroups, gpuCount } from './GpuGroups.tsx'
-import { useState, type ReactNode } from 'react'
+import { DepthResults, PhoneResults } from './Measured.tsx'
+import { measuredCount } from '../data/depth.ts'
+import mobile from '../data/mobile-results.json' with { type: 'json' }
+import { useEffect, useState, type ReactNode } from 'react'
 import { ChevronDown, Download, Search, SlidersHorizontal } from 'lucide-react'
 import {
   archive,
@@ -21,15 +24,23 @@ import './records.css'
 
 export function Records({ approved, children }: { approved: number; children: ReactNode }) {
   const { t } = useFit()
-  const [group, setGroup] = useState<Archive | 'community' | 'groups'>(
-    approved ? 'community' : 'siliconfit',
-  )
   const tabs = [
     ['siliconfit', t('SiliconFit tests', 'Essais SiliconFit'), qaSize],
+    ['cuda', t('CUDA depth', 'Cache CUDA'), measuredCount],
+    ['mobile', t('Phone tests', 'Essais mobiles'), mobile.rows.length],
     ['external', t('External study', 'Étude externe'), studySize],
     ['groups', t('GPU groups', 'Groupes GPU'), gpuCount],
     ['community', t('Community', 'Communauté'), approved],
   ] as const
+  const selected = () =>
+    tabs.find(([id]) => location.hash === '#leaderboard/' + id)?.[0] ??
+    (approved ? 'community' : 'siliconfit')
+  const [group, setGroup] = useState(selected)
+  useEffect(() => {
+    const route = () => setGroup(selected())
+    window.addEventListener('hashchange', route)
+    return () => window.removeEventListener('hashchange', route)
+  }, [approved])
   return (
     <>
       <div
@@ -38,12 +49,24 @@ export function Records({ approved, children }: { approved: number; children: Re
         aria-label={t('Measurement source', 'Origine des mesures')}
       >
         {tabs.map(([id, name, count]) => (
-          <button type="button" key={id} aria-pressed={id === group} onClick={() => setGroup(id)}>
+          <button
+            type="button"
+            key={id}
+            aria-pressed={id === group}
+            onClick={() => {
+              setGroup(id)
+              location.hash = 'leaderboard/' + id
+            }}
+          >
             {name} <span>{count}</span>
           </button>
         ))}
       </div>
-      {group === 'groups' ? (
+      {group === 'cuda' ? (
+        <DepthResults />
+      ) : group === 'mobile' ? (
+        <PhoneResults />
+      ) : group === 'groups' ? (
         <GpuGroups />
       ) : group === 'community' ? (
         children

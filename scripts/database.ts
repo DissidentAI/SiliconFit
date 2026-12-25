@@ -1,3 +1,5 @@
+import mobile from '../src/data/mobile-results.json' with { type: 'json' }
+import { profiles, protocol, measuredCount } from '../src/data/depth.ts'
 import gpuGroups from '../src/data/gpu-groups.json' with { type: 'json' }
 // Offline, deterministic SQLite export. Only checked-in public inputs can reach this script.
 import { DatabaseSync } from 'node:sqlite'
@@ -16,7 +18,7 @@ try {
   const db = new DatabaseSync(file)
   try {
     db.exec(`
- PRAGMA user_version=2;
+ PRAGMA user_version=3;
  PRAGMA foreign_keys=ON;
  BEGIN;
  CREATE TABLE provenance(collection TEXT PRIMARY KEY, metadata TEXT NOT NULL CHECK(json_valid(metadata))) STRICT;
@@ -33,6 +35,17 @@ try {
  CREATE INDEX variants_parent ON variants(model_id);
  CREATE TABLE predictions(tag TEXT PRIMARY KEY REFERENCES variants(tag), digest TEXT NOT NULL, quant TEXT, weights_bytes INTEGER,
  context INTEGER, geometry TEXT NOT NULL CHECK(json_valid(geometry))) STRICT;
+ CREATE TABLE phone_runs(id INTEGER PRIMARY KEY, source TEXT NOT NULL, protocol TEXT NOT NULL, device TEXT NOT NULL,
+ os TEXT NOT NULL, requested_backend TEXT, model TEXT NOT NULL, quant TEXT, decode_tps REAL NOT NULL CHECK(decode_tps>0),
+ details TEXT NOT NULL CHECK(json_valid(details))) STRICT;
+ CREATE INDEX phone_device ON phone_runs(device,model,protocol);
+ CREATE TABLE cuda_profiles(id INTEGER PRIMARY KEY, gpu TEXT NOT NULL, gpu_count INTEGER NOT NULL CHECK(gpu_count>0),
+ cpu TEXT NOT NULL, ram_gib INTEGER NOT NULL, model TEXT NOT NULL, quant TEXT NOT NULL, cpu_experts INTEGER NOT NULL,
+ details TEXT NOT NULL CHECK(json_valid(details))) STRICT;
+ CREATE INDEX cuda_workload ON cuda_profiles(model,quant,gpu,gpu_count);
+ CREATE TABLE cuda_depths(profile_id INTEGER NOT NULL REFERENCES cuda_profiles(id),depth INTEGER NOT NULL CHECK(depth>=0),
+ prompt_tps REAL NOT NULL CHECK(prompt_tps>0),decode_tps REAL NOT NULL CHECK(decode_tps>0),
+ prompt_sd REAL NOT NULL CHECK(prompt_sd>=0),decode_sd REAL NOT NULL CHECK(decode_sd>=0),PRIMARY KEY(profile_id,depth)) STRICT;
  CREATE TABLE gpu_summaries(gpu TEXT, backend TEXT, flash TEXT, thread INTEGER, first_month TEXT, last_month TEXT,
  reports INTEGER, contributors INTEGER CHECK(contributors>=2), median_tps REAL, mad_tps REAL,
  PRIMARY KEY (gpu,backend,flash,thread)) STRICT;
@@ -43,6 +56,8 @@ try {
  `)
     const provenance = db.prepare('INSERT INTO provenance VALUES(?,?)')
     const info = {
+      phone_runs: mobile.sources,
+      cuda_profiles: protocol,
       hardware: {
         version: systemsVersion,
         credit: 'Data from TechAPI, filtered and normalized',
@@ -150,6 +165,34 @@ try {
         r.tps,
         JSON.stringify(r),
       )
+    const phone = db.prepare('INSERT INTO phone_runs VALUES(NULL,?,?,?,?,?,?,?,?,?)')
+    for (const r of mobile.rows)
+      phone.run(
+        r.source,
+        r.protocol,
+        r.device,
+        r.os,
+        r.backend,
+        r.model,
+        r.quant,
+        r.tps,
+        JSON.stringify(r),
+      )
+    const profile = db.prepare('INSERT INTO cuda_profiles VALUES(NULL,?,?,?,?,?,?,?,?)')
+    const depth = db.prepare('INSERT INTO cuda_depths VALUES(?,?,?,?,?,?)')
+    for (const { points, ...r } of profiles) {
+      const { lastInsertRowid } = profile.run(
+        r.gpu,
+        r.count,
+        r.cpu,
+        r.ram,
+        r.model,
+        r.quant,
+        r.cpuExperts,
+        JSON.stringify(r),
+      )
+      for (const p of points) depth.run(lastInsertRowid, p.depth, p.promptTps, p.tps, p.promptSD, p.sd)
+    }
     const summary = db.prepare('INSERT INTO gpu_summaries VALUES(?,?,?,?,?,?,?,?,?,?)')
     for (const g of gpuGroups.rows)
       summary.run(
@@ -176,6 +219,9 @@ try {
       models.length,
     )
     for (const [table, n] of Object.entries({
+      phone_runs: mobile.rows.length,
+      cuda_profiles: profiles.length,
+      cuda_depths: measuredCount,
       hardware: parts.length,
       models: modelIndex.length,
       variants: modelSnapshot.ollama.includedTags,

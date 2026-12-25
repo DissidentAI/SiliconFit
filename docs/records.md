@@ -8,6 +8,8 @@
 | --- | --- | --- |
 | SiliconFit tests | Public QA on a shared Linux VM and hosted CI machines | Median generation rate and unscaled median absolute deviation (MAD) in tok/s |
 | External study | A separate published benchmark on four CPU and GPU targets | llama-bench mean generation rate and reported standard deviation when available. Ollama rate as published |
+| [CUDA depths](../research/gpu/README.md) | Local LLM Advisor, 235 profiles | Means and standard deviations over three runs. The interactive estimate uses two observed endpoints for that profile alone. |
+| [Phones](mobile-results.md) | 45 device labels across six protocols | Reported or computed decode rate, retaining workload, reporting window and backend request where available |
 | Community | [Voluntary Open Data](../data/README.md) after review | Median and MAD within the exact [protocol and workload group](dataset.md) |
 
 A row describes one series. A machine can account for many series. Results from separate protocols, engines, model revisions and cache depths may differ substantially. Only the community view applies a ranking and only within its matching groups. Neither study supplies calibration or automatic ranking input. Each source retains its own terms.

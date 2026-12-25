@@ -10,6 +10,12 @@
 
 Le simulateur permet aussi de saisir la puissance **du système en charge** et votre prix d’achat. Réglez le tarif en €/kWh et le volume mensuel. Ces hypothèses servent à estimer le coût de génération. Un capteur NVIDIA mesure uniquement la carte graphique. Ne confondez pas ces périmètres.
 
+## Vérifier les mesures
+
+Les [résultats sur smartphone](https://dissidentai.github.io/SiliconFit/#leaderboard/mobile) distinguent six protocoles. Le moteur demandé peut déléguer une partie du calcul au CPU. Les neuf mesures iOS proviennent du même modèle d’iPhone. Les [sources et limites](mobile-results.md) restent attachées à l’export JSON.
+
+Dans le [registre CUDA](https://dissidentai.github.io/SiliconFit/#leaderboard/cuda), choisissez un modèle et ouvrez une configuration. Lorsqu’il existe trois mesures, le curseur estime le débit à partir des deux extrémités. La mesure intermédiaire à 4 096 tokens sert uniquement à vérifier l’erreur. Sur 93 configurations de modèles d’au moins 20 milliards de paramètres, l’erreur absolue moyenne en pourcentage atteint 2,80 %. Ce résultat [dépend du protocole](../research/gpu/README.md) et ne prédit pas les performances d’un autre appareil. Un tiret indique une mesure absente.
+
 ## Lancer Desktop
 
 Choisissez le fichier adapté à votre système dans les versions publiées. Comparez son empreinte SHA-256 à celle du manifeste. Les versions Windows ne sont pas signées et les versions macOS ne sont pas notariées. Ne désactivez aucune protection. En cas de blocage, utilisez les sources avec Node.js 22.13 ou supérieur.
