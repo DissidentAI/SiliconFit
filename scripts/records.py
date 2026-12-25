@@ -137,6 +137,35 @@ def read(name):
     return json.loads((ROOT / "research" / (name + ".json")).read_text(encoding="utf8"))
 
 
+def metal_row():
+    run = read("gpu/metal")
+    proof = run["evidence"]
+    if (run["backend"] != "Metal" or run["build"] != "b13705" or
+            run["digest"] != "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d" or
+            not all(proof[k] is True for k in ("selected", "backend", "offloaded")) or
+            any(proof["metalBuffersMiB"][k] <= 0 for k in ("compute", "KV")) or
+            [run[key] for key in ("ramGiB", "depth", "threads", "batch", "layers")] != [7, 256, 1, 64, 99]):
+        raise ValueError("Metal placement or workload mismatch")
+    def rates(name, tokens):
+        m = run["metrics"][name]
+        raw = m["samples_ns"]
+        if len(raw) != 5 or any(type(v) is not int or v < 1 for v in raw):
+            raise ValueError("Invalid Metal sample")
+        values = [tokens * 1e9 / ns for ns in raw]
+        center = median(values)
+        spread = median(abs(value - center) for value in values)
+        if m["median"] != center or m["mad"] != spread:
+            raise ValueError("Incorrect Metal summary")
+        return round(center, 3), round(spread, 3)
+    generation, deviation = rates("tg32", 32)
+    prompt, _ = rates("pp256", 256)
+    return dict(series="metal", protocol="sf-metal-smoke-v1", date=run["date"], model="Stories260K",
+                quant=None, revision=run["digest"], engine="llama-bench", version="b13705", backend="Metal",
+                os="macOS", arch="arm64", cpu=None, gpu=None, ram=7, vram=None, unit="GiB", context=None,
+                depth=256, threads=1, batch=64, gpuLayers=99, cache=None, prompt=256, generated=32,
+                repeats=5, tps=generation, promptTps=prompt, spread=deviation)
+
+
 def transfer_rows():
     """Small public controlled workloads. First study did not record prefill speed."""
     rows = []
@@ -202,12 +231,13 @@ def build(directory):
                        ("Linux", "x64"), ("Linux", "arm64")} or len(files) != 5:
             raise ValueError("Incomplete or duplicate platform coverage")
     tests.extend(transfer_rows())
+    tests.append(metal_row())
     raw = pinned(CSV_URL, CSV_SHA, directory).decode("utf8")
     external = [consumer(row) for row in csv.DictReader(io.StringIO(raw))]
-    if (len(tests), len(external)) != (36 + 5 * len(RELEASES), 219):
+    if (len(tests), len(external)) != (37 + 5 * len(RELEASES), 219):
         raise ValueError("Review change in study size")
     return {
-        "schema": 2,
+        "schema": 3,
         "external": {
             "statistic": "llama-bench mean and available standard deviation, Ollama reported rate (tok/s)",
             "credit": "Khadim Hussain, llama-bench results on consumer GPUs and laptops (2026)",
@@ -217,6 +247,7 @@ def build(directory):
         },
         "statistic": "SiliconFit median and unscaled median absolute deviation (tok/s)",
         "sources": {
+            "metal": APP + "/blob/main/research/gpu/metal.json",
             "cpu": APP + "/blob/main/research/cpu-runs.json",
             "depth": APP + "/tree/main/research/depth",
             "alpha": APP + "/blob/main/research/llama-smoke.json",

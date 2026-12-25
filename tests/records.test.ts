@@ -18,7 +18,7 @@ const study = archive('external')
 test('the QA directory retains completed measurements and excludes failed matrix jobs', () => {
   const original = runs
   const released = qa.filter((r) => r.series === 'package')
-  assert.equal(qa.length, 36 + 5 * new Set(released.map((r) => r.tag)).size)
+  assert.equal(qa.length, 37 + 5 * new Set(released.map((r) => r.tag)).size)
   assert.equal(qa.filter((r) => r.series === 'cpu').length, original.length)
   assert.equal(qa.filter((r) => r.series === 'native').length, native.rows.filter((h) => h.run).length)
   for (const [i, run] of original.entries()) {
@@ -40,7 +40,10 @@ test('the QA directory retains completed measurements and excludes failed matrix
   assert.ok(release.every((r) => r.cpu === null && r.ram === null && r.quant === null))
   assert.equal(
     qa
-      .filter((r) => (!r.tag && !['single', 'paired'].includes(r.series)) || r.tag === 'v0.2.0-beta.1')
+      .filter(
+        (r) =>
+          (!r.tag && !['single', 'paired', 'metal'].includes(r.series)) || r.tag === 'v0.2.0-beta.1',
+      )
       .reduce((n, r) => n + r.repeats, 0),
     90,
   )
@@ -159,7 +162,7 @@ test('held-out CPU studies preserve every depth and absent prompt counters', () 
       (r) => r.backend === 'CPU' && r.repeats === 5 && r.threads === 1 && r.logicalCPUs && r.ram,
     ),
   )
-  assert.equal(recordExport('siliconfit', early).schema, 2)
+  assert.equal(recordExport('siliconfit', early).schema, 3)
 })
 
 test('dispersion warnings compare like statistics and handle missing values', () => {
@@ -192,4 +195,32 @@ test('release candidate 3 retains all five packaged CPU reports and warns on hig
     rows.filter(highDispersion).map((r) => [r.os, r.arch]),
     [['macOS', 'arm64']],
   )
+})
+import metal from '../research/gpu/metal.json' with { type: 'json' }
+test('Metal execution requires its own protocol, no inferred GPU identity or dedicated memory', () => {
+  const rows = selectRecords(qa, '', { backend: 'Metal' })
+  assert.equal(rows.length, 1)
+  const [row] = rows
+  assert.equal(row.gpu, null)
+  assert.equal(row.vram, null)
+  assert.equal(row.protocol, 'sf-metal-smoke-v1')
+  for (const change of [
+    { series: 'cpu' },
+    { protocol: 'sf-llama-bench-v1' },
+    { backend: 'CPU' },
+    { vram: 7 },
+    { gpu: 'RTX 5090' },
+  ]) {
+    assert(!recordSchema.safeParse({ ...row, ...change }).success)
+  }
+  for (const [metric, tokens, observed] of [
+    [metal.metrics.pp256, 256, row.promptTps],
+    [metal.metrics.tg32, 32, row.tps],
+  ] as const) {
+    const rates = metric.samples_ns.map((t) => (tokens * 1e9) / t).sort((a, b) => a - b)
+    assert.equal(rates.length, 5)
+    assert.equal(metric.median, rates[2])
+    assert.equal(Number(metric.median.toFixed(3)), observed)
+  }
+  assert(metal.evidence.metalBuffersMiB.compute > 0 && metal.evidence.metalBuffersMiB.KV > 0)
 })

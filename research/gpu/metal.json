@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "date": "2026-12-25",
+  "source": "https://github.com/DissidentAI/SiliconFit/actions/runs/51701859563/job/159831329845",
+  "commit": "9ed82f0be88a54badc6489596e9a853398467fe9",
+  "backend": "Metal",
+  "build": "b13705",
+  "digest": "270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d",
+  "metrics": {
+    "pp256": {
+      "samples_ns": [
+        152697625,
+        100651167,
+        93520916,
+        95565083,
+        139752584
+      ],
+      "median": 2543.4379712656487,
+      "mad": 193.91759526879378
+    },
+    "tg32": {
+      "samples_ns": [
+        371036958,
+        304231000,
+        312682375,
+        311428583,
+        310956542
+      ],
+      "median": 102.75228976012134,
+      "mad": 0.4120155441537747
+    }
+  },
+  "evidence": {
+    "metalBuffersMiB": {
+      "model": 0,
+      "KV": 0.31,
+      "compute": 0.08
+    },
+    "offloaded": true,
+    "selected": true,
+    "backend": true
+  },
+  "chip": null,
+  "macOS": "15.8.3",
+  "ramGiB": 7,
+  "threads": 1,
+  "depth": 256,
+  "batch": 64,
+  "layers": 99
+}

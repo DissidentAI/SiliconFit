@@ -77,10 +77,12 @@ Dans **Essais SiliconFit**, cherchez `single` ou `paired` pour examiner les [deu
 
 Le bouton **Filtres** distingue notamment l’architecture, la version publiée, le nombre de processeurs logiques et les threads réellement utilisés. La base sur le site évolue avec les mesures validées. Le fichier joint à chaque version conserve les données disponibles au moment de sa compilation.
 
-Les [cinq tests des exécutables publiés](rc-validation.md) portent sur un très petit modèle. Le registre web contient 51 séries SiliconFit avec 245 générations chronométrées et 219 mesures externes distinctes. Le filtre **Version publiée** isole les exécutables testés. Une mention **Forte dispersion** signale un écart absolu médian supérieur à 15 % du débit médian. La RC3 contient les 46 séries disponibles à sa compilation. Le site et son fichier SQLite intègrent les cinq séries ultérieures. Le site affiche aussi les tests de transfert.
+Les [cinq tests des exécutables publiés](rc-validation.md) portent sur un très petit modèle. Le registre web contient 52 séries SiliconFit avec 250 générations chronométrées et 219 mesures externes distinctes. Le filtre **Version publiée** isole les exécutables testés. Une mention **Forte dispersion** signale un écart absolu médian supérieur à 15 % du débit médian. La RC3 contient les 46 séries disponibles à sa compilation. Le site et son fichier SQLite intègrent les cinq séries ultérieures et le test Metal. Le site affiche aussi les tests de transfert.
 
 ## Comparaisons sur le même appareil
 
 Ouvrez une mesure Android Vulkan ou OpenCL de la série aléatoire. Le rapport indique le débit CPU mesuré dans la même session à nombre de threads et quantification identiques. Un rapport inférieur à 1 indique que le réglage demandé a été plus lent. Seules 19 des 54 comparaisons de cette [analyse complémentaire](../research/gpu/transfer.md) favorisent la demande GPU.
 
 Les profils CUDA admissibles affichent aussi un test de transfert entre modèles. Il masque tous les débits des grands modèles sur la carte étudiée et utilise deux mesures Qwen ainsi que les résultats du même grand modèle sur au moins trois autres cartes. La couverture est de 44 configurations sur 62, de 20 à 35 milliards de paramètres environ. Cette analyse reste séparée des recommandations.
+
+Dans [Essais SiliconFit](https://dissidentai.github.io/SiliconFit/#leaderboard/siliconfit), filtrez le moteur de calcul sur **Metal**. Les [cinq essais de génération](../research/gpu/metal.json) donnent une médiane de 102,75 tokens/s sur Stories260K. Le test a vérifié le transfert des six couches et les tampons Metal sur macOS hébergé. La puce physique reste inconnue. Ces mesures ne prédisent pas la vitesse d’un grand modèle.

@@ -161,3 +161,16 @@ test('GPU holdout and paired phone comparisons are labelled and fit a small scre
   await expect(page.locator('.record[open] .paired')).toContainText('Vulkan / CPU')
   expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320)
 })
+
+test('Metal record shows positive placement evidence without assigning a GPU model', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 760 })
+  await page.goto('/#leaderboard/siliconfit')
+  await page.getByRole('combobox', { name: 'Backend', exact: true }).selectOption('Metal')
+  await page.locator('.record summary').click()
+  await expect(page.locator('.record[open]')).toContainText('MTL0 selected')
+  await expect(page.locator('.record[open]')).toContainText('102.8')
+  await expect(page.locator('.record[open] a')).toHaveAttribute('href', /metal.json$/)
+  expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(320)
+})

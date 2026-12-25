@@ -1,5 +1,5 @@
 {
-  "schema": 2,
+  "schema": 3,
   "external": {
     "statistic": "llama-bench mean and available standard deviation, Ollama reported rate (tok/s)",
     "credit": "Khadim Hussain, llama-bench results on consumer GPUs and laptops (2026)",
@@ -9,6 +9,7 @@
   },
   "statistic": "SiliconFit median and unscaled median absolute deviation (tok/s)",
   "sources": {
+    "metal": "https://github.com/DissidentAI/SiliconFit/blob/main/research/gpu/metal.json",
     "cpu": "https://github.com/DissidentAI/SiliconFit/blob/main/research/cpu-runs.json",
     "depth": "https://github.com/DissidentAI/SiliconFit/tree/main/research/depth",
     "alpha": "https://github.com/DissidentAI/SiliconFit/blob/main/research/llama-smoke.json",
@@ -69,6 +70,7 @@
     {"series":"paired","protocol":"sf-llama-bench-v1","date":"2026-12-25","model":"Stories260K","quant":null,"revision":"270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d","engine":"llama-bench","version":"b13705-b3c478156","backend":"CPU","os":"Windows","arch":"x64","cpu":null,"ram":16,"logicalCPUs":4,"gpu":null,"vram":null,"unit":"GiB","context":768,"depth":512,"threads":1,"batch":64,"gpuLayers":0,"cache":"f16","prompt":256,"generated":32,"repeats":5,"tps":1769.05,"promptTps":11993.666,"spread":30.765},
     {"series":"paired","protocol":"sf-llama-bench-v1","date":"2026-12-25","model":"Stories260K","quant":null,"revision":"270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d","engine":"llama-bench","version":"b13705-b3c478156","backend":"CPU","os":"Windows","arch":"x64","cpu":null,"ram":16,"logicalCPUs":4,"gpu":null,"vram":null,"unit":"GiB","context":640,"depth":384,"threads":1,"batch":64,"gpuLayers":0,"cache":"f16","prompt":256,"generated":32,"repeats":5,"tps":1934.493,"promptTps":13006.874,"spread":288.717},
     {"series":"paired","protocol":"sf-llama-bench-v1","date":"2026-12-25","model":"Stories260K","quant":null,"revision":"270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d","engine":"llama-bench","version":"b13705-b3c478156","backend":"CPU","os":"Windows","arch":"x64","cpu":null,"ram":16,"logicalCPUs":4,"gpu":null,"vram":null,"unit":"GiB","context":896,"depth":640,"threads":1,"batch":64,"gpuLayers":0,"cache":"f16","prompt":256,"generated":32,"repeats":5,"tps":1444.46,"promptTps":10417.599,"spread":27.366},
+    {"series":"metal","protocol":"sf-metal-smoke-v1","date":"2026-12-25","model":"Stories260K","quant":null,"revision":"270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d","engine":"llama-bench","version":"b13705","backend":"Metal","os":"macOS","arch":"arm64","cpu":null,"gpu":null,"ram":7,"vram":null,"unit":"GiB","context":null,"depth":256,"threads":1,"batch":64,"gpuLayers":99,"cache":null,"prompt":256,"generated":32,"repeats":5,"tps":102.752,"promptTps":2543.438,"spread":0.412},
     {"series":"consumer","protocol":"kh-llama-bench","date":"2026-11-26","model":"Hy-MT3-1.8B","quant":"Q4_K_M","engine":"llama.cpp","version":"b12728","backend":"CPU","os":"Windows","cpu":"Intel Core Ultra 9 285H","gpu":"Intel Arc 140T","ram":32,"vram":null,"unit":"GB","context":null,"depth":0,"threads":16,"gpuLayers":0,"cpuExperts":0,"cache":null,"flash":"auto","split":null,"prompt":512,"generated":128,"repeats":3,"tps":25.76,"promptTps":194.55,"spread":0.53},
     {"series":"consumer","protocol":"kh-llama-bench","date":"2026-11-26","model":"Hy-MT3-1.8B","quant":"Q4_K_M","engine":"llama.cpp","version":"b12728","backend":"CPU","os":"Windows","cpu":"Intel Core Ultra 9 285H","gpu":"Intel Arc 140T","ram":32,"vram":null,"unit":"GB","context":null,"depth":4096,"threads":16,"gpuLayers":0,"cpuExperts":0,"cache":null,"flash":"auto","split":null,"prompt":512,"generated":128,"repeats":3,"tps":16.95,"promptTps":116.27,"spread":0.73},
     {"series":"consumer","protocol":"kh-llama-bench","date":"2026-11-26","model":"LFM3-1.7B","quant":"Q4_K_M","engine":"llama.cpp","version":"b12728","backend":"CPU","os":"Windows","cpu":"Intel Core Ultra 9 285H","gpu":"Intel Arc 140T","ram":32,"vram":null,"unit":"GB","context":null,"depth":0,"threads":16,"gpuLayers":0,"cpuExperts":0,"cache":null,"flash":"auto","split":null,"prompt":512,"generated":128,"repeats":3,"tps":32.83,"promptTps":354.72,"spread":1.63},

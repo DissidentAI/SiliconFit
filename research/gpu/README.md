@@ -29,3 +29,18 @@ A [second design](transfer-protocol.md) uses Qwen3.5 4B and 9B as calibration in
 Coverage is selective. The evaluated models span approximately 20B to 35B total parameters. No matching cohort supported 120B. The 70B case required two GPUs and is outside this design. This study does not validate extrapolating to different engines or weights unseen by all peers. The web directory shows these estimates only next to the archived measurements. They do not affect the simulator.
 
 Run `python3 -B research/gpu/transfer.py --check` to verify both published tables. The independent test `python3 -B -m unittest discover -s tests -p 'test_transfer.py'` changes every large-model rate on the target GPU product by a factor of 100 and requires every prediction on that product to stay identical.
+
+## Hosted Metal smoke test
+
+[Five raw durations for each workload](metal.json) · [Successful workflow job](https://github.com/DissidentAI/SiliconFit/actions/runs/51701859563/job/159831329845) · [Exact test source](https://github.com/DissidentAI/SiliconFit/blob/9ed82f0be88a54badc6489596e9a853398467fe9/scripts/metal-check.py)
+
+Hosted macOS 15.8.3 arm64 exposed a Metal device to Swift. llama-bench b13705 selected MTL0 and reported Metal, six of six layers offloaded, a positive compute buffer (0.08 MiB) and KV buffer (0.31 MiB). The recorded model-buffer field was 0.00 MiB. The probe retains only the final logged size per buffer type, so this cannot measure total weight residency. Seven GiB was visible to the guest. Physical chip and dedicated memory remain unknown. No power data were collected. A previous attempt did not confirm placement and contributes no timings.
+
+The pinned Stories260K GGUF used 256 tokens of initial KV depth, one thread, batch 64 and 99 requested GPU layers. Prompt and generation were measured separately. Each rate equals tokens × 1,000,000,000 / elapsed nanoseconds. MAD is the unscaled median absolute deviation of those rates.
+
+| Workload | Repetitions | Median tok/s | MAD tok/s |
+|---|---:|---:|---:|
+| Prompt 256 | 5 | 2,543.44 | 193.92 |
+| Decode 32 | 5 | 102.75 | 0.41 |
+
+This verifies Metal dispatch through a hosted adapter. It cannot establish sustained speed on a physical Mac, GPU-exclusive execution, or throughput for a useful large model. The CPU probes use different workloads. Keep the dedicated protocol separate from comparisons, calibration and contributions. To reproduce on an Apple Silicon Mac with Swift available, run `python3 -B scripts/metal-check.py --yes`. This explicitly opts into a checked llama.cpp download under 30 MB, the 1.19 MB fixture and a short local test.

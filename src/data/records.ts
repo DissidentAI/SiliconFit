@@ -8,13 +8,29 @@ const amount = z.int().nonnegative().nullable()
 const rate = z.number().positive()
 export const recordSchema = z
   .strictObject({
-    series: z.enum(['cpu', 'depth', 'alpha', 'native', 'package', 'single', 'paired', 'consumer']),
+    series: z.enum([
+      'metal',
+      'cpu',
+      'depth',
+      'alpha',
+      'native',
+      'package',
+      'single',
+      'paired',
+      'consumer',
+    ]),
     tag: z
       .string()
       .regex(/^v\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?$/)
       .optional(),
     logicalCPUs: count.max(4096).nullable().optional(),
-    protocol: z.enum(['sf-ollama-v1', 'sf-llama-bench-v1', 'kh-llama-bench', 'kh-ollama']),
+    protocol: z.enum([
+      'sf-metal-smoke-v1',
+      'sf-ollama-v1',
+      'sf-llama-bench-v1',
+      'kh-llama-bench',
+      'kh-ollama',
+    ]),
     date: z.iso.date(),
     model: z.string().regex(/^[A-Za-z0-9][A-Za-z0-9. -]{1,48}$/),
     quant: z
@@ -27,7 +43,7 @@ export const recordSchema = z
       .optional(),
     engine: z.enum(['ollama', 'llama-bench', 'llama.cpp']),
     version: z.string().regex(/^(?:b\d{5}(?:-[a-f\d]{9,40})?|\d{1,2}\.\d{1,3}\.\d{1,3})$/),
-    backend: z.enum(['CPU', 'CUDA', 'Vulkan']),
+    backend: z.enum(['CPU', 'CUDA', 'Vulkan', 'Metal']),
     os: z.enum(['Linux', 'Windows', 'macOS']),
     arch: z.enum(['x64', 'arm64']).optional(),
     cpu: z
@@ -65,6 +81,33 @@ export const recordSchema = z
     spread: z.number().nonnegative().nullable(),
   })
   .refine((r) => {
+    if (r.series === 'metal' || r.backend === 'Metal') {
+      return (
+        r.series === 'metal' &&
+        r.backend === 'Metal' &&
+        r.engine === 'llama-bench' &&
+        r.protocol === 'sf-metal-smoke-v1' &&
+        r.os === 'macOS' &&
+        r.arch === 'arm64' &&
+        r.cpu === null &&
+        r.gpu === null &&
+        r.vram === null &&
+        r.unit === 'GiB' &&
+        r.ram === 7 &&
+        r.model === 'Stories260K' &&
+        r.repeats === 5 &&
+        r.generated === 32 &&
+        r.prompt === 256 &&
+        r.promptTps !== null &&
+        r.depth === 256 &&
+        r.threads === 1 &&
+        r.batch === 64 &&
+        r.gpuLayers === 99 &&
+        !!r.revision &&
+        !r.tag &&
+        r.spread !== null
+      )
+    }
     const external = r.series === 'consumer'
     const ollama = r.engine === 'ollama'
     return (

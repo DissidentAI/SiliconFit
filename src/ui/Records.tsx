@@ -157,8 +157,8 @@ function StudyRecords({ group }: { group: Archive }) {
               'Mesures CPU et GPU publiées. Les lignes llama-bench indiquent la moyenne et, si disponible, l’écart-type.',
             )
           : t(
-              'CPU tests on virtual machines and hosted runners. Each row shows a median and its median absolute deviation (MAD).',
-              'Tests CPU sur machines virtuelles et serveurs hébergés. Chaque ligne indique la médiane et l’écart absolu médian (MAD).',
+              'CPU and Metal tests on virtual machines and hosted runners. Each row shows a median and its median absolute deviation (MAD).',
+              'Tests CPU et Metal sur machines virtuelles et serveurs hébergés. Chaque ligne indique la médiane et l’écart absolu médian (MAD).',
             )}{' '}
         {t(
           'Open a row for the configuration. Different workloads are kept unranked.',
@@ -283,6 +283,7 @@ function Reading({ r }: { r: Measurement }) {
   const hardware = r.backend === 'CPU' ? r.cpu : r.gpu
   const source = r.series === 'consumer' ? external.source : sources[r.series] + (r.tag ?? '')
   const names = {
+    metal: t('Metal timings', 'Chronométrages Metal'),
     cpu: t('CPU study', 'Étude CPU'),
     depth: t('Cache study', 'Étude du cache'),
     alpha: t('Alpha launcher', 'Lanceur alpha'),
@@ -370,6 +371,14 @@ function Reading({ r }: { r: Measurement }) {
         </p>
       )}
       {r.revision && <small>SHA-256 · {r.revision}</small>}
+      {r.series === 'metal' && (
+        <p className="paired">
+          {t(
+            'Hosted macOS 15.8.3. MTL0 selected, 6/6 layers offloaded, nonzero Metal compute and KV buffers. The physical GPU is unknown. This tiny test cannot predict large-model performance.',
+            'macOS 15.8.3 hébergé. MTL0 sélectionné, 6 couches sur 6 transférées, tampons de calcul et de cache KV Metal actifs. GPU physique inconnu. Ce test miniature ne prédit pas les performances des grands modèles.',
+          )}
+        </p>
+      )}
       {r.series === 'cpu' && (
         <small>{t('Input excludes cached tokens.', 'L’entrée exclut les tokens en cache.')}</small>
       )}
