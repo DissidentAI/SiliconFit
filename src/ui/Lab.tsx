@@ -1,5 +1,5 @@
 import { changeOS, configure } from '../scenario.ts'
-import { isMobile } from '../engine/memory.ts'
+import { isMobile, systemBudget } from '../engine/memory.ts'
 import { useState, lazy, Suspense } from 'react'
 import { ArrowRight, Download, Database, Smartphone, X } from 'lucide-react'
 import { type Hardware, type GPU } from '../contracts.ts'
@@ -30,6 +30,7 @@ export function Lab({ phones = false }: { phones?: boolean }) {
     fail,
   } = useFit()
   const [draft, setDraft] = useState(hardware)
+  const budget = systemBudget(draft)
   const [ctx, setCtx] = useState<number | null>(options.context)
   const [depth, setDepth] = useState(occupied)
   const [cost, setCost] = useState(price)
@@ -389,6 +390,24 @@ export function Lab({ phones = false }: { phones?: boolean }) {
             </p>
             {next ? (
               <>
+                {isMobile(draft) && budget != null && next.ramGB != null && (
+                  <div className="ramPlan">
+                    <strong>
+                      {t('Model RAM', 'RAM du modèle')} · {num(next.ramGB, 3)} / {num(budget, 3)} GiB
+                    </strong>
+                    <meter
+                      aria-label={t('RAM budget', 'Budget RAM')}
+                      value={Math.min(next.ramGB, budget)}
+                      max={Math.max(0.01, budget)}
+                      high={Math.max(0.01, budget * 0.9)}
+                      optimum={0}
+                    />
+                    <small>
+                      {budget >= next.ramGB ? t('Remaining', 'Marge') : t('Shortfall', 'Déficit')} ·{' '}
+                      {num(Math.abs(budget - next.ramGB), 3)} GiB
+                    </small>
+                  </div>
+                )}
                 <dl>
                   <div>
                     <dt>{t('Current profile', 'Profil actuel')}</dt>
@@ -406,12 +425,14 @@ export function Lab({ phones = false }: { phones?: boolean }) {
                       {range(next.speed, ' tok/s')}
                     </dd>
                   </div>
-                  <div>
-                    <dt>RAM / VRAM</dt>
-                    <dd>
-                      {num(next.ramGB)} / {num(next.vramGB)} GiB
-                    </dd>
-                  </div>
+                  {!isMobile(draft) && (
+                    <div>
+                      <dt>RAM / VRAM</dt>
+                      <dd>
+                        {num(next.ramGB)} / {num(next.vramGB)} GiB
+                      </dd>
+                    </div>
+                  )}
                   <div>
                     <dt>{t('Context budget', 'Contexte possible')}</dt>
                     <dd>{next.maxContext ?? '—'}</dd>

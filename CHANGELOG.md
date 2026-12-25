@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.0-rc.1 · 2026-12-25
+
+- Add opt-in browser signals with manual confirmation of memory and simulator limits for phones.
+- Include 20,728 hardware records, the Ollama and selected Hub directories, and 127 pinned variants.
+- Provide a public SQLite export with provenance and separate sources for QA, third-party and voluntary measurements.
+- Search hardware and model catalogs from the CLI and filter anonymous configurations offline.
+- Check Chromium, WebKit, Firefox and the packaged desktop artifacts. Physical GPU and calibration validation remain open.
+
 ## 0.2.0-beta.1 · 2026-12-24
 
 - Added the pinned 88 MB SmolLM2 135M Q2_K variant. Published a reproducible seven-series CPU study in the web app with JSON download, a forecast and sample timings.

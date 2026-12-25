@@ -17,7 +17,7 @@ function budget(total: number | null, free: number | null, system: boolean) {
 // A CPU iGPU and a discrete NVIDIA card often coexist in laptops. Never pool
 // memory across known-incompatible vendors for a selected backend.
 function selectedCards(h: Hardware) {
-  if (h.backend === 'CPU') return []
+  if (h.backend === 'CPU' || isMobile(h)) return []
   const nvidia = /NVIDIA|GeForce|RTX|GTX|Tesla|Quadro/i
   const amd = /AMD|Radeon|Instinct|Navi/i
   const intel = /Intel|Iris|Arc |UHD /i
@@ -43,14 +43,17 @@ export function uncertainBackend(h: Hardware) {
   if (h.backend === 'CUDA' || h.backend === 'ROCm') return /mac|darwin/i.test(h.os)
   return true
 }
+export function systemBudget(h: Hardware) {
+  const available = budget(h.ramGB, h.freeRamGB, true)
+  return h.appLimitGB == null ? available : Math.min(h.appLimitGB, available ?? Infinity)
+}
 export function planMemory(m: Model, h: Hardware, context: number) {
   const selected = selectedCards(h)
   const devices = selected.filter((g) => g.memory === 'dedicated')
   const shared = selected.some((g) => g.memory === 'shared')
   const unified = selected.some((g) => g.memory === 'unified')
   const accelerated = selected.length > 0
-  const available = budget(h.ramGB, h.freeRamGB, true)
-  const system = h.appLimitGB == null ? available : Math.min(h.appLimitGB, available ?? Infinity)
+  const system = systemBudget(h)
   const deviceBudgets = devices.map((g) => budget(g.vramGB, g.freeGB, false))
   const unknown =
     system === null ||

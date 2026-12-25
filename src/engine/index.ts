@@ -175,7 +175,16 @@ export function recommend(
       (goal === 'speed' && p.speed) || (goal === 'energy' && p.energyJ) || goal === 'quality'
     const feasible = available <= 1 && metricAvailable ? 0 : available
     const unavailable = p.reasons.includes('capability') || p.reasons.includes('storage')
-    return (unavailable ? 5 : 0) + feasible
+    // Thermal and per-process headroom is unknown on mobile. Prefer less pressure within a fit tier.
+    const pressure =
+      isMobile(h) && p.fit === 'experimental' && goal !== 'quality'
+        ? p.risk === 'high'
+          ? 0.6
+          : p.risk === 'medium'
+            ? 0.3
+            : 0
+        : 0
+    return (unavailable ? 5 : 0) + feasible + pressure
   }
   for (const c of candidates) {
     const { p } = c

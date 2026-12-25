@@ -8,6 +8,13 @@ Find local language models that fit your machine, compare actual weight variants
 
 ![SiliconFit Overview showing an explicitly simulated RTX 4070 configuration and calculated ranges](docs/images/overview.png)
 
+## Offline databases
+
+- [Find a CPU, GPU or whole device](https://dissidentai.github.io/SiliconFit/#lab). The [hardware reference](docs/systems.md) includes 20,728 entries across six categories, with 7,686 [smartphone profiles](https://dissidentai.github.io/SiliconFit/#phones). Select a memory variant and edit the RAM available to one app. Phones use a single system pool. Only a memory scenario is offered.
+- [Search the model directory](https://dissidentai.github.io/SiliconFit/#library). The [source inventory](docs/models.md) includes 7,762 file-backed Ollama tags and 1,787 public Hugging Face repositories. Only the pinned subset has verified geometry and an install path. These collections include aliases and have gaps.
+- [Inspect anonymous measurements](https://dissidentai.github.io/SiliconFit/#leaderboard). Expand a result to see its hardware and workload. [SiliconFit QA and the external study](docs/records.md) are separate from opt-in community data. No user benchmark is uploaded automatically.
+- [Build the SQLite snapshot](docs/database.md) with `npm run database` or get `SiliconFit.sqlite` from the release. Code is Apache-2.0. The separate hardware data are adapted from [TechAPI](https://github.com/GetTechAPI/TechAPI) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The external study by [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) is adapted under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## First run
 
 1. **Choose your machine.** On the [web](https://dissidentai.github.io/SiliconFit/#lab), choose **Detect device**, edit a simulated profile or import a private hardware report. Desktop scans the computer when it starts.
@@ -16,7 +23,7 @@ Find local language models that fit your machine, compare actual weight variants
 
 ### Desktop and CLI
 
-This is a **public beta for CPU testing**. Select the package for your platform and architecture from [Releases](https://github.com/DissidentAI/SiliconFit/releases). Check the file against SHA256SUMS with a trusted copy of the release manifest. On Linux, make the AppImage executable or install the Debian package. Windows uses an EXE. On macOS, open the DMG and copy the app to Applications. Run the launcher with no arguments for Desktop. It opens the system browser on a private loopback port. Keep the launcher running. End it with Ctrl+C in the terminal or quit the process using your system monitor.
+This is a **public release candidate**. Select the package for your platform and architecture from [Releases](https://github.com/DissidentAI/SiliconFit/releases). Check the file against SHA256SUMS with a trusted copy of the release manifest. On Linux, make the AppImage executable or install the Debian package. Windows uses an EXE. On macOS, open the DMG and copy the app to Applications. Run the launcher with no arguments for Desktop. It opens the system browser on a private loopback port. Keep the launcher running. End it with Ctrl+C in the terminal or quit the process using your system monitor.
 
 Windows builds lack an Authenticode signature. The Mac app uses an ad hoc signature and has no Apple notarization. Some systems will block these files. Keep OS protections enabled and use the source build below if necessary. Linux AppImages may require FUSE. The source tree and desktop executable contain no model weights.
 
@@ -42,7 +49,7 @@ node build/siliconfit.cjs simulate --ram 32 --vram 12 --gpu-bandwidth 500
 node build/siliconfit.cjs report --format json > my-private-report.json
 ```
 
-## What the beta measures
+## What we measure
 
 [Explore the measured CPU runs](https://dissidentai.github.io/SiliconFit/#benchmark) or [reproduce the validation](docs/beta-validation.md). Benchmark history explains which local measurements were excluded, then replays earlier eligible runs against later observations. The simulator and CLI distinguish the context reserved in memory from the tokens actually present during generation.
 
@@ -57,7 +64,7 @@ The [independent check](research/engine-evaluation.md) used 150 published observ
 
 ## Reading the numbers
 
-- The beta snapshot contains 63 Ollama variants from 29 cards across eight families. Weight bytes come from pinned manifests. [Model metadata and context assumptions](docs/engine.md) are documented. Consult each model's own license for commercial terms.
+- The current prediction snapshot contains 127 verified Ollama variants from 43 cards across eight families. Weight bytes come from pinned manifests. [Model metadata and context assumptions](docs/engine.md) are documented. Consult each model's own license for commercial terms.
 - The planner distinguishes dedicated VRAM, shared graphics and unified memory. Capacity is in GiB. Download size is in decimal GB. Missing readings remain unknown. System counters, runtime availability and physical accelerator support vary by OS.
 - A rate range describes a theoretical scenario or a labeled experimental local calibration. Only a completed benchmark is a measurement. If bandwidth is unknown, enter an assumption in Hardware Lab or run eligible CPU benchmarks. Very short smoke tests do not predict production throughput.
 - Quality ranking uses transparent task and capacity heuristics. Publisher scores retain their own protocols. Energy estimates require assumed whole-system watts. Board telemetry measures a narrower scope.

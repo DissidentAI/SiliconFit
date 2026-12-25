@@ -1563,3 +1563,13 @@ progress {
     font-size: 0.9rem;
   }
 }
+.ramPlan {
+  margin-block: 1rem;
+  font-size: 0.94em;
+}
+.ramPlan meter {
+  display: block;
+  width: 100%;
+  height: 1.35rem;
+  accent-color: var(--good);
+}

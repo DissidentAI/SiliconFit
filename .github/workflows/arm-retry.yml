@@ -40,7 +40,7 @@ jobs:
             jq -e --arg job "$job" 'any(.jobs[]; .name==$job and .conclusion=="success")' "$RUNNER_TEMP/jobs.json"
           done
           version=$(gh api "$base/contents/release-version?ref=$commit" --jq .content | base64 -d)
-          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta)\.[0-9]+$ ]]
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta|rc)\.[0-9]+$ ]]
           if gh release view "v$version" >/dev/null 2>&1; then exit 0; fi
           echo "commit=$commit" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
@@ -59,6 +59,8 @@ jobs:
         with:
           node-version: '26.15.1'
       - run: test "$(uname -m)" = arm64 && npm ci && npm test && npm run build && node scripts/package.mjs
+      - if: contains(needs.identify.outputs.version, '-rc.')
+        run: python3 scripts/check-package.py
       - run: python3 scripts/probe.py --yes --packaged && cp build/probe.json build/release/probe-macos-15.json
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
@@ -94,7 +96,8 @@ jobs:
           for file in SiliconFit-linux-{amd64,arm64}.{deb,AppImage} SiliconFit-macos-{x64,arm64}.dmg SiliconFit-windows-x64.exe SiliconFit-web.zip LICENSE THIRD_PARTY.txt NODE-LICENSE.txt; do
             test -s "$file"
           done
-          if [[ $TAG == *-beta.* ]]; then
+          if [[ $TAG == *-rc.* ]]; then test -s SiliconFit.sqlite; fi
+          if [[ $TAG == *-beta.* || $TAG == *-rc.* ]]; then
             test -s SiliconFit-offline.html
             test "$(find . -name 'probe-*.json' | wc -l)" -eq 5
           fi

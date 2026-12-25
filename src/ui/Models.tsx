@@ -1,4 +1,4 @@
-import { isMobile } from '../engine/memory.ts'
+import { isMobile, systemBudget } from '../engine/memory.ts'
 import { DetectBrowser } from './BrowserScan.tsx'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -170,12 +170,14 @@ export function Catalog({ overview = false }: { overview?: boolean }) {
             .toLowerCase()
             .includes(query.toLowerCase().trim()),
       )
-  const gpu = h.backend !== 'CPU' && h.gpus.some((g) => g.memory === 'dedicated')
+  const gpu = !isMobile(h) && h.backend !== 'CPU' && h.gpus.some((g) => g.memory === 'dedicated')
   const total = gpu
     ? h.gpus.some((g) => g.memory === 'dedicated' && g.vramGB === null)
       ? null
       : h.gpus.reduce((n, g) => n + (g.memory === 'dedicated' ? g.vramGB || 0 : 0), 0)
-    : h.ramGB
+    : isMobile(h) || h.appLimitGB != null
+      ? systemBudget(h)
+      : h.ramGB
   const all = !!matches.length && matches.every((p) => selection.includes(p.model.id))
   return (
     <>
@@ -189,12 +191,19 @@ export function Catalog({ overview = false }: { overview?: boolean }) {
       )}
       {overview && (isMobile(h) || h.ramGB === null) && (
         <p>
-          {h.ramGB === null
-            ? t(
-                'Enter a RAM budget in Hardware Lab to check fit.',
-                'Indiquez la RAM dans le simulateur pour vérifier la compatibilité.',
-              )
-            : l('mobile')}
+          {systemBudget(h) === null ? (
+            t(
+              'Enter a RAM budget in Hardware Lab to check fit.',
+              'Indiquez la RAM dans le simulateur pour vérifier la compatibilité.',
+            )
+          ) : (
+            <>
+              {isMobile(h) && l('mobile')}{' '}
+              <strong>
+                {t('App budget', 'Budget appli')} · {num(systemBudget(h), 3)} GiB
+              </strong>
+            </>
+          )}
         </p>
       )}
       <div className="sectionTitle">
@@ -496,7 +505,14 @@ export function Details({ p }: { p: Prediction }) {
           <button onClick={() => toggle(m.id)}>
             {selection.includes(m.id) ? t('Remove from comparison', 'Retirer') : l('compare')}
           </button>
-          {!desktop ? (
+          {isMobile(h) ? (
+            <p>
+              {t(
+                'Mobile simulation only. Installs and benchmarks run on desktop computers.',
+                'Simulation mobile uniquement. Installation et benchmark sur ordinateur.',
+              )}
+            </p>
+          ) : !desktop ? (
             <button className="primary" onClick={() => go('download')}>
               {l('download')}
             </button>

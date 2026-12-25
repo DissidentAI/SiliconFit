@@ -247,6 +247,8 @@ export function Downloads() {
       </p>
       <div className="actions">
         <Link href={github + '/releases/tag/' + tag}>{tag}</Link>
+        <Link href={base + 'SiliconFit.sqlite'}>{t('SQLite database', 'Base SQLite')}</Link>
+        <Link href={base + 'SiliconFit-offline.html'}>{t('Offline HTML', 'HTML hors ligne')}</Link>
         <Link href={base + 'SHA256SUMS'}>SHA256SUMS</Link>
       </div>
       <p>
@@ -321,13 +323,21 @@ export function Docs() {
         )}
       </p>
       <div className="actions">
-        {['engine', 'hardware', 'systems', 'models', 'records', 'benchmark', 'dataset', 'cli'].map(
-          (d) => (
-            <Link key={d} href={github + '/blob/main/docs/' + d + '.md'}>
-              {d}
-            </Link>
-          ),
-        )}
+        {[
+          'engine',
+          'hardware',
+          'database',
+          'systems',
+          'models',
+          'records',
+          'benchmark',
+          'dataset',
+          'cli',
+        ].map((d) => (
+          <Link key={d} href={github + '/blob/main/docs/' + d + '.md'}>
+            {d}
+          </Link>
+        ))}
         <Link href={github}>GitHub</Link>
       </div>
     </div>

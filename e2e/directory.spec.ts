@@ -25,6 +25,7 @@ for (const width of [1360, 390, 320]) {
     await expect(page.getByLabel('RAM · GiB', { exact: true })).toHaveValue('12')
     await expect(page.getByRole('combobox', { name: 'OS', exact: true })).toHaveValue('Android')
     await page.getByLabel('App RAM limit').fill('3')
+    await expect(page.getByRole('meter', { name: 'RAM budget' })).toHaveAttribute('max', '3')
     await page.getByText('Apply configuration').click()
     const cli = JSON.parse(
       execFileSync(

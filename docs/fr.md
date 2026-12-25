@@ -50,3 +50,11 @@ Les estimations GPU restent indicatives. Dans une [analyse externe](../research/
 ## Navigateur et smartphone
 
 Cliquez sur **Détecter**, puis **Analyser localement**. Les informations restent dans l’onglet. Le navigateur peut masquer le GPU et arrondir la RAM. Vérifiez le système et renseignez la mémoire réelle dans le simulateur. Les processeurs logiques disponibles ne renseignent pas le nombre de cœurs physiques. Pour Android ou iOS, la limite de RAM de l’application borne le budget après réservation système. Les modèles trop lourds sont écartés. Le débit et la compatibilité du moteur mobile restent inconnus.
+
+## Bases hors ligne de la version candidate
+
+- Dans [Smartphones](https://dissidentai.github.io/SiliconFit/#phones), choisissez la variante exacte et vérifiez la RAM. Le modèle de démonstration sert à examiner le budget avant de calculer vos recommandations. La simulation ne lance aucune inférence mobile.
+- Le [simulateur](https://dissidentai.github.io/SiliconFit/#lab) donne accès aux CPU, GPU, puces mobiles, portables et tablettes. Une fiche non vérifiée nécessite un contrôle auprès du fabricant.
+- La [base des modèles](https://dissidentai.github.io/SiliconFit/#library) distingue les métadonnées des 127 variantes dont les fichiers et dimensions sont vérifiés. Le bouton **Vérifier** ouvre un calcul pour la configuration active.
+- Le [registre de mesures](https://dissidentai.github.io/SiliconFit/#leaderboard) sépare essais du projet, étude externe et communauté. Dépliez une ligne pour lire la configuration disponible. Un tiret correspond à une valeur inconnue. Le téléchargement JSON tient compte des filtres.
+- [SiliconFit.sqlite](database.md) se reconstruit avec `npm run database`. Les données matérielles adaptées de [TechAPI](https://github.com/GetTechAPI/TechAPI) restent sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). L’étude adaptée de [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) relève de [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

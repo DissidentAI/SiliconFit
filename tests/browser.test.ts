@@ -70,3 +70,14 @@ test('phone simulation is capacity-only even with speculative desktop bandwidth'
     assert.throws(() => profile.parse({ ...h, appLimitGB: -1 }))
   }
 })
+test('a mobile import cannot enlarge the memory budget with a desktop GPU or calibration', () => {
+  const device = { ...example, ramGB: 3, os: 'iOS', appLimitGB: 1 }
+  const result = predict(
+    models.find((m) => m.sizeGB > 4)!,
+    device,
+    512,
+  )
+  assert.equal(result.fit, 'incompatible')
+  assert.equal(result.speed, null)
+  assert.equal(result.vramGB, 0)
+})
