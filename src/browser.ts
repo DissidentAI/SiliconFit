@@ -3,6 +3,7 @@ import type { Hardware } from './contracts.ts'
 // Reduced client hints only. Never keep raw user agents, adapter IDs or device identifiers.
 interface Hints {
   platform?: string
+  mobile?: boolean
   getHighEntropyValues?: (
     names: string[],
   ) => Promise<{ architecture?: string; bitness?: string; model?: string }>
@@ -24,9 +25,11 @@ export interface WebSignals {
   }
 }
 export function platform(value: string) {
-  if (/iPhone|iPad|iPod|\biOS\b/i.test(value)) return 'iOS'
+  if (/iPad/i.test(value)) return 'iPadOS'
+  if (/HarmonyOS/i.test(value)) return 'HarmonyOS'
+  if (/iPhone|iPod|\biOS\b/i.test(value)) return 'iOS'
   if (/Android/i.test(value)) return 'Android'
-  if (/CrOS|Chrome OS/i.test(value)) return 'Chrome OS'
+  if (/CrOS|Chrome ?OS/i.test(value)) return 'ChromeOS'
   if (/Windows/i.test(value)) return 'Windows'
   if (/Macintosh|Mac OS|macOS/i.test(value)) return 'macOS'
   if (/Linux/i.test(value)) return 'Linux'
@@ -69,23 +72,33 @@ async function bounded<T>(read: () => Promise<T> | T) {
 }
 export async function browserScan(n: WebSignals = navigator as WebSignals, readGL = renderer) {
   const ua = await bounded(() => n.userAgentData)
-  const [hint, adapter, logical, bucket, agent] = await Promise.all([
+  const [hint, adapter, logical, bucket, agent, platformHint, mobile] = await Promise.all([
     bounded(() => ua?.getHighEntropyValues?.(['architecture', 'bitness', 'model'])),
     bounded(async () => (await n.gpu?.requestAdapter())?.info),
     bounded(() => n.hardwareConcurrency),
     bounded(() => n.deviceMemory),
     bounded(() => n.userAgent),
+    bounded(() => ua?.platform),
+    bounded(() => ua?.mobile),
   ])
-  const os = platform((await bounded(() => ua?.platform)) || agent || '')
+  const hintedOS = platform(clean(platformHint))
+  const fallback = platform(agent || '')
+  const candidate = hintedOS === 'unknown' ? fallback : hintedOS
+  // A mobile hint without a reliable OS cannot authorize a desktop throughput estimate.
+  const os =
+    mobile === true && !['Android', 'iOS', 'iPadOS', 'HarmonyOS'].includes(candidate)
+      ? 'Mobile'
+      : candidate
+  const family = hint?.architecture
   const arch =
-    hint?.architecture === 'x86'
-      ? hint.bitness === '64'
+    hint?.bitness === '64'
+      ? family === 'x86'
         ? 'x64'
-        : 'x86'
-      : hint?.architecture === 'arm'
-        ? hint.bitness === '64'
+        : family === 'arm'
           ? 'arm64'
-          : 'arm'
+          : 'unknown'
+      : hint?.bitness === '32' && (family === 'x86' || family === 'arm')
+        ? family
         : 'unknown'
   const threads =
     logical && Number.isSafeInteger(logical) && logical > 0 && logical <= 65536 ? logical : null

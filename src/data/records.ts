@@ -86,6 +86,11 @@ export const recordSchema = z
   })
 
 export type Measurement = z.infer<typeof recordSchema>
+// Only comparable on a SiliconFit median and its unscaled MAD.
+// A small MAD alone cannot establish stability or eligibility for calibration.
+export function highDispersion(row: Measurement) {
+  return row.series !== 'consumer' && row.spread !== null && row.spread / row.tps > 0.15
+}
 export type Archive = 'siliconfit' | 'external'
 
 export const { external, sources } = snapshot

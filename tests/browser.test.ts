@@ -54,6 +54,9 @@ test('blocked APIs, WebGL fallback, software adapters and minimal browsers', asy
   assert.equal(bare.ramHint, null)
   assert.equal(platform('Linux Android 10'), 'Android')
   assert.equal(platform('Windows NT'), 'Windows')
+  assert.equal(platform('iPad like Mac OS X'), 'iPadOS')
+  assert.equal(platform('Linux Android HarmonyOS'), 'HarmonyOS')
+  assert.equal(platform('Chrome OS'), 'ChromeOS')
   profile.parse(bare.hardware)
 })
 test('phone simulation is capacity-only even with speculative desktop bandwidth', () => {
@@ -97,4 +100,31 @@ test('browser adapters only suggest product tokens for a local lookup', () => {
   const first = findParts(products, 'RTX 4090', 'gpu')[0]
   assert.equal(first.name, 'NVIDIA GeForce RTX 4090')
   assert.equal(first.vram, 24)
+})
+
+test('masked OS and partial architecture hints never imply a desktop or 32-bit device', async () => {
+  const device = await browserScan(
+    {
+      userAgent: 'Mozilla/5.0 (Linux)',
+      userAgentData: {
+        platform: 'Unknown',
+        mobile: true,
+        getHighEntropyValues: async () => ({ architecture: 'arm' }),
+      },
+    },
+    () => '',
+  )
+  assert.equal(device.hardware.os, 'Mobile')
+  assert.equal(device.hardware.arch, 'unknown')
+  assert.equal(predict(models[0], { ...device.hardware, ramGB: 16, bandwidthGBs: 90 }, 512).speed, null)
+  const tablet = await browserScan(
+    { userAgent: 'iPad like Mac OS X', userAgentData: { platform: 'Unavailable' } },
+    () => '',
+  )
+  assert.equal(tablet.hardware.os, 'iPadOS')
+  const legacy = await browserScan(
+    { userAgentData: { getHighEntropyValues: async () => ({ architecture: 'x86', bitness: '32' }) } },
+    () => '',
+  )
+  assert.equal(legacy.hardware.arch, 'x86')
 })

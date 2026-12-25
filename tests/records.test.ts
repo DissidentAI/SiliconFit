@@ -2,7 +2,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import runs from '../research/cpu-runs.json' with { type: 'json' }
 import native from '../research/native-matrix.json' with { type: 'json' }
-import { archive, external, recordSchema, recordExport, selectRecords } from '../src/data/records.ts'
+import {
+  archive,
+  external,
+  recordSchema,
+  recordExport,
+  selectRecords,
+  highDispersion,
+} from '../src/data/records.ts'
 import { validateEntry } from '../src/data/index.ts'
 
 const qa = archive('siliconfit')
@@ -153,4 +160,11 @@ test('held-out CPU studies preserve every depth and absent prompt counters', () 
     ),
   )
   assert.equal(recordExport('siliconfit', early).schema, 2)
+})
+
+test('dispersion warnings compare like statistics and handle missing values', () => {
+  assert.equal(highDispersion({ ...qa[0], tps: 20, spread: 3 }), false)
+  assert.equal(highDispersion({ ...qa[0], tps: 20, spread: 3.1 }), true)
+  assert.equal(highDispersion({ ...qa[0], spread: null }), false)
+  assert.equal(highDispersion({ ...study[0], tps: 20, spread: 4 }), false)
 })

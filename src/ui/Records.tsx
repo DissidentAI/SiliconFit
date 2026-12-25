@@ -4,6 +4,7 @@ import { ChevronDown, Download, Search, SlidersHorizontal } from 'lucide-react'
 import {
   archive,
   external,
+  highDispersion,
   qaSize,
   recordExport,
   selectRecords,
@@ -235,6 +236,7 @@ function StudyRecords({ group }: { group: Archive }) {
 function Reading({ r }: { r: Measurement }) {
   const { t, lang } = useFit()
   const study = r.series === 'consumer'
+  const noisy = highDispersion(r)
   const statistic = study
     ? r.engine === 'ollama'
       ? t('Reported', 'Débit publié')
@@ -289,6 +291,9 @@ function Reading({ r }: { r: Measurement }) {
         </span>
         <span>
           <b>{number(r.tps)} tok/s</b>
+          {noisy && (
+            <small className="recordWarning">{t('High variability', 'Forte dispersion')}</small>
+          )}
           <small>
             {deviation} {number(r.spread)} · n = {r.repeats}
           </small>
@@ -331,6 +336,16 @@ function Reading({ r }: { r: Measurement }) {
           ]}
         />
       </div>
+      {noisy && r.spread !== null && (
+        <p className="recordWarning">
+          {t('MAD is ', 'La MAD représente ')}
+          {(r.spread / r.tps).toLocaleString(lang, { style: 'percent', maximumFractionDigits: 1 })}
+          {t(
+            ' of the median. Repeat before comparing speeds.',
+            ' de la médiane. Répétez le test avant de comparer les débits.',
+          )}
+        </p>
+      )}
       {r.revision && <small>SHA-256 · {r.revision}</small>}
       {r.series === 'cpu' && (
         <small>{t('Input excludes cached tokens.', 'L’entrée exclut les tokens en cache.')}</small>
