@@ -171,3 +171,69 @@ test('compact variants preserve geometry between quantizations and expose the mo
   assert.equal(compressed.speed, null)
   assert.equal(original.fit, 'incompatible')
 })
+
+test('approved variants are unique, resolve to local GGUF pins and agree on advertised precision', () => {
+  assert.equal(new Set(verified.map((m) => m.digest)).size, verified.length)
+  const label = (id: string) =>
+    id
+      .match(/-(q[2-8]_[a-z0-9_]+|bf16|fp16)$/i)?.[1]
+      .toUpperCase()
+      .replace('FP16', 'F16')
+  for (const model of verified) {
+    if (label(model.id)) assert.equal(model.quant, label(model.id), model.id)
+    assert.ok(!model.id.includes('cloud'))
+  }
+  assert.ok(!verified.some((m) => m.id === 'qwen3-coder:30b'))
+  assert.ok(verified.some((m) => m.id === 'qwen3-coder:30b-a3b-q8_0'))
+})
+
+test('sparse models budget all experts and keep architecture-specific context geometry', async () => {
+  const { models, predict, kvBytes } = await import('../src/engine/index.ts')
+  const hardware = {
+    os: 'Linux',
+    arch: 'x64',
+    cpu: 'Fixture',
+    cores: 16,
+    ramGB: 64,
+    freeRamGB: null,
+    diskGB: null,
+    backend: 'CPU' as const,
+    gpus: [],
+    bandwidthGBs: 80,
+    watts: null,
+  }
+  const coder = models.find((m) => m.id === 'qwen3-coder:480b-a35b-q4_K_M')!
+  assert.equal(coder.activeB, 35)
+  assert.ok(coder.paramsB > 480 && coder.weightBytes > 250 * 2 ** 30)
+  assert.equal(predict(coder, hardware, 2048).fit, 'incompatible')
+  const original = models.find((m) => m.id === 'qwen3:235b-a22b-q4_K_M')!
+  const instruct = models.find((m) => m.id === 'qwen3:235b-a22b-instruct-2507-q4_K_M')!
+  assert.equal(original.context, 40960)
+  assert.equal(instruct.context, 262144)
+  assert.equal(instruct.activeB, 22)
+  assert.equal(instruct.layers, 94)
+  const big = models.find((m) => m.id === 'llama3.1:405b-instruct-q4_K_M')!
+  assert.equal(kvBytes(big, 4096), 4 * 126 * 8 * 128 * 4096)
+  assert.equal(big.paramsB, big.activeB)
+})
+
+test('SmolLM and SmolLM2 remain distinct at matching scale and quantization', () => {
+  const early = verified.find((m) => m.id === 'smollm:135m-instruct-v0.2-q4_K_M')!
+  const later = verified.find((m) => m.id === 'smollm2:135m-instruct-q4_K_M')!
+  assert.equal(early.context, 2048)
+  assert.equal(later.context, 8192)
+  assert.notEqual(early.weightsDigest, later.weightsDigest)
+  assert.notEqual(early.source, later.source)
+})
+
+test('verified context budgets respect both publisher and conversion caps', () => {
+  const windows = new Map(
+    modelIndex.flatMap((m) => m.variants.map((v) => [m.name + ':' + v.tag, v.context] as const)),
+  )
+  for (const m of verified) {
+    const label = windows.get(m.id)
+    if (label && /^\d+K$/.test(label)) assert.ok(m.context <= Number(label.slice(0, -1)) * 1024, m.id)
+  }
+  assert.equal(verified.find((m) => m.id === 'phi4-mini:3.8b-q8_0')?.context, 4096)
+  assert.equal(verified.find((m) => m.id === 'phi4-mini:3.8b')?.context, 131072)
+})

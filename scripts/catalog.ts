@@ -51,6 +51,12 @@ async function manifest(id: string) {
     blob.value.model_format !== 'gguf'
   )
     throw Error('Invalid config ' + id)
+  // Some registry names advertise a different precision than the hash-verified configuration.
+  const namedFormat = tag
+    .match(/-(q[2-8]_[a-z0-9_]+|bf16|fp16)$/i)?.[1]
+    .toUpperCase()
+    .replace('FP16', 'F16')
+  if (namedFormat && namedFormat !== blob.value.file_type) throw Error('Review tag precision ' + id)
   const layers: Layer[] = m.layers
   const weights = layers.filter((l) => l.mediaType === 'application/vnd.ollama.image.model')
   const projector = layers.filter((l) => l.mediaType === 'application/vnd.ollama.image.projector')
@@ -80,7 +86,9 @@ async function refresh(seed: Seed) {
   const { value: meta } = await request('https://huggingface.co/api/models/' + repo)
   if (meta.id !== repo || !/^([0-9a-f]{40})$/.test(meta.sha)) throw Error('Unexpected model ' + meta.id)
   const geometry =
-    repo === configRepo ? meta : (await request('https://huggingface.co/api/models/' + configRepo)).value
+    repo === configRepo
+      ? meta
+      : (await request('https://huggingface.co/api/models/' + configRepo)).value
   if (geometry.id !== configRepo || !/^[0-9a-f]{40}$/.test(geometry.sha))
     throw Error('Unexpected geometry source ' + geometry.id)
   const { value: raw } = await request(configSource + '/raw/' + geometry.sha + '/config.json', 65536)
@@ -115,7 +123,11 @@ async function refresh(seed: Seed) {
     quality: seed.quality ?? [],
   }
   const list = []
-  for (const tag of tags) list.push({ ...common, ...(await manifest(tag)) })
+  for (const tag of tags) {
+    const cap = seed.contextCaps?.[tag]
+    const context = cap === undefined ? common.context : Math.min(common.context, cap)
+    list.push({ ...common, context, ...(await manifest(tag)) })
+  }
   return list
 }
 const path = new URL('../src/engine/catalog.json', import.meta.url)
@@ -129,6 +141,8 @@ for (let i = 0; i < seeds.length; i += 4) {
   rows.push(...group.flat())
 }
 const next = catalogSchema.parse(rows)
+if (new Set(next.map((m) => m.digest)).size !== next.length)
+  throw Error('Duplicate manifest. Keep one reviewed tag for each variant.')
 if (previous) {
   const byId = new Map(next.map((m) => [m.id, m]))
   for (const old of catalogSchema.parse(JSON.parse(previous))) {
@@ -151,7 +165,9 @@ if (previous) {
 }
 const temp = new URL(path.href + '.' + process.pid + '.tmp')
 try {
-  await writeFile(temp, JSON.stringify(next, null, 2) + '\n', { flag: 'wx' })
+  // Keep each tag on its own line for compact snapshots and reviewable diffs.
+  const json = '[\n' + next.map((m) => JSON.stringify(m)).join(',\n') + '\n]\n'
+  await writeFile(temp, json, { flag: 'wx' })
   await rename(temp, path)
 } finally {
   await rm(temp, { force: true })

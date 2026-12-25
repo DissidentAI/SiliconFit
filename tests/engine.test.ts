@@ -178,7 +178,10 @@ test('all goals sort the full snapshot without changing other recommendations', 
   assert.deepEqual(recommend(cuda, 'general', ctx), baseline)
   assert(recommend(cuda, 'coding', ctx)[0].model.goals.includes('coding'))
   assert(recommend(cuda, 'multimodal', ctx)[0].model.vision)
-  assert.equal(recommend(cuda, 'reasoning', ctx)[0].model.family, 'DeepSeek')
+  // The new Q6 math variant fits exactly at its 4K cap. One more token
+  // excludes that card and restores the original long-context choice.
+  assert.equal(recommend(cuda, 'reasoning', ctx)[0].model.id, 'qwen2-math:7b-instruct-q6_K')
+  assert.equal(recommend(cuda, 'reasoning', ctx + 1)[0].model.id, 'deepseek-r1:8b')
   assert(baseline.some((p) => p.pareto))
   assert(baseline.some((p) => !p.pareto && p.fit === 'excellent'))
   assert(baseline.every((p) => !p.pareto || p.speed))

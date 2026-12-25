@@ -68,7 +68,7 @@ The [independent check](research/engine-evaluation.md) used 150 published observ
 
 ## Reading the numbers
 
-- The current prediction snapshot contains 127 verified Ollama variants from 43 cards across eight families. Weight bytes come from pinned manifests. [Model metadata and context assumptions](docs/engine.md) are documented. Consult each model's own license for commercial terms.
+- The current prediction snapshot contains 369 verified Ollama variants from 73 cards across eight families. Weight bytes come from pinned manifests. [Model metadata and context assumptions](docs/engine.md) are documented. Consult each model's own license for commercial terms.
 - The planner distinguishes dedicated VRAM, shared graphics and unified memory. Capacity is in GiB. Download size is in decimal GB. Missing readings remain unknown. System counters, runtime availability and physical accelerator support vary by OS.
 - A rate range describes a theoretical scenario or a labeled experimental local calibration. Only a completed benchmark is a measurement. If bandwidth is unknown, enter an assumption in Hardware Lab or run eligible CPU benchmarks. Very short smoke tests do not predict production throughput.
 - Quality ranking uses transparent task and capacity heuristics. Publisher scores retain their own protocols. Energy estimates require assumed whole-system watts. Board telemetry measures a narrower scope.
