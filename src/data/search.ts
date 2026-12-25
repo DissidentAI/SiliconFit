@@ -10,6 +10,7 @@ export function partIndex(parts: Part[]) {
   return parts.map((p) => ({
     p,
     name: normalize(p.name),
+    components: [p.cpu, p.gpu].filter(Boolean).map((s) => normalize(String(s))),
     query: normalize(
       [
         p.name,
@@ -34,16 +35,23 @@ export function findParts(
 ) {
   const q = normalize(query)
   const terms = q.split(/\s+/)
-  return index
-    .filter(
-      ({ p, query: s }) =>
-        (!kind || kind === p.kind) &&
-        (!vendor || p.vendor === vendor) &&
-        terms.every((w) => s.includes(w)),
-    )
+  const matches = index.filter(
+    ({ p, query: s }) =>
+      (!kind || kind === p.kind) &&
+      (!vendor || p.vendor === vendor) &&
+      terms.every((w) => s.includes(w)),
+  )
+  // If a numbered product name or component matches, keep that phrase together.
+  // Otherwise allow broad searches by vendor, architecture, socket and year.
+  const direct =
+    terms.length > 1 && /[0-9]/.test(q)
+      ? matches.filter((r) => r.name.includes(q) || r.components.some((s) => s.includes(q)))
+      : []
+  return (direct.length ? direct : matches)
     .sort(
       (a, b) =>
         Number(b.name.endsWith(q)) - Number(a.name.endsWith(q)) ||
+        Number(b.name.includes(q)) - Number(a.name.includes(q)) ||
         (b.p.year || 0) - (a.p.year || 0) ||
         a.name.localeCompare(b.name),
     )

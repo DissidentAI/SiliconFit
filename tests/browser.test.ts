@@ -128,3 +128,17 @@ test('masked OS and partial architecture hints never imply a desktop or 32-bit d
   )
   assert.equal(legacy.hardware.arch, 'x86')
 })
+
+test('numbered hardware queries keep product phrases intact and preserve explicit chip and field searches', () => {
+  const index = partIndex(parts)
+  const iphone = findParts(index, 'iPhone 16', 'phone')
+  assert.ok(iphone.some((p) => p.name === 'Apple iPhone 16 Pro'))
+  assert.ok(iphone.every((p) => p.name.includes('iPhone 16')))
+  assert.ok(findParts(index, 'iPhone A16', 'phone').some((p) => p.name === 'Apple iPhone 15'))
+  assert.ok(findParts(index, 'Pixel 9', 'phone').every((p) => p.name.includes('Pixel 9')))
+  assert.ok(
+    findParts(index, 'Snapdragon 8 Gen 3', 'phone').every((p) => p.cpu?.includes('Snapdragon 8 Gen 3')),
+  )
+  assert.ok(findParts(index, 'RTX 4090', 'system').some((p) => p.gpu?.includes('RTX 4090')))
+  assert.ok(findParts(index, 'Apple 2024', 'phone').length > 0)
+})

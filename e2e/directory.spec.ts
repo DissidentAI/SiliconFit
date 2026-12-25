@@ -17,6 +17,9 @@ for (const width of [1360, 390, 320]) {
     } else await page.goto('/#phones')
     const fits = async () =>
       expect(await page.evaluate(() => document.body.scrollWidth)).toBeLessThanOrEqual(width)
+    await page.getByLabel('Find hardware').fill('iPhone 16')
+    await expect(page.locator('.partLine').first()).toContainText('iPhone 16')
+    await expect(page.locator('.partLine').filter({ hasText: 'iPhone 15' })).toHaveCount(0)
     await page.getByLabel('Find hardware').fill('Pixel 9')
     await page.getByLabel('Manufacturer').selectOption('Google')
     await expect(page.locator('.partLine').first()).toContainText('Google Pixel 9')

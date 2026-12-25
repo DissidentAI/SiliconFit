@@ -2,6 +2,8 @@
 
 The Hardware Lab uses the same records as the SQLite hardware table. It can look up components without sending a search query, a hardware fingerprint or a model name to a server. A user who follows a source link leaves SiliconFit. The reference contains product configurations. No readings from user devices enter it.
 
+For multiword searches containing digits, a phrase such as `iPhone 16` is matched against a product name or a CPU or GPU label first. This avoids pulling in an earlier phone just because its processor name contains A16. If no phrase matches the chosen category and manufacturer, all words can match across different fields. For example, try `iPhone A16` to find a device by chip or `Apple 2024` to select a vendor and year.
+
 ## Snapshot and scope
 
 [Data from TechAPI](https://github.com/GetTechAPI/TechAPI), [release data-2026.12.20](https://github.com/GetTechAPI/TechAPI/tree/f0e2f7b929b072947b2dbc60798a2178ab6bba63/data), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). SiliconFit filters, normalizes, joins, deduplicates and corrects these data. The adapted hardware data remain under [the same license](../src/data/techapi/LICENSE.md), including when exported in SQLite. Preserve attribution and license information, indicate changes and use the same license for distributed adaptations of these data. The application code is Apache-2.0.
