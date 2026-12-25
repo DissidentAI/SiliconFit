@@ -7,3 +7,26 @@ For each hosted machine, measure only the 512-token setting before logging forec
 A development run on a separate shared Linux VM exposed overprediction. It is excluded from the three preselected hosted jobs. Tiny weights fit into CPU caches and are unusually sensitive to attention and fixed costs. The six observations share three anchors and a single miniature model. This tests the method under a limit case and cannot validate performance on a new model, a real phone or a GPU. The method here is separate from automatic Ollama calibration.
 
 To repeat the study locally after `npm ci`, use `python3 -B research/transfer/run.py --yes`. This retrieves verified small test assets, executes three short CPU tests and prints the forecasts and timed rates in tok/s. Local output omits machine metadata. The hosted evaluation logs OS, architecture, visible logical CPU count and rounded RAM with the timing data.
+
+## One-anchor results
+
+[First hosted run](https://github.com/DissidentAI/SiliconFit/actions/runs/51696222063) · [Test code](https://github.com/DissidentAI/SiliconFit/tree/b7b1f0d97d20fc0884dbd7f14ef0ddba5d58f31c/research/transfer) · [Recorded observations](results.json)
+
+All six midpoints overpredicted. The difference from the constant baseline does not establish reliable transfer. The three deeper measurements all fell below the low estimate. This 1.19 MB test file sits outside the verified predictor catalogue. The apparent slowdown is much stronger than the traffic approximation suggests. Several mechanisms, including CPU cache behavior and the cost of attention, could contribute. The test cannot identify the cause. Recalculate with `python3 research/transfer/score.py` on Python 3.10+.
+
+| Hosted system | Context | Anchor tok/s | Actual tok/s | MAD | Predicted tok/s | Midpoint error | Constant error |
+| --- | ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| linux arm64 | 768 | 3959.7 | 2344.5 | 7.1 | 1943.6–5124.0 | 50.7% | 68.9% |
+| linux arm64 | 1024 | 3959.7 | 1623.8 | 2.4 | 1754.8–4626.4 | 96.5% | 143.8% |
+| linux x64 | 768 | 3098.0 | 1831.0 | 37.0 | 1520.6–4009.0 | 51.0% | 69.2% |
+| linux x64 | 1024 | 3098.0 | 1174.2 | 26.8 | 1373.0–3619.7 | 112.6% | 163.8% |
+| win32 x64 | 768 | 1756.1 | 1005.7 | 4.9 | 862.0–2272.5 | 55.8% | 74.6% |
+| win32 x64 | 1024 | 1756.1 | 682.2 | 1.6 | 778.3–2051.8 | 107.4% | 157.4% |
+
+Mean absolute percentage errors were 79.0% for calibration and 113.0% for the constant baseline. Three of six medians were inside the scenario ranges.
+
+## Prespecified two-anchor follow-up
+
+Run the same hosted matrix with `python3 -B research/transfer/run.py --yes --pair`. Fit one line to **time per token** against occupied cache using fresh 512 and 768 anchors, clamping a negative slope to zero. Decline if either anchor has MAD above 15% of the median or a sample more than 35% from the median. Log both forecasts before measuring. Use new contexts 640 (interpolation) and 896 (extrapolation by half the anchor spacing), in that order. Both have the same generation length as the anchors. Retain all five observations per setting.
+
+Compare with carrying forward the nearest anchor rate (earlier one on a tie) and the existing engine using both anchors. Report abstentions and unweighted mean absolute percentage error on the common supported cases. Report every result of the first complete matrix. This follow-up responds to the original misses and uses the same tiny weights. A different model and workload would be required for external validation. The experimental calculation stays outside product predictions.
