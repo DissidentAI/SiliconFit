@@ -1,6 +1,6 @@
 # Changelog
 
-## Data and browser tools · 2026-12-25
+## 1.0.0-rc.3 · 2026-12-25
 
 - Run voluntary browser inference on an exact local or downloaded Stories260K fixture, check all generated IDs against llama.cpp, distinguish fallback adapters and export timings locally.
 - Expand to 369 pinned model variants and 21,350 hardware profiles, including 8,308 phone configurations.
