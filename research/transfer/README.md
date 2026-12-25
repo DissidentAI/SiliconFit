@@ -1,0 +1,9 @@
+# Held-out CPU cache depths
+
+The primary evaluation includes the first complete three-runner matrix (Linux x64, Linux ARM64, Windows x64). Each runner uses one inference thread, no GPU layers, batch 64, separate pp256 and tg32, and five timed repetitions of each workload. Use the pinned Stories260K GGUF and llama.cpp b13705 in [the test harness](run.py). The production llama-bench adapter and the low-level prediction engine use the same commit. No local history is imported or stored.
+
+For each hosted machine, measure only the 512-token setting before logging forecasts for both unseen depths. Depth starts at the requested context minus 256 tokens. Use that depth plus 16 to approximate the occupied cache during generation. Confirm abstention at 1,536 before running the targets at 768 and 1,024 in that order. Compare the interval midpoint against carrying forward the anchor median. Report unweighted mean absolute percentage error over all six target medians and the number inside the heuristic range. Keep each machine separate. No tuning or removal of outliers.
+
+A development run on a separate shared Linux VM exposed overprediction. It is excluded from the three preselected hosted jobs. Tiny weights fit into CPU caches and are unusually sensitive to attention and fixed costs. The six observations share three anchors and a single miniature model. This tests the method under a limit case and cannot validate performance on a new model, a real phone or a GPU. The method here is separate from automatic Ollama calibration.
+
+To repeat the study locally after `npm ci`, use `python3 -B research/transfer/run.py --yes`. This retrieves verified small test assets, executes three short CPU tests and prints the forecasts and timed rates in tok/s. Local output omits machine metadata. The hosted evaluation logs OS, architecture, visible logical CPU count and rounded RAM with the timing data.
