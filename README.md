@@ -1,5 +1,7 @@
 # SiliconFit
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy_me_a_coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://gist.github.com/DissidentAI/13586888094ffe224583055533c2e876)
+
 **Your hardware. Your models. Your intelligence.**
 
 Find local language models that fit your machine, compare actual weight variants and measure the ones you install. Runs without a SiliconFit account, API key or subscription. English and French, light and dark themes.
