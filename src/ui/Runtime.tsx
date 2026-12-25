@@ -1,3 +1,4 @@
+import { BrowserBench } from './BrowserBench.tsx'
 import { Study } from './Study.tsx'
 import { useState } from 'react'
 import { ArrowRight, Download, RefreshCw, Send } from 'lucide-react'
@@ -326,7 +327,12 @@ export function Runtime({ bench }: { bench: boolean }) {
   if (!desktop)
     return (
       <div className="prose">
-        {bench && <Study />}
+        {bench && (
+          <>
+            <BrowserBench />
+            <Study />
+          </>
+        )}
         <h2>
           {bench
             ? t('Measure on your own machine', 'Mesurez sur votre machine')

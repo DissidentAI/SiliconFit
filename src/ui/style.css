@@ -1573,3 +1573,14 @@ progress {
   height: 1.35rem;
   accent-color: var(--good);
 }
+.browserBench .inline {
+  flex-wrap: wrap;
+  margin-block: 1rem;
+}
+.browserBench input {
+  max-width: 100%;
+  min-width: 0;
+}
+.browserBench .reading {
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+}

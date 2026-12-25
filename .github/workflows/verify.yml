@@ -34,6 +34,11 @@ jobs:
       - run: npm run build
       - run: npm exec -- playwright install --with-deps --only-shell chromium
       - run: npm run e2e
+      - name: Verify offline browser inference on the pinned 1.19 MB fixture
+        run: |
+          node scripts/offline.mjs
+          PYTHONPATH=scripts python3 -B -c "from probe import MODEL, DIGEST, get, Path; get(MODEL, Path('build/stories260K.gguf'), DIGEST, 1500000)"
+          node scripts/check-browser.mjs build/stories260K.gguf --yes
       - name: Export public data for Pages after the app build
         run: |
           mkdir -p dist/data

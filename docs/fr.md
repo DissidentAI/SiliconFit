@@ -16,6 +16,10 @@ Les [résultats sur smartphone](https://dissidentai.github.io/SiliconFit/#leader
 
 Dans le [registre CUDA](https://dissidentai.github.io/SiliconFit/#leaderboard/cuda), choisissez un modèle et ouvrez une configuration. Lorsqu’il existe trois mesures, le curseur estime le débit à partir des deux extrémités. La mesure intermédiaire à 4 096 tokens sert uniquement à vérifier l’erreur. Sur 93 configurations de modèles d’au moins 20 milliards de paramètres, l’erreur absolue moyenne en pourcentage atteint 2,80 %. Ce résultat [dépend du protocole](../research/gpu/README.md) et ne prédit pas les performances d’un autre appareil. Un tiret indique une mesure absente.
 
+## Tester un téléphone
+
+Dans [Benchmark](https://dissidentai.github.io/SiliconFit/#benchmark), sélectionnez CPU ou WebGPU. Le bouton lance une chauffe et trois essais. Le téléchargement de 1,19 Mo depuis Hugging Face est facultatif si vous sélectionnez le fichier local exact. Les 16 tokens de chaque essai sont vérifiés. Un adaptateur de secours ne confirme pas une exécution matérielle. Les résultats de ce [petit modèle](browser-bench.md) restent dans l’onglet et ne servent pas à prédire le débit des grands modèles.
+
 ## Lancer Desktop
 
 Choisissez le fichier adapté à votre système dans les versions publiées. Comparez son empreinte SHA-256 à celle du manifeste. Les versions Windows ne sont pas signées et les versions macOS ne sont pas notariées. Ne désactivez aucune protection. En cas de blocage, utilisez les sources avec Node.js 22.13 ou supérieur.

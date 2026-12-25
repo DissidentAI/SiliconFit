@@ -2,6 +2,7 @@
 
 ## Data and browser tools · 2026-12-25
 
+- Run voluntary browser inference on an exact local or downloaded Stories260K fixture, check all generated IDs against llama.cpp, distinguish fallback adapters and export timings locally.
 - Expand to 369 pinned model variants and 21,350 hardware profiles, including 8,308 phone configurations.
 - Publish SQLite schema 3 with separate tables for 290 phone measurements and 634 CUDA measurements. Add source attribution and filters to the bilingual offline interface.
 - Replay [a held-out cache depth](research/gpu/README.md) using two observed endpoints on the same model and machine. Avoid extrapolation after a failed long-depth stress test.

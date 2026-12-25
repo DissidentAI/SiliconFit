@@ -85,3 +85,53 @@ test('browser GPU lookup requires a manual variant and backend selection', async
   await expect(page.getByRole('combobox', { name: 'Backend' })).toHaveValue('unknown')
   await expect(page.getByLabel('VRAM · GiB')).toHaveValue('24')
 })
+
+test('browser inference blocks a missing adapter and rejects an invalid local model without networking', async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, 'gpu', { value: { requestAdapter: async () => null } }),
+  )
+  await page.goto('/#benchmark')
+  const box = page.locator('.browserBench')
+  const calls: string[] = []
+  page.on('request', (request) => calls.push(request.url()))
+  const start = box.getByRole('button', { name: 'Run browser test' })
+  await box.locator('select').selectOption('gpu')
+  await start.click()
+  await expect(box.getByRole('status')).toContainText('No WebGPU adapter')
+  await box.locator('select').selectOption('cpu')
+  await box
+    .locator('input')
+    .setInputFiles({
+      name: 'stories260K.gguf',
+      mimeType: 'application/octet-stream',
+      buffer: Buffer.alloc(1185376),
+    })
+  await start.click()
+  await expect(box.getByRole('status')).toContainText('Check the exact file')
+  expect(calls.filter((url) => url.includes('huggingface'))).toHaveLength(0)
+  await expect(box.locator('.browserResult')).toHaveCount(0)
+})
+
+test('no automatic browser benchmark, cancel aborts the transfer without a measurement', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    window.fetch = async (url, init) => {
+      if (!String(url).includes('huggingface.co')) throw Error('unexpected URL')
+      if (init?.credentials !== 'omit' || init.referrerPolicy !== 'no-referrer')
+        throw Error('credentials')
+      return new Promise((_, reject) =>
+        init.signal?.addEventListener('abort', () => reject(Error('cancelled'))),
+      )
+    }
+  })
+  await page.goto('/#benchmark')
+  const box = page.locator('.browserBench')
+  await expect(box.getByRole('status')).toBeEmpty()
+  await box.getByRole('button', { name: 'Run browser test' }).click()
+  await box.getByRole('button', { name: 'Cancel' }).click()
+  await expect(box.getByRole('status')).toContainText('Stopped')
+  await expect(box.locator('.browserResult')).toHaveCount(0)
+})

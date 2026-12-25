@@ -25,6 +25,8 @@ Find local language models that fit your machine, compare actual weight variants
 2. **Choose your goal.** Pick programming, translation or another task. Open a result to inspect its sources, fit, memory budget, assumptions and quantization options. Check multiple rows to compare. Overview highlights one leading variant per family for variety. Discover lists all variants.
 3. **Measure locally.** Start [Ollama](https://ollama.com/download). In Desktop, check the model terms and download size, then confirm installation. Open My Models to chat or Benchmark to time a local run. A local GGUF can also be tested from the CLI with [llama-bench](docs/benchmark.md).
 
+**On a phone?** [Run a short browser test](https://dissidentai.github.io/SiliconFit/#benchmark) on CPU or WebGPU using a [digest-checked 1.19 MB model](docs/browser-bench.md). Each run must reproduce 16 reference tokens. Download the weights once yourself to use the file picker offline.
+
 ### Desktop and CLI
 
 The [v1.0.0-rc.2 release candidate](https://github.com/DissidentAI/SiliconFit/releases/tag/v1.0.0-rc.2) includes binaries for five OS and processor combinations. Read the [package checks and remaining risks](docs/rc-validation.md). Select the package for your platform and architecture from [Releases](https://github.com/DissidentAI/SiliconFit/releases). Check the file against SHA256SUMS with a trusted copy of the release manifest. On Linux, make the AppImage executable or install the Debian package. Windows uses an EXE. On macOS, open the DMG and copy the app to Applications. Run the launcher with no arguments for Desktop. It opens the system browser on a private loopback port. Keep the launcher running. End it with Ctrl+C in the terminal or quit the process using your system monitor.

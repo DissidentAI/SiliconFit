@@ -30,8 +30,14 @@ jobs:
       - run: npm test && npm exec -- tsx scripts/data.ts check && npm run build
       - run: npm exec -- playwright install --with-deps --only-shell chromium
       - run: npm run e2e
+      - name: Verify offline browser inference on the pinned 1.19 MB fixture
+        run: |
+          node scripts/offline.mjs
+          PYTHONPATH=scripts python3 -B -c "from probe import MODEL, DIGEST, get, Path; get(MODEL, Path('build/stories260K.gguf'), DIGEST, 1500000)"
+          node scripts/check-browser.mjs build/stories260K.gguf --yes
       - run: python3 -B -m unittest discover -s tests -p 'test_probe.py'
       - run: npm run database
+      - run: node --import tsx research/gpu/score.ts --check
       - run: npm exec -- playwright install --with-deps webkit firefox
       - run: npm exec -- playwright test --browser=webkit browser.spec.ts directory.spec.ts records.spec.ts
       - run: npm exec -- playwright test --browser=firefox browser.spec.ts directory.spec.ts records.spec.ts
@@ -101,4 +107,4 @@ jobs:
           sha256sum * > SHA256SUMS
           sha256sum -c SHA256SUMS
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease \
-            --title "SiliconFit $TAG" --notes "Release candidate with opt-in browser detection, smartphone memory simulation, offline hardware and model lookup, measured benchmarks and a public SQLite snapshot. Mobile inference is unverified. CPU calibration remains experimental. GPU estimates have substantial uncertainty. Launch the executable to open the local interface. No models included. Verify SHA256SUMS. Windows builds are unsigned and macOS builds are ad hoc signed, without notarization. If blocked, build from source. See README and CHANGELOG for scope, setup and validation limits." ./*
+            --title "SiliconFit $TAG" --notes "Release candidate with opt-in browser detection, smartphone memory simulation, offline hardware and model lookup, measured benchmarks and a public SQLite snapshot. Includes opt-in browser inference with a tiny verified model, external CUDA and mobile results, and the updated device and model directories. Physical phone inference is unverified. CPU calibration remains experimental. GPU estimates have substantial uncertainty. Launch the executable to open the local interface. No models included. Verify SHA256SUMS. Windows builds are unsigned and macOS builds are ad hoc signed, without notarization. If blocked, build from source. See README and CHANGELOG for scope, setup and validation limits." ./*
