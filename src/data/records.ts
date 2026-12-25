@@ -8,7 +8,7 @@ const amount = z.int().nonnegative().nullable()
 const rate = z.number().positive()
 export const recordSchema = z
   .strictObject({
-    series: z.enum(['cpu', 'depth', 'alpha', 'native', 'package', 'consumer']),
+    series: z.enum(['cpu', 'depth', 'alpha', 'native', 'package', 'single', 'paired', 'consumer']),
     tag: z
       .string()
       .regex(/^v\d+\.\d+\.\d+(?:-(?:alpha|beta|rc)\.\d+)?$/)
@@ -61,7 +61,7 @@ export const recordSchema = z
     generated: count,
     repeats: count,
     tps: rate,
-    promptTps: rate,
+    promptTps: rate.nullable(),
     spread: z.number().nonnegative().nullable(),
   })
   .refine((r) => {
@@ -75,6 +75,7 @@ export const recordSchema = z
         : ollama
           ? 'sf-ollama-v1'
           : 'sf-llama-bench-v1') === r.protocol &&
+      (r.promptTps === null) === (r.series === 'single') &&
       external === !r.revision &&
       (r.series === 'package') === !!r.tag &&
       external === (r.unit === 'GB') &&
@@ -116,6 +117,11 @@ export type Facet =
   | 'depth'
   | 'context'
   | 'protocol'
+  | 'arch'
+  | 'tag'
+  | 'logicalCPUs'
+  | 'generated'
+  | 'threads'
 export type Filters = Partial<Record<Facet, string>>
 export function selectRecords(rows: Measurement[], search: string, filters: Filters) {
   const terms = search.toLowerCase().trim().split(/\s+/)
@@ -131,6 +137,8 @@ export function selectRecords(rows: Measurement[], search: string, filters: Filt
       r.gpu,
       r.backend,
       r.protocol,
+      r.tag,
+      r.series,
       r.engine,
       r.version,
     ]

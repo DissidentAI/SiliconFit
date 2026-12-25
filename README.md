@@ -62,6 +62,8 @@ node build/siliconfit.cjs history --threads 1 --json
 
 A [pre-recorded test of growing cache depth](research/depth/README.md) includes the individual CPU timings, two held-out targets and a constant-speed baseline.
 
+The [three-runner depth study](research/transfer/README.md) reports large errors on a miniature CPU fixture and tests a two-measurement correction on new cache depths. Both studies include raw timed samples and offline scoring scripts. The correction remains experimental.
+
 The [independent check](research/engine-evaluation.md) used 150 published observations across 48 GPU labels. The midpoint error averaged 17–49% across multi-device groups on one short Llama 2 workload. Use the ranges cautiously, especially for ROCm. No general-purpose accuracy guarantee or GPU certification is implied.
 
 ## Reading the numbers

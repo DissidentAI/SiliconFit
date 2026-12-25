@@ -1,10 +1,14 @@
 # Changelog
 
+## Web and open research · 2026-12-25
+
+- Index all 21 series from two hosted CPU cache-depth studies, including missed forecasts in the separate research reports.
+- Add filters for platform architecture, release, logical CPU count, inference threads and generated tokens. Preserve unknown prefill speeds in the v2 study export.
+
 ## 1.0.0-rc.2 · 2026-12-25
 
 - Offer local GPU lookup from a browser renderer label with explicit product selection.
 - Add privacy-filtered GPU summaries and the latest SQLite v2 snapshot to Pages.
-
 - Validate the mounted DMG against the signed staged application. Run inference on the same signed bytes.
 
 ## 1.0.0-rc.1 · internal, unpublished

@@ -30,3 +30,22 @@ Mean absolute percentage errors were 79.0% for calibration and 113.0% for the co
 Run the same hosted matrix with `python3 -B research/transfer/run.py --yes --pair`. Fit one line to **time per token** against occupied cache using fresh 512 and 768 anchors, clamping a negative slope to zero. Decline if either anchor has MAD above 15% of the median or a sample more than 35% from the median. Log both forecasts before measuring. Use new contexts 640 (interpolation) and 896 (extrapolation by half the anchor spacing), in that order. Both have the same generation length as the anchors. Retain all five observations per setting.
 
 Compare with carrying forward the nearest anchor rate (earlier one on a tie) and the existing engine using both anchors. Report abstentions and unweighted mean absolute percentage error on the common supported cases. Report every result of the first complete matrix. This follow-up responds to the original misses and uses the same tiny weights. A different model and workload would be required for external validation. The experimental calculation stays outside product predictions.
+
+## Two-anchor results
+
+[Run](https://github.com/DissidentAI/SiliconFit/actions/runs/51696573338) · [Frozen method](https://github.com/DissidentAI/SiliconFit/tree/4c171322827b0d252e7998bf06a68a1147d1d180/research/transfer) · [Timed samples and forecasts](paired.json)
+
+Use `python3 -B research/transfer/pair_score.py` for offline scoring. The rate columns and MAD use tok/s. The three percentage columns use absolute error relative to the observed median.
+
+| Hosted system | Context | Measured | MAD | Two-anchor rate | Two-anchor error | Engine error | Nearest error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| linux arm64 | 640 | 2139.9 | 4.5 | 2120.4 | 0.9% | 4.4% | 32.8% |
+| linux arm64 | 896 | 1402.4 | 0.8 | 1405.9 | 0.3% | 43.0% | 20.6% |
+| linux x64 | 640 | 2215.0 | 17.4 | 2306.8 | 4.1% | 10.6% | 42.8% |
+| linux x64 | 896 | 1476.9 | 26.1 | 1496.9 | 1.4% | 49.0% | 22.9% |
+| win32 x64 | 640 | 1934.5 | 288.7 | 2227.9 | 15.2% | 21.7% | 55.5% |
+| win32 x64 | 896 | 1444.5 | 27.4 | 1466.9 | 1.6% | 46.3% | 22.5% |
+
+Neither method abstained. Over the same six new targets, mean absolute percentage error was **3.9%** for the two-point latency line, **29.2%** for the released engine using both anchors and **32.8%** for the nearest anchor. The largest miss of the latency line occurred in the Windows 640 test, which also had the highest relative MAD. This is descriptive. Do not subtract errors across the two experiments because the contexts and machines differed.
+
+Before deploying, evaluate with ordinary model sizes on machines absent from development. Vary prompt depth, quantization and runtime. Include workstation and mobile processors, continuous batching and warmed caches. Maintain strict identity checks, require enough depth separation to control slope noise and test abstention when estimates would exceed the validated span. Neither the original study nor this follow-up estimates the speed of an unseen set of weights.

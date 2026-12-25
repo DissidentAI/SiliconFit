@@ -12,9 +12,15 @@
 
 A row describes one series. A machine can account for many series. Results from separate protocols, engines, model revisions and cache depths may differ substantially. Only the community view applies a ranking and only within its matching groups. Neither study supplies calibration or automatic ranking input. Each source retains its own terms.
 
-The SiliconFit snapshot contains **20 series and 90 timed generations**. Seven [Ollama series](../research/cpu-runs.json) and three [cache-depth tests](../research/depth/README.md) cover SmolLM2 and Stories15M. The Stories260K fixture contributed an [alpha smoke test](../research/llama-smoke.json), four completed [native matrix runs](../research/native-matrix.json) and the five public [beta package probes](https://github.com/DissidentAI/SiliconFit/releases/tag/v0.2.0-beta.1). The missing initial Intel Mac run contributes no result. The fixture exercises the measurement path, with no claim of general model throughput. OS and architecture are available for the historical hosted jobs. CPU and total memory are absent there. See the [beta evidence](beta-validation.md) for the source machine and the [protocol](benchmark.md) for the two workloads.
+The release candidate contains **20 series and 90 timed generations** in its frozen snapshot. Seven [Ollama series](../research/cpu-runs.json) and three [cache-depth tests](../research/depth/README.md) cover SmolLM2 and Stories15M. The Stories260K fixture contributed an [alpha smoke test](../research/llama-smoke.json), four completed [native matrix runs](../research/native-matrix.json) and the five public [beta package probes](https://github.com/DissidentAI/SiliconFit/releases/tag/v0.2.0-beta.1). The missing initial Intel Mac run contributes no result. The fixture exercises the measurement path, with no claim of general model throughput. OS and architecture are available for the historical hosted jobs. CPU and total memory are absent there. See the [beta evidence](beta-validation.md) for the source machine and the [protocol](benchmark.md) for the two workloads.
 
 The external data is adapted from Khadim Hussain, [llama-bench results on consumer GPUs and laptops (2026)](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus/tree/2d8973a712df9f9f06fdddeb2041dde94e581c8a), under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This snapshot includes all **219 measured rows** at that revision, covering 16 model names and 17 quantization labels. It omits free-text notes, filenames and raw device strings. Device, OS and nominal memory labels follow the source card. Integrated graphics share system RAM. The study covers one unit per target. Offloaded settings depend on the CPU and memory. No independent reproduction or model hash verification is implied. Keep the credit, license, revision link and adaptation notice with redistributed rows.
+
+## Public research updates
+
+The rolling [Pages database](database.md) records all 21 series (105 timed generations) from [two hosted prediction checks](../research/transfer/README.md) in addition to the earlier studies. Use the series keys `single` and `paired` in the search box. The first nine series have no retained prompt rate. Their UTC day comes from the corresponding public workflow log. The twelve follow-up series include prompt rates. All are measured on the Stories260K fixture on Linux x64, Linux arm64 and Windows x64. Each study has its own runners. The test code did not record a CPU family. No family was inferred from a different job. Forecasts, including unsuccessful ones, live in separate research files. The measurement table retains observed medians only.
+
+The export for these study records uses JSON schema 2. It adds the two series keys and allows a null `promptTps` for `single` only. The voluntary contribution schema is unchanged. SQLite still uses the same table layout as in the release candidate. Check the embedded details for the series. Each release is frozen at build time. Use Pages for the latest verified directory.
 
 ## Fields
 
@@ -36,7 +42,7 @@ The external data is adapted from Khadim Hussain, [llama-bench results on consum
 
 The directory reads only checked-in public sources. It never enumerates user history, sends telemetry or joins a session to a public result. No account handles, IP addresses, computer names, serial numbers, unique device identifiers, private prompts, file paths or secrets are fields of the measurement schema. Dataset author credits belong to the license metadata. Dates and rare configurations can still be recognizable. The [optional contribution process](dataset.md) explains the public GitHub account trail and review step. Do not upload private reports or submit study rows as community contributions.
 
-For future package probes, [the script](../scripts/probe.py) adds a small hardware object only on the project's main-branch GitHub-hosted release jobs. It checks the [runner environment](https://docs.github.com/en/actions/reference/workflows-and-actions/variables) and emits a fixed CPU family label, visible logical CPU count and rounded visible RAM in GiB. Unknown values stay null. No volatile free-memory readings enter the record. Local and self-hosted probes omit this object.
+For package probes since the first release candidate, [the script](../scripts/probe.py) adds a small hardware object only on the project's main-branch GitHub-hosted release jobs. It checks the [runner environment](https://docs.github.com/en/actions/reference/workflows-and-actions/variables) and emits a fixed CPU family label, visible logical CPU count and rounded visible RAM in GiB. Unknown values stay null. No volatile free-memory readings enter the record. Local and self-hosted probes omit this object.
 
 ## Rebuild and review
 
@@ -44,6 +50,8 @@ Run from the repository root. The online check fetches small metadata and probe 
 
 ```sh
 python3 scripts/records.py --check
+python3 -B research/transfer/score.py
+python3 -B research/transfer/pair_score.py
 python3 -B -m unittest discover -s tests -p 'test_probe.py'
 node --import tsx --test tests/records.test.ts
 ```

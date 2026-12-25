@@ -121,6 +121,50 @@ def read(name):
     return json.loads((ROOT / "research" / (name + ".json")).read_text(encoding="utf8"))
 
 
+def transfer_rows():
+    """Small public controlled workloads. First study did not record prefill speed."""
+    rows = []
+    for source, series in (("results", "single"), ("paired", "paired")):
+        paired = series == "paired"
+        seen = set()
+        for run in read("transfer/" + source):
+            h = run["machine"]
+            if set(h) != {"os", "arch", "ramGiB", "threads"}:
+                raise ValueError("Unexpected machine data")
+            seen.add((h["os"], h["arch"]))
+            metadata = host_info({"hardware": {"schema": 1, "cpuFamily": None,
+                                  "logicalCPUs": h["threads"], "ramGiB": h["ramGiB"]}})
+            expected = [512, 768, 640, 896] if paired else [512, 768, 1024]
+            records = [run["source"]] + ([run["second"]] if paired else []) + run["observations"]
+            if [r["context"] for r in records] != expected:
+                raise ValueError("Unexpected depth sequence")
+            for r in records:
+                tps = r["samples"]
+                prompt = r.get("prompt", [])
+                if (len(tps) != 5 or len(prompt) != (5 if paired else 0)
+                        or not all(type(v) in (float, int) and 0 < v < 1e7 for v in tps + prompt)
+                        or r["version"] != "b13705-b3c478156"
+                        or r["rate"] != median(tps)
+                        or r["mad"] != median(abs(x - r["rate"]) for x in tps)):
+                    raise ValueError("Unexpected cache study record")
+                # The first series has only the public workflow date (UTC).
+                rows.append(dict(series=series, protocol="sf-llama-bench-v1",
+                                 date=r["date"] if paired else "2026-12-25", model="Stories260K",
+                                 quant=None, revision="270cba1bd5109f42d03350f60406024560464db173c0e387d91f0426d3bd256d",
+                                 engine="llama-bench", version=r["version"], backend="CPU",
+                                 os={"linux": "Linux", "win32": "Windows"}[h["os"]],
+                                 arch=h["arch"], **metadata, gpu=None, vram=None, unit="GiB",
+                                 context=r["context"], depth=r["context"] - 256, threads=1,
+                                 batch=64, gpuLayers=0, cache="f16", prompt=256, generated=32, repeats=5,
+                                 tps=round(r["rate"], 3), promptTps=round(median(prompt), 3) if prompt else None,
+                                 spread=round(r["mad"], 3)))
+        if seen != {("linux", "x64"), ("linux", "arm64"), ("win32", "x64")}:
+            raise ValueError("Incomplete platform matrix")
+    if len(rows) != 21:
+        raise ValueError("Unexpected hosted sample count")
+    return rows
+
+
 def build(directory):
     tests = [qa(run, "cpu") for run in read("cpu-runs")]
     tests.extend(qa(read("depth/" + str(d)), "depth") for d in [512, 768, 1024])
@@ -141,12 +185,13 @@ def build(directory):
         if targets != {("Windows", "x64"), ("macOS", "x64"), ("macOS", "arm64"),
                        ("Linux", "x64"), ("Linux", "arm64")} or len(files) != 5:
             raise ValueError("Incomplete or duplicate platform coverage")
+    tests.extend(transfer_rows())
     raw = pinned(CSV_URL, CSV_SHA, directory).decode("utf8")
     external = [consumer(row) for row in csv.DictReader(io.StringIO(raw))]
-    if (len(tests), len(external)) != (15 + 5 * len(RELEASES), 219):
+    if (len(tests), len(external)) != (36 + 5 * len(RELEASES), 219):
         raise ValueError("Review change in study size")
     return {
-        "schema": 1,
+        "schema": 2,
         "external": {
             "statistic": "llama-bench mean and available standard deviation, Ollama reported rate (tok/s)",
             "credit": "Khadim Hussain, llama-bench results on consumer GPUs and laptops (2026)",
@@ -160,6 +205,8 @@ def build(directory):
             "depth": APP + "/tree/main/research/depth",
             "alpha": APP + "/blob/main/research/llama-smoke.json",
             "native": APP + "/blob/main/research/native-matrix.json",
+            "single": APP + "/tree/main/research/transfer#one-anchor-results",
+            "paired": APP + "/tree/main/research/transfer#two-anchor-results",
             "package": APP + "/releases/tag/",
         },
         "rows": tests + external,

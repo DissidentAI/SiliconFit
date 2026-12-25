@@ -11,7 +11,7 @@ const study = archive('external')
 test('the QA directory retains completed measurements and excludes failed matrix jobs', () => {
   const original = runs
   const released = qa.filter((r) => r.series === 'package')
-  assert.equal(qa.length, 15 + 5 * new Set(released.map((r) => r.tag)).size)
+  assert.equal(qa.length, 36 + 5 * new Set(released.map((r) => r.tag)).size)
   assert.equal(qa.filter((r) => r.series === 'cpu').length, original.length)
   assert.equal(qa.filter((r) => r.series === 'native').length, native.rows.filter((h) => h.run).length)
   for (const [i, run] of original.entries()) {
@@ -32,7 +32,9 @@ test('the QA directory retains completed measurements and excludes failed matrix
   assert.equal(new Set(release.map((r) => r.os + ' ' + r.arch)).size, 5)
   assert.ok(release.every((r) => r.cpu === null && r.ram === null && r.quant === null))
   assert.equal(
-    qa.filter((r) => !r.tag || r.tag === 'v0.2.0-beta.1').reduce((n, r) => n + r.repeats, 0),
+    qa
+      .filter((r) => (!r.tag && !['single', 'paired'].includes(r.series)) || r.tag === 'v0.2.0-beta.1')
+      .reduce((n, r) => n + r.repeats, 0),
     90,
   )
 })
@@ -133,4 +135,22 @@ test('aggregate GPU directory excludes identity fields and individual dispersion
     assert.ok(row.first <= row.last && row.tps > 0)
     assert.equal(row.mad === null, row.contributors < 3)
   }
+})
+
+test('held-out CPU studies preserve every depth and absent prompt counters', () => {
+  const early = selectRecords(qa, 'single', { generated: '32' })
+  const later = selectRecords(qa, 'paired', { generated: '32' })
+  assert.equal(early.length, 9)
+  assert.equal(later.length, 12)
+  assert.ok(early.every((r) => r.promptTps === null))
+  assert.ok(later.every((r) => r.promptTps !== null && r.promptTps > 0))
+  assert.equal(recordSchema.safeParse({ ...later[0], promptTps: null }).success, false)
+  assert.equal(recordSchema.safeParse({ ...early[0], promptTps: 123 }).success, false)
+  assert.equal(selectRecords(later, '', { arch: 'arm64', context: '896' }).length, 1)
+  assert.ok(
+    [...early, ...later].every(
+      (r) => r.backend === 'CPU' && r.repeats === 5 && r.threads === 1 && r.logicalCPUs && r.ram,
+    ),
+  )
+  assert.equal(recordExport('siliconfit', early).schema, 2)
 })

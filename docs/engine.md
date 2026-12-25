@@ -69,6 +69,10 @@ Exact digest measurements take priority. For transfer between different models, 
 
 A measured benchmark stays in local history. A calibrated prediction is always labeled separately. The [pilot](../research/engine-evaluation.md) found cases where calibration worsened error. No learned global model ships with this release.
 
+## Depth sensitivity
+
+In a [three-machine stress test](../research/transfer/README.md), a 1.19 MB fixture produced substantial prediction errors at deeper cache positions with only one prior measurement. The diagnostic follow-up used two measurements of latency per token for the same weights. That isolated method reduced error on six more held-out depths. The released engine keeps its original coefficients. The tiny fixture is outside the installed catalogue and CPU measurements from llama-bench do not enter automatic calibration.
+
 ## Verification
 
 ```sh

@@ -60,3 +60,9 @@ Cliquez sur **Détecter**, puis **Analyser localement**. Les informations resten
 - [SiliconFit.sqlite](database.md) se reconstruit avec `npm run database`. Les données matérielles adaptées de [TechAPI](https://github.com/GetTechAPI/TechAPI) restent sous [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). L’étude adaptée de [Khadim Hussain](https://huggingface.co/datasets/khadim-hussain/llama-bench-consumer-gpus) relève de [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Le site propose aussi [la dernière base SQLite](https://dissidentai.github.io/SiliconFit/data/SiliconFit.sqlite) et [son empreinte](https://dissidentai.github.io/SiliconFit/data/SHA256SUMS). Les **Groupes GPU** utilisent une médiane par contributeur puis par groupe. Les 49 groupes couvrent 202 rapports publiés pour 19 accélérateurs. Les versions du moteur diffèrent et ces résumés restent hors classement et hors calibration. Les crédits et limites figurent dans [la méthode](records.md#accelerator-groups).
+
+## Mesures et précision
+
+Dans **Essais SiliconFit**, cherchez `single` ou `paired` pour examiner les [deux essais de calibration](../research/transfer/README.md). La première méthode a surestimé les six débits du modèle miniature. Lors du second essai, sur six nouvelles mesures, une droite ajustée à deux temps par token donne 3,9 % d’erreur absolue moyenne relative, contre 29,2 % pour le moteur publié sur ces mêmes cas. La taille de l’échantillon et les caractéristiques de Stories260K limitent la portée de ce résultat. Cette méthode reste expérimentale et isolée. Les essais ne rejoignent jamais votre historique privé.
+
+Le bouton **Filtres** distingue notamment l’architecture, la version publiée, le nombre de processeurs logiques et les threads réellement utilisés. La base sur le site évolue avec les mesures validées. Le fichier joint à chaque version conserve les données disponibles au moment de sa compilation.

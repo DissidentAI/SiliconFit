@@ -74,12 +74,32 @@ function StudyRecords({ group }: { group: Archive }) {
     protocol: t('Protocol', 'Protocole'),
     context: t('Context', 'Contexte'),
     depth: t('Initial depth', 'Profondeur initiale'),
+    arch: 'Architecture',
+    tag: t('Release', 'Version publiée'),
+    threads: t('Inference threads', 'Threads d’inférence'),
+    logicalCPUs: t('Logical CPUs', 'Processeurs logiques'),
+    generated: t('Generated tokens', 'Tokens générés'),
   }
   const primary: Facet[] = ['model', 'backend']
-  const more: Facet[] = ['cpu', 'gpu', 'os', 'quant', 'protocol', 'ram', 'vram', 'context', 'depth']
+  const more: Facet[] = [
+    'cpu',
+    'gpu',
+    'os',
+    'quant',
+    'protocol',
+    'ram',
+    'vram',
+    'context',
+    'depth',
+    'arch',
+    'tag',
+    'threads',
+    'logicalCPUs',
+    'generated',
+  ]
   const selected = more.filter((k) => filters[k]).length
   function facet(k: Facet) {
-    const values = [...new Set(rows.map((r) => r[k]).filter((v) => v !== null))].sort((a, b) =>
+    const values = [...new Set(rows.map((r) => r[k]).filter((v) => v != null))].sort((a, b) =>
       String(a).localeCompare(String(b), lang, { numeric: true }),
     )
     if (!values.length) return null
@@ -242,6 +262,8 @@ function Reading({ r }: { r: Measurement }) {
     depth: t('Cache study', 'Étude du cache'),
     alpha: t('Alpha launcher', 'Lanceur alpha'),
     native: t('Initial matrix', 'Matrice initiale'),
+    single: t('One-anchor study', 'Étude à une mesure de référence'),
+    paired: t('Two-anchor study', 'Étude à deux mesures de référence'),
     package: r.tag,
     consumer: t('External study', 'Étude externe'),
   }
@@ -301,7 +323,10 @@ function Reading({ r }: { r: Measurement }) {
             ['Flash attention', r.flash ?? '—'],
             [t('Batch', 'Lot'), format(r.batch)],
             [t('Input / output tokens', 'Tokens entrée / sortie'), r.prompt + ' / ' + r.generated],
-            [t('Prompt speed', 'Débit initial'), number(r.promptTps) + ' tok/s'],
+            [
+              t('Prompt speed', 'Débit initial'),
+              r.promptTps === null ? '—' : number(r.promptTps) + ' tok/s',
+            ],
             [t('Generation', 'Génération') + ' · ' + statistic, number(r.tps) + ' tok/s'],
           ]}
         />

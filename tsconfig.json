@@ -12,5 +12,5 @@
     "types": ["node", "vite/client"],
     "esModuleInterop": true
   },
-  "include": ["src", "scripts", "tests", "e2e", "*.ts"]
+  "include": ["src", "scripts", "tests", "e2e", "research/transfer/run.ts", "*.ts"]
 }
