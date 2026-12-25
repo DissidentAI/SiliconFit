@@ -30,15 +30,21 @@ def run(work):
     weights = work / "stories260K.gguf"
     get(MODEL, weights, DIGEST, 1_500_000)
     result = subprocess.run([str(tool), "-m", str(weights), "-v", "-o", "json", "-t", "1",
-                             "-ngl", "99", "-p", "256", "-n", "32", "-d", "256", "-b", "64", "-r", "5"],
+                             "-dev", "MTL0", "-ngl", "99", "-p", "256", "-n", "32", "-d", "256", "-b", "64", "-r", "5"],
                             capture_output=True, check=True, text=True, timeout=90,
                             env=dict(os.environ, DYLD_LIBRARY_PATH=str(tool.parent)))
     rows = json.loads(result.stdout)
-    if (len(rows) != 2 or not re.search(r"offloaded [1-9]\d*/\d+ layers to GPU", result.stderr)
-            or not re.search(r"Metal\d* .*buffer size\s*=\s*[1-9.0]+ MiB", result.stderr, re.I)
-            or any("metal" not in r["backends"].lower() or r["n_gpu_layers"] != 99
-                   or len(r["samples_ns"]) != 5 or r["n_depth"] != 256
-                   or r["build_number"] != 13705 for r in rows)):
+    buffers = {kind: float(size) for kind, size in re.findall(
+        r"\bMTL0(?:_Mapped|_Private)?\s+(model|KV|compute) buffer size\s*=\s*(\d+(?:\.\d+)?) MiB", result.stderr)}
+    offloaded = bool(re.search(r"offloaded 6/6 layers to GPU", result.stderr))
+    evidence = dict(metalBuffersMiB=buffers, offloaded=offloaded,
+                    selected=all(r["devices"] == "MTL0" for r in rows),
+                    backend=all(re.search(r"MTL|Metal", r["backends"], re.I) is not None for r in rows))
+    print("Placement", evidence)
+    if (len(rows) != 2 or not all(evidence.values()) or buffers.get("compute", 0) <= 0
+            or any(r["n_gpu_layers"] != 99 or r["n_threads"] != 1 or r["n_batch"] != 64
+                   or len(r["samples_ns"]) != 5 or min(r["samples_ns"]) <= 0 or r["n_depth"] != 256
+                   or r["build_number"] != 13705 or r["model_n_params"] != 292800 for r in rows)):
         raise ValueError("Metal offload not confirmed")
     metrics = {}
     for r in rows:
@@ -46,11 +52,16 @@ def run(work):
             raise ValueError("Unexpected workload")
         rates = [(r["n_gen"] or r["n_prompt"]) * 1e9 / t for t in r["samples_ns"]]
         center = median(rates)
-        metrics["tg32" if r["n_gen"] else "pp256"] = dict(samples=rates, median=center,
+        metrics["tg32" if r["n_gen"] else "pp256"] = dict(samples_ns=r["samples_ns"], median=center,
                                                            mad=median(abs(v-center) for v in rates))
     if len(metrics) != 2:
         raise ValueError("Missing workload")
-    print("SFMETAL " + json.dumps(dict(backend="Metal", build=BUILD, digest=DIGEST, metrics=metrics)))
+    chip = subprocess.check_output(["sysctl", "-n", "machdep.cpu.brand_string"], text=True).strip()
+    ram = int(subprocess.check_output(["sysctl", "-n", "hw.memsize"])) / 2**30
+    summary = dict(backend="Metal", build=BUILD, digest=DIGEST, metrics=metrics, evidence=evidence,
+                   chip=chip if re.fullmatch(r"Apple M[0-9]+(?: Pro| Max| Ultra)?", chip) else None,
+                   macOS=platform.mac_ver()[0], ramGiB=ram, threads=1, depth=256, batch=64, layers=99)
+    print("SFMETAL " + json.dumps(summary))
 
 
 if __name__ == "__main__":
